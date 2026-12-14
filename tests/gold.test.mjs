@@ -16,7 +16,7 @@ test('complete gold edition and original card access',()=>{
     assert.equal(c.attacks.length,2);
     assert.ok(c.flavor && c.hp && c.type);
     if(c.evoFrom)assert.ok(cards.some(p=>p.name===c.evoFrom));
-    for (const src of [c.src,c.originalSrc].filter(Boolean)){
+    for (const src of [c.src,c.originalSrc,c.gold?.src].filter(Boolean)){
       const url=new URL(src,base);
       const hash=createHash('sha256').update(readFileSync(url)).digest('hex').slice(0,16);
       assert.equal(hash,url.searchParams.get('art'));
@@ -24,4 +24,13 @@ test('complete gold edition and original card access',()=>{
     }
   }
   assert.equal(images.size,151);
+});
+
+test('classic cards open first and retain their gold versions',()=>{
+  assert.deepEqual(cards.filter(c=>c.gold).map(c=>c.id),['001','004','005','006']);
+  for(const c of cards.filter(c=>c.gold)){
+    assert.equal(c.src,c.originalSrc);
+    assert.ok(c.gold.src.startsWith('assets/gold/'+c.id+'.webp'));
+  }
+  assert.equal(cards[0].hp,70);
 });

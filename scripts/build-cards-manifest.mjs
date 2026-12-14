@@ -125,6 +125,7 @@ function build() {
   const edition = join(root, 'data', 'gold.json');
   if (existsSync(edition)) {
     const rows = JSON.parse(readFileSync(edition,'utf8'));
+    const classics = JSON.parse(readFileSync(join(root,'data','classics.json'),'utf8'));
     const original = new Map(cards.map(c=>[c.id,c.src]));
     if (rows.length !== SET_TOTAL || rows.some((row,i)=>row.id!==String(i+1).padStart(3,'0'))) fail('Incomplete gold set');
     cards.length = 0;
@@ -132,7 +133,12 @@ function build() {
       const file = 'assets/gold/' + row.id + '.webp';
       const bytes = readFileSync(join(root,'public',file));
       const hash = createHash('sha256').update(bytes).digest('hex').slice(0,16);
-      cards.push({...row,src:file+'?art='+hash,originalSrc:original.get(row.id)});
+      const gold = {...row,src:file+'?art='+hash};
+      const originalSrc=original.get(row.id);
+      if (classics[row.id] && !originalSrc) fail('Missing original for '+row.id);
+      cards.push(classics[row.id]
+        ? {...row,...classics[row.id],src:originalSrc,originalSrc,gold}
+        : {...gold,originalSrc});
     }
   }
   cards.sort((a, b) => Number(a.id) - Number(b.id));

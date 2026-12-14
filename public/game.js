@@ -80,7 +80,7 @@ function ensureDataLoaded() {
 
 async function loadCards() {
   try {
-    const res = await fetch('data/cards.json?v=13', {cache:'no-cache',signal:AbortSignal.timeout(8000)});
+    const res = await fetch('data/cards.json?v=14', {cache:'no-cache',signal:AbortSignal.timeout(8000)});
     if (!res.ok) throw new Error(`cards.json ${res.status}`);
     const data = await res.json();
     const cards = Array.isArray(data.cards) ? data.cards.filter((c) => c?.id && typeof c.src === 'string' && c.src) : [];
@@ -335,18 +335,24 @@ function showReveal(card, wasNew, viewing=false) {
   const flavor = $('card-flavor');
   flavor.textContent = ariCard && typeof card.flavor === 'string' ? card.flavor : '';
   flavor.hidden = !flavor.textContent;
-  const original = ariCard && typeof card.originalSrc === 'string' && card.originalSrc && card.originalSrc !== card.src ? card.originalSrc : '';
+  const original = card.gold?.src || (ariCard && typeof card.originalSrc === 'string' && card.originalSrc && card.originalSrc !== card.src ? card.originalSrc : '');
   originalToggle.hidden = !original;
   const showArtwork = (isOriginal = false) => {
-    els.revealImg.alt = card.name + (isOriginal ? ', original card' : ' card');
-    originalToggle.textContent = isOriginal ? 'Show finished card' : 'Show original card';
+    if (card.gold) {
+      const edition = isOriginal ? card.gold : card;
+      $('card-info').textContent = [edition.type,edition.rarity,edition.hp+' HP',edition.stage].join(' · ');
+      flavor.textContent = edition.flavor;
+    }
+    const showingOriginal = card.gold ? !isOriginal : isOriginal;
+    els.revealImg.alt = card.name + (showingOriginal ? ', original card' : ' card');
+    originalToggle.textContent = showingOriginal ? 'Show gold card' : 'Show original card';
     originalToggle.setAttribute('aria-pressed', String(isOriginal));
     els.revealImg.onerror = () => {
       els.revealImg.onerror = null;
       if (card.physical && card.originalPhoto) els.revealImg.src = card.originalPhoto;
       else if (original && !isOriginal) showArtwork(true);
       else if (isOriginal) {
-        originalToggle.textContent = 'Original artwork unavailable';
+        originalToggle.textContent = 'Alternate artwork unavailable';
         originalToggle.setAttribute('aria-pressed', 'false');
         els.revealImg.alt = card.name + ', artwork unavailable';
         if (els.revealImg.src !== new URL(card.src, document.baseURI).href) els.revealImg.src = card.src;
@@ -575,7 +581,8 @@ function renderAriCard(card) {
   image.loading = 'lazy';
   image.decoding = 'async';
   image.onerror = () => {
-    if(card.originalSrc && image.getAttribute('src') !== card.originalSrc) image.src = card.originalSrc;
+    const alternate = card.gold?.src || card.originalSrc;
+    if(alternate && image.getAttribute('src') !== alternate) image.src = alternate;
     else artwork.replaceChildren(binderElement('span', 'Artwork unavailable', 'ari-missing-art'));
   };
   image.src = card.src;

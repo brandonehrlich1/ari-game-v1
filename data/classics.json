@@ -1,0 +1,6 @@
+{
+  "001":{"hp":70,"flavor":"Leaf Friend heals 10 damage from Turtwig Ari.","attacks":[{"name":"Leaf Friend","cost":["Grass","Colorless"],"dmg":"20"},{"name":"Bite","cost":["Grass","Grass","Colorless"],"dmg":"40"}]},
+  "004":{"hp":60,"rarity":"Uncommon","flavor":"Its spark may be small, but its will is strong.","attacks":[{"name":"Tiny Ember","cost":["Colorless"],"dmg":"20"},{"name":"Light Flame","cost":["Fire","Colorless"],"dmg":"40"}]},
+  "005":{"hp":90,"rarity":"Uncommon","flavor":"Its fiery spirit drives it always forward.","attacks":[{"name":"Flame Dash","cost":["Fire","Colorless"],"dmg":"60"},{"name":"Heat Swipe","cost":["Fire","Fire","Colorless"],"dmg":"80"}]},
+  "006":{"hp":150,"rarity":"Rare","flavor":"Its flames light the sky and inspire all below.","attacks":[{"name":"Inferno Flight","cost":["Fire","Fire","Colorless"],"dmg":"120"},{"name":"Sky Blaze","cost":["Fire","Fire","Fire","Fire"],"dmg":"200"}]}
+}

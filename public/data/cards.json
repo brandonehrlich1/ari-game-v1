@@ -9,28 +9,59 @@
       "type": "Grass",
       "rarity": "Common",
       "stage": "Basic",
-      "hp": 60,
+      "hp": 70,
       "evoFrom": null,
       "attacks": [
         {
-          "name": "Tiny Tackle",
-          "cost": [
-            "Grass"
-          ],
-          "dmg": "10"
-        },
-        {
-          "name": "Garden Wiggle",
+          "name": "Leaf Friend",
           "cost": [
             "Grass",
             "Colorless"
           ],
-          "dmg": "30"
+          "dmg": "20"
+        },
+        {
+          "name": "Bite",
+          "cost": [
+            "Grass",
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "40"
         }
       ],
-      "flavor": "Ari brought the whole garden inside.",
-      "src": "assets/gold/001.webp?art=33ebbbffe9061b00",
-      "originalSrc": "assets/cards/001-turtwig-ari.png?art=09d080a3170b00d6"
+      "flavor": "Leaf Friend heals 10 damage from Turtwig Ari.",
+      "src": "assets/cards/001-turtwig-ari.png?art=09d080a3170b00d6",
+      "originalSrc": "assets/cards/001-turtwig-ari.png?art=09d080a3170b00d6",
+      "gold": {
+        "id": "001",
+        "name": "Turtwig Ari",
+        "number": "001/151",
+        "type": "Grass",
+        "rarity": "Common",
+        "stage": "Basic",
+        "hp": 60,
+        "evoFrom": null,
+        "attacks": [
+          {
+            "name": "Tiny Tackle",
+            "cost": [
+              "Grass"
+            ],
+            "dmg": "10"
+          },
+          {
+            "name": "Garden Wiggle",
+            "cost": [
+              "Grass",
+              "Colorless"
+            ],
+            "dmg": "30"
+          }
+        ],
+        "flavor": "Ari brought the whole garden inside.",
+        "src": "assets/gold/001.webp?art=33ebbbffe9061b00"
+      }
     },
     {
       "id": "002",
@@ -97,30 +128,59 @@
       "name": "Charari",
       "number": "004/151",
       "type": "Fire",
-      "rarity": "Common",
+      "rarity": "Uncommon",
       "stage": "Basic",
-      "hp": 80,
+      "hp": 60,
       "evoFrom": null,
       "attacks": [
         {
-          "name": "Sock Scorch",
+          "name": "Tiny Ember",
           "cost": [
-            "Fire"
+            "Colorless"
           ],
-          "dmg": "10"
+          "dmg": "20"
         },
         {
-          "name": "Warm Wiggle",
+          "name": "Light Flame",
           "cost": [
             "Fire",
             "Colorless"
           ],
-          "dmg": "30"
+          "dmg": "40"
         }
       ],
-      "flavor": "Ari toasted one sock by accident.",
-      "src": "assets/gold/004.webp?art=8b4f94f55dd2608b",
-      "originalSrc": "assets/cards/004-charari.png?art=14283b4beb98e289"
+      "flavor": "Its spark may be small, but its will is strong.",
+      "src": "assets/cards/004-charari.png?art=14283b4beb98e289",
+      "originalSrc": "assets/cards/004-charari.png?art=14283b4beb98e289",
+      "gold": {
+        "id": "004",
+        "name": "Charari",
+        "number": "004/151",
+        "type": "Fire",
+        "rarity": "Common",
+        "stage": "Basic",
+        "hp": 80,
+        "evoFrom": null,
+        "attacks": [
+          {
+            "name": "Sock Scorch",
+            "cost": [
+              "Fire"
+            ],
+            "dmg": "10"
+          },
+          {
+            "name": "Warm Wiggle",
+            "cost": [
+              "Fire",
+              "Colorless"
+            ],
+            "dmg": "30"
+          }
+        ],
+        "flavor": "Ari toasted one sock by accident.",
+        "src": "assets/gold/004.webp?art=8b4f94f55dd2608b"
+      }
     },
     {
       "id": "005",
@@ -133,24 +193,55 @@
       "evoFrom": "Charari",
       "attacks": [
         {
-          "name": "Ember Bounce",
-          "cost": [
-            "Fire"
-          ],
-          "dmg": "20"
-        },
-        {
-          "name": "Hot Cocoa Hop",
+          "name": "Flame Dash",
           "cost": [
             "Fire",
             "Colorless"
           ],
           "dmg": "60"
+        },
+        {
+          "name": "Heat Swipe",
+          "cost": [
+            "Fire",
+            "Fire",
+            "Colorless"
+          ],
+          "dmg": "80"
         }
       ],
-      "flavor": "Ari says the cocoa needs more sparks.",
-      "src": "assets/gold/005.webp?art=29a8c41e8d0d56a4",
-      "originalSrc": "assets/cards/005-charmeleari.png?art=074469f20592e481"
+      "flavor": "Its fiery spirit drives it always forward.",
+      "src": "assets/cards/005-charmeleari.png?art=074469f20592e481",
+      "originalSrc": "assets/cards/005-charmeleari.png?art=074469f20592e481",
+      "gold": {
+        "id": "005",
+        "name": "Charmeleari",
+        "number": "005/151",
+        "type": "Fire",
+        "rarity": "Uncommon",
+        "stage": "Stage 1",
+        "hp": 90,
+        "evoFrom": "Charari",
+        "attacks": [
+          {
+            "name": "Ember Bounce",
+            "cost": [
+              "Fire"
+            ],
+            "dmg": "20"
+          },
+          {
+            "name": "Hot Cocoa Hop",
+            "cost": [
+              "Fire",
+              "Colorless"
+            ],
+            "dmg": "60"
+          }
+        ],
+        "flavor": "Ari says the cocoa needs more sparks.",
+        "src": "assets/gold/005.webp?art=29a8c41e8d0d56a4"
+      }
     },
     {
       "id": "006",
@@ -159,28 +250,61 @@
       "type": "Fire",
       "rarity": "Rare",
       "stage": "Stage 2",
-      "hp": 110,
+      "hp": 150,
       "evoFrom": "Charmeleari",
       "attacks": [
         {
-          "name": "Backyard Blaze",
+          "name": "Inferno Flight",
           "cost": [
-            "Fire"
-          ],
-          "dmg": "30"
-        },
-        {
-          "name": "Dragon Zoomies",
-          "cost": [
+            "Fire",
             "Fire",
             "Colorless"
           ],
-          "dmg": "80"
+          "dmg": "120"
+        },
+        {
+          "name": "Sky Blaze",
+          "cost": [
+            "Fire",
+            "Fire",
+            "Fire",
+            "Fire"
+          ],
+          "dmg": "200"
         }
       ],
-      "flavor": "Ari is cleared for backyard takeoff.",
-      "src": "assets/gold/006.webp?art=729f84934a4e7506",
-      "originalSrc": "assets/cards/006-charizari.png?art=d290a0ccb9580a3d"
+      "flavor": "Its flames light the sky and inspire all below.",
+      "src": "assets/cards/006-charizari.png?art=d290a0ccb9580a3d",
+      "originalSrc": "assets/cards/006-charizari.png?art=d290a0ccb9580a3d",
+      "gold": {
+        "id": "006",
+        "name": "Charizari",
+        "number": "006/151",
+        "type": "Fire",
+        "rarity": "Rare",
+        "stage": "Stage 2",
+        "hp": 110,
+        "evoFrom": "Charmeleari",
+        "attacks": [
+          {
+            "name": "Backyard Blaze",
+            "cost": [
+              "Fire"
+            ],
+            "dmg": "30"
+          },
+          {
+            "name": "Dragon Zoomies",
+            "cost": [
+              "Fire",
+              "Colorless"
+            ],
+            "dmg": "80"
+          }
+        ],
+        "flavor": "Ari is cleared for backyard takeoff.",
+        "src": "assets/gold/006.webp?art=729f84934a4e7506"
+      }
     },
     {
       "id": "007",
