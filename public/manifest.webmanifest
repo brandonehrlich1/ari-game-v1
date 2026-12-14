@@ -1,11 +1,11 @@
 {
-  "name": "AriMon Card Hunt",
+  "name": "AriMon Go",
   "short_name": "AriMon",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#e21b23",
+  "background_color": "#10131b",
+  "theme_color": "#10131b",
   "icons": [
     {
       "src": "ari-icon.svg",

@@ -1,3 +1,4 @@
+import { pin } from './integrity.js';
 /* Stuffies: local creator, camera matching, and binder extension. */
 import { normalize, matchViews, frameCrop, advanceMatch, confirmMatch, mergeReferences, referenceName, rankViews, applyTraining } from './stuffies-match.js';
 import { HOSTED_VERSION, HOSTED_STUFFIES, hostedIdentity, nextCatch, resolveOfficialStuffyCard } from './stuffies-catalog.js?v=5';
@@ -35,7 +36,7 @@ async function store(mode, operation) {
   });
 }
 const rawRecords=()=>store('readonly',(s,set)=>{const r=s.getAll();r.onsuccess=()=>set(r.result);});
-let hostedPromise=null,hostedError='';
+let rosterPromise,hostedPromise=null,hostedError='';
 function installHosted(seed, prepared, placeholder=false) {
   const version=seed.referenceVersion||HOSTED_VERSION;
   return store('readwrite',(s,set)=>{
@@ -46,6 +47,10 @@ function installHosted(seed, prepared, placeholder=false) {
       if(existing&&(placeholder||existing.hostedVersion>=version)){set(existing);return;}
       if(existing){
         const item={...existing,hostedKey:seed.key,hostedVersion:version,refs:mergeReferences(existing.refs||[],prepared.refs)};
+        if(existing.hostedVersion===0&&existing.id===seed.id){
+          item.art=prepared.art;
+          item.card=prepared.card;
+        }
         s.put(item);set(item);
       }else{
         const item={id:seed.id,name:seed.name,hostedKey:seed.key,hostedVersion:placeholder?0:version,rarity:seed.rarity||'Common',refs:prepared.refs,art:prepared.art,card:prepared.card,claimed:false,catchCount:0,createdAt:Date.now()};
@@ -55,44 +60,50 @@ function installHosted(seed, prepared, placeholder=false) {
   });
 }
 async function hostedPhoto(view) {
-  const res=await fetch('assets/stuffies/'+view+'.webp');
+  const res=await fetch('assets/stuffies/'+view+'.webp',{signal:AbortSignal.timeout(12000)});
   if(!res.ok)throw Error('Hosted reference unavailable: '+view);
   return fitImage(await decode(await res.blob()),768);
 }
-async function ensureHosted() {
-  if(!hostedPromise)hostedPromise=(async()=>{
-    const errors=[];
-    for(const seed of HOSTED_STUFFIES.filter(s=>s.previewCard)){
-      await installHosted(seed,{refs:[],art:seed.preview||seed.previewCard,card:seed.previewCard},true);
-    }
-    const existing=await rawRecords();
-    // Install bonus characters before any network-dependent recognition initialization.
-    const ordered=[...HOSTED_STUFFIES].sort((a,b)=>Number(Boolean(b.bonusCard))-Number(Boolean(a.bonusCard)));
-    for(const seed of ordered){
-      if(existing.some(r=>hostedIdentity(r,seed)&&r.hostedVersion>=(seed.referenceVersion||HOSTED_VERSION)))continue;
-      try{
-        if(!seed.views.length&&seed.bonusCard){
-          // The hosted SVG is already the card. Do not gate roster registration on
-          // SVG decoding, canvas serialization, or the recognition model.
-          await installHosted(seed,{refs:[],art:seed.bonusCard.src,card:seed.bonusCard.src});
-          continue;
-        }
-        const photos=await Promise.all(seed.views.map(hostedPhoto));
-        while(inference)await inference.catch(()=>{});
-        const m=await model(),vectors=[];
-        for(const photo of photos)vectors.push(...await referenceVectors(m,photo));
-        const refs=mergeReferences([],vectors);
-        if(refs.length<2)throw Error('Hosted recognition references incomplete');
-        const source=renderCutout(photos[0],26);
-        await installHosted(seed,{refs,art:await asBlob(source),card:await asBlob(drawCard(source,seed.name,'Common'))});
-      }catch(e){errors.push(seed.name+': '+e.message);}
-    }
-    hostedError=errors.join('; ');
-    if(errors.length){hostedPromise=null;console.warn('Hosted stuffies:',hostedError);}
-  })().catch(e=>{hostedError=e.message;hostedPromise=null;console.warn('Hosted stuffies:',e);});
+function registerHostedRoster() {
+  if(!rosterPromise)rosterPromise=Promise.all(HOSTED_STUFFIES.map(seed=>{
+    const photo=seed.preview||(seed.views.length?'assets/stuffies/'+seed.views[0]+'.webp':'');
+    const card=seed.previewCard||seed.bonusCard?.src||photo;
+    return installHosted(seed,{refs:[],art:photo||card,card},Boolean(seed.views.length));
+  })).catch(error=>{rosterPromise=null;throw error;});
+  return rosterPromise;
+}
+async function records(){await registerHostedRoster();return rawRecords();}
+function ensureHosted() {
+  if(!hostedPromise){
+    const job=(async()=>{
+      const existing=await records();
+      const pending=HOSTED_STUFFIES.filter(seed=>seed.views.length&&!existing.some(r=>
+        hostedIdentity(r,seed)&&r.hostedVersion>=(seed.referenceVersion||HOSTED_VERSION)));
+      if(!pending.length)return [];
+      // A failed model download should end this attempt for the whole roster.
+      const m=await model();
+      const errors=[];
+      for(const seed of pending){
+        try{
+          const photos=await Promise.all(seed.views.map(hostedPhoto));
+          while(inference)await inference.catch(()=>{});
+          const vectors=[];
+          for(const photo of photos)vectors.push(...await referenceVectors(m,photo));
+          const refs=mergeReferences([],vectors);
+          if(refs.length<2)throw Error('Hosted recognition references incomplete');
+          const source=renderCutout(photos[0],26);
+          await installHosted(seed,{refs,art:await asBlob(source),card:await asBlob(drawCard(source,seed.name,seed.rarity||'Common'))});
+        }catch(e){errors.push(seed.name+': '+e.message);}
+      }
+      return errors;
+    })().catch(error=>[error.message]).then(errors=>{
+      hostedError=errors.join('; ');
+      if(errors.length){hostedPromise=null;console.warn('Hosted stuffies:',hostedError);}
+    });
+    hostedPromise=job;
+  }
   return hostedPromise;
 }
-async function records(){await ensureHosted();return rawRecords();}
 const addRecord=r=>store('readwrite',(s)=>s.add(r));
 function readStuffy(id){
   return store('readonly',(s,set)=>{const r=s.get(id);r.onsuccess=()=>set(r.result);});
@@ -140,6 +151,45 @@ function claim(id) {
       const item=r.result;
       const caught=nextCatch(item,Date.now());if(!caught){set(null);return;}
       s.put(caught.record);set(caught);
+    };
+  });
+}
+function hostedRecord(records, seed) {
+  return records.find(record=>record.id===seed.id)||records.find(record=>record.hostedKey===seed.key);
+}
+export async function getHostedClaimIds() {
+  const records=await rawRecords();
+  return HOSTED_STUFFIES.filter(seed=>hostedRecord(records,seed)?.claimed).map(seed=>seed.id);
+}
+export async function mergeHostedClaimIds(ids) {
+  const incoming=new Set(ids);
+  if(!HOSTED_STUFFIES.some(seed=>incoming.has(seed.id)))return false;
+  await registerHostedRoster();
+  return store('readwrite',(objectStore,set)=>{
+    const request=objectStore.getAll();
+    request.onsuccess=()=>{
+      let changed=false;
+      for(const seed of HOSTED_STUFFIES){
+        if(!incoming.has(seed.id))continue;
+        const existing=hostedRecord(request.result,seed);
+        if(existing?.claimed)continue;
+        const at=Date.now();
+        if(existing){
+          objectStore.put({...existing,claimed:true,claimedAt:existing.claimedAt||at,catchCount:Math.max(1,existing.catchCount||0)});
+        }else{
+          // An older browser may have a personal toy with the same name.
+          // Keep that record intact and create a separate hosted claim.
+          const photo=seed.preview||(seed.views.length?'assets/stuffies/'+seed.views[0]+'.webp':'');
+          const card=seed.previewCard||seed.bonusCard?.src||photo;
+          objectStore.add({
+            id:seed.id,name:seed.name,hostedKey:seed.key,hostedVersion:0,
+            rarity:seed.rarity||'Common',art:photo||card,card,refs:[],
+            claimed:true,claimedAt:at,catchCount:1,createdAt:at
+          });
+        }
+        changed=true;
+      }
+      set(changed);
     };
   });
 }
@@ -208,7 +258,7 @@ function square(source,w,h,ratio=1) {
 }
 function script(src) {
   return new Promise((resolve,reject)=>{
-    const s=document.createElement('script');s.src=src;s.async=true;
+    const s=document.createElement('script');pin(s,src);s.async=true;
     const timer=setTimeout(()=>{s.remove();reject(Error('Recognition library download timed out'));},30000);
     s.onload=()=>{clearTimeout(timer);resolve();};
     s.onerror=()=>{clearTimeout(timer);s.remove();reject(Error('Recognition library could not load'));};
@@ -219,8 +269,13 @@ async function model() {
   if(!modelPromise) modelPromise=(async()=>{
     if(!window.tf)await script('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js');
     if(!window.mobilenet)await script('https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js');
-    await window.tf.ready();
-    return window.mobilenet.load({version:2,alpha:1.0});
+    let timer;
+    const loading=window.tf.ready().then(()=>window.mobilenet.load({version:2,alpha:1.0}));
+    try{
+      return await Promise.race([loading,new Promise((_,reject)=>{
+        timer=setTimeout(()=>reject(Error('Recognition model download timed out')),30000);
+      })]);
+    }finally{clearTimeout(timer);}
   })().catch(e=>{modelPromise=null;throw e;});
   return modelPromise;
 }
@@ -248,7 +303,7 @@ function section(name) {
   if(name!=='live-teach')stopLiveTeach();
   for(const x of panel.querySelectorAll('[data-stuffies-view]'))x.classList.toggle('hidden',x.dataset.stuffiesView!==name);
 }
-function stopScan() {
+export function stopScan() {
   active=false;scanGeneration++;clearTimeout(scanTimer);
   liveVideo=null;liveRoster=[];liveModel=null;readyMatch=null;tracking={id:null,count:0};hideTarget();huntStatus('');
 }
@@ -256,27 +311,52 @@ function close() {if(busy||tapBusy)return;stopLiveTeach();stopScan();panel.class
 function open() {
   if(tapBusy)return;hooks.closeGallery?.();panel.classList.remove('hidden');showHome();
 }
+let homeRequest=0;
 async function showHome() {
   stopScan();section('home');
+  const request=++homeRequest;
   const list=$('stuffies-list');list.replaceChildren();
-  try {
-    status('stuffies-count','Loading hosted stuffies and saved collection…');
-    const items=(await records()).sort((a,b)=>a.name.localeCompare(b.name));
-    status('stuffies-count',items.filter(x=>x.claimed).length+' of '+items.length+' stuffed animals claimed'+(hostedError?' · Some hosted references failed to load; reopen setup to retry.':''));
-    for(const r of items){
-      const row=document.createElement('div');row.className='stuffies-roster-row';
-      const img=document.createElement('img');img.src=asset(r,'art');img.alt='';
-      const label=document.createElement('span');label.textContent=r.name+' · '+(r.claimed?'Caught '+Math.max(1,r.catchCount||0)+' times':(r.refs?.length||0)<2?'Needs camera training':'Ready to find')+' · '+(r.trainingCount||0)+' trained views · '+(r.refs?.length||0)+' reference samples';
-      const train=document.createElement('label');train.className='stuffies-train';train.textContent='Teach views';
-      const input=document.createElement('input');input.type='file';input.accept='image/*';input.multiple=true;
-      input.setAttribute('aria-label','Add reference photos for '+r.name);
-      input.addEventListener('change',async()=>{const files=Array.from(input.files||[]);input.value='';await teach(r.id,r.name,files);});
-      train.append(input);
-      const live=document.createElement('button');live.type='button';live.className='stuffies-live-button';live.textContent='Teach live';live.addEventListener('click',()=>{if(!busy)void startLiveTeach(r);});
-      const controls=document.createElement('div');controls.className='stuffies-train-controls';controls.append(live,train);
-      row.append(img,label,controls);list.append(row);
+  const rows=new Map();
+  const isCurrent=()=>request===homeRequest&&!panel.classList.contains('hidden')&&
+    !panel.querySelector('[data-stuffies-view="home"]').classList.contains('hidden');
+  const render=items=>{
+    const ordered=items.sort((a,b)=>a.name.localeCompare(b.name));
+    status('stuffies-count',items.filter(x=>x.claimed).length+' of '+items.length+' stuffed animals claimed'+
+      (hostedError?' · Some hosted references are unavailable. Reopen setup to retry.':''));
+    for(const r of ordered){
+      if(!rows.has(r.id)){
+        const row=document.createElement('div');row.className='stuffies-roster-row';
+        const img=document.createElement('img');img.alt='';
+        const label=document.createElement('span');
+        const train=document.createElement('label');train.className='stuffies-train';train.textContent='Teach views';
+        const input=document.createElement('input');input.type='file';input.accept='image/*';input.multiple=true;
+        input.setAttribute('aria-label','Add reference photos for '+r.name);
+        input.addEventListener('change',async()=>{const files=Array.from(input.files||[]);input.value='';await teach(r.id,r.name,files);});
+        train.append(input);
+        const live=document.createElement('button');live.type='button';live.className='stuffies-live-button';live.textContent='Teach live';
+        const entry={r,img,label};
+        live.addEventListener('click',()=>{if(!busy)void startLiveTeach(entry.r);});
+        const controls=document.createElement('div');controls.className='stuffies-train-controls';controls.append(live,train);
+        row.append(img,label,controls);list.append(row);
+        rows.set(r.id,entry);
+      }
+      const entry=rows.get(r.id);
+      entry.r=r;
+      entry.img.src=asset(r,'art');
+      entry.label.textContent=r.name+' · '+(r.claimed?'Caught '+Math.max(1,r.catchCount||0)+' times':(r.refs?.length||0)<2?'Needs camera training':'Ready to find')+' · '+(r.trainingCount||0)+' trained views · '+(r.refs?.length||0)+' reference samples';
     }
-  } catch(e){status('stuffies-count','Could not read this device’s collection: '+e.message);}
+  };
+  try {
+    status('stuffies-count','Loading this device’s stuffies…');
+    const items=await records();
+    if(!isCurrent())return;
+    render(items);
+    void ensureHosted().then(async()=>{
+      if(!isCurrent()||busy)return;
+      const hydrated=await rawRecords();
+      if(isCurrent()&&!busy)render(hydrated);
+    }).catch(e=>console.warn('Could not refresh hosted stuffies:',e));
+  } catch(e){if(isCurrent())status('stuffies-count','Could not read this device’s collection: '+e.message);}
 }
 function stopLiveTeach(){
   teachGeneration++;teaching=null;
@@ -465,9 +545,26 @@ export async function startStuffiesHunt(video) {
   stopScan();liveVideo=video;const generation=scanGeneration;
   try{
     huntStatus('Preparing stuffy recognition…');
-    const roster=await records();if(generation!==scanGeneration)return;liveRoster=roster;
-    if(!liveRoster.length){huntStatus(hostedError?'Could not load hosted stuffies · reopen Stuffies setup to retry':'Add a stuffy to start');return;}
+    const saved=await records();if(generation!==scanGeneration)return;liveRoster=saved;
     if(!video?.srcObject){huntStatus('Camera unavailable · Ari Balls still work');return;}
+    const ready=()=>liveRoster.some(record=>record.refs?.length>=2);
+    const hydration=ensureHosted();
+    const refresh=async()=>{
+      const updated=await rawRecords();
+      if(generation===scanGeneration)liveRoster=updated;
+    };
+    if(!ready()){
+      await hydration;
+      if(generation!==scanGeneration)return;
+      await refresh();
+      if(generation!==scanGeneration)return;
+      if(!ready()){
+        huntStatus(hostedError?'Could not load hosted stuffies · reopen Stuffies setup to retry':'Add or train a stuffy to start');
+        return;
+      }
+    }else{
+      void hydration.then(refresh).catch(e=>console.warn('Could not refresh hunt roster:',e));
+    }
     huntStatus('Loading stuffy recognition…');
     const loadedModel=await model();if(generation!==scanGeneration)return;liveModel=loadedModel;
     active=true;

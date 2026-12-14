@@ -632,7 +632,7 @@ function editCard(record) {
         card_number: edits.number,
         set: edits.setName,
         status: 'pending review', confidence: 'Unresolved', catalogId: '', catalogUrl: '',
-        catalogImage: '', artist: '', hp: '', price: null, priceDate: '', priceSource: '',
+        catalogImage: '', scanDescriptor: '', artist: '', hp: '', price: null, priceDate: '', priceSource: '',
         types: [], attacks: [], abilities: [], stage: '', regulationMark: '',
         matchStatus: 'Identity edited locally', alternatives: []
       });
@@ -675,6 +675,7 @@ function catalogDetails(id) {
 }
 function catalogEdits(card, record) {
   return {
+    scanDescriptor: card.id===record.catalogId ? record.scanDescriptor : '',
     catalogId: card.id,
     catalogUrl: 'https://www.tcgdex.net/database/' + encodeURIComponent(card.id),
     scan: card.image ? card.image + '/high.webp' : record.scan,
@@ -709,7 +710,7 @@ async function lookupPrinting(record, section, launch) {
           const selected = await catalogDetails(candidate.id);
           const latest = records.find(item => item.id === record.id);
           if (!latest || !confirm('Use ' + selected.id + ' as this card’s catalog printing?')) return;
-          const clearPrice = selected.id !== latest.catalogId ? { price: null, priceDate: '', priceSource: '' } : {};
+          const clearPrice = selected.id !== latest.catalogId ? { scanDescriptor: '', price: null, priceDate: '', priceSource: '' } : {};
           if (await update(replaceCard(latest, { ...catalogEdits(selected, latest), ...clearPrice }))) inspect(latest.id);
           else panel.prepend(element('p', 'This printing could not be saved.'));
         } catch {

@@ -22,8 +22,9 @@ let config = null;
 let characters = [];
 const $ = (id) => document.getElementById(id);
 
-async function load() {
-  config = await resolveConfig();
+async function load(preserveConfig = false) {
+  if (preserveConfig && config) collect();
+  if (!preserveConfig || !config) config = await resolveConfig();
   config.characters = config.characters || {};
   const resolved = await resolveCharacters();
   characters = resolved.characters;
@@ -119,7 +120,7 @@ function renderCharacters() {
       del.addEventListener('click', async () => {
         await deleteCharacter(c.id);
         delete config.characters[c.id];
-        await load();
+        await load(true);
       });
       tools.appendChild(del);
     }
@@ -171,7 +172,7 @@ $('uploadInput').addEventListener('change', async (e) => {
   $('uploadStatus').textContent = `Uploading ${files.length}…`;
   for (const f of files) await addCharacterFromFile(f);
   e.target.value = '';
-  await load();
+  await load(true);
   toast(`Added ${files.length} character${files.length > 1 ? 's' : ''}`);
 });
 
@@ -179,7 +180,7 @@ $('clearBtn').addEventListener('click', async () => {
   if (!confirm('Remove all uploaded characters from this device?')) return;
   await clearCharacters();
   config.characters = {};
-  await load();
+  await load(true);
   toast('Cleared uploaded characters');
 });
 

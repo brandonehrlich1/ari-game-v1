@@ -178,11 +178,35 @@ export async function exportPack() {
 
 export async function importPack(pack) {
   if (!pack || !Array.isArray(pack.characters)) throw new Error('Invalid pack file');
-  for (const c of pack.characters) {
+  // Decode and validate before writing so a bad record cannot leave a partial import.
+  const records = await Promise.all(pack.characters.map(async (c) => {
+    if (!c || typeof c.id !== 'string' || !c.id || typeof c.name !== 'string' ||
+        typeof c.data !== 'string' || !c.data.startsWith('data:')) {
+      throw new Error('Invalid character in pack');
+    }
     const blob = await dataUrlToBlob(c.data);
-    await withStore('characters', 'readwrite', (s) =>
-      s.put({ id: c.id, name: c.name, type: c.type, blob, addedAt: Date.now() })
-    );
+    return { id: c.id, name: c.name, type: c.type || blob.type || 'image/png', blob, addedAt: Date.now() };
+  }));
+  if (pack.config != null && (typeof pack.config !== 'object' || Array.isArray(pack.config))) {
+    throw new Error('Invalid config in pack');
   }
-  if (pack.config) await saveConfig(pack.config);
+  const db = await openDb();
+  try {
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(['characters', 'meta'], 'readwrite');
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error || new Error('Import failed'));
+      tx.onabort = () => reject(tx.error || new Error('Import aborted'));
+      try {
+        const store = tx.objectStore('characters');
+        for (const record of records) store.put(record);
+        if (pack.config) tx.objectStore('meta').put(pack.config, 'config');
+      } catch (err) {
+        tx.abort();
+        reject(err);
+      }
+    });
+  } finally {
+    db.close();
+  }
 }

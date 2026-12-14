@@ -2,25 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Admin · AR Character Hunt</title>
+  <title>Setup · AriMon Go</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="admin.css" />
 </head>
 <body>
   <header class="topbar">
-    <h1>AR Character Hunt — Setup</h1>
+    <h1>AriMon Go · Setup</h1>
     <div class="actions">
       <button id="exportBtn" class="ghost">Export pack</button>
       <label class="ghost filebtn">Import pack<input id="importInput" type="file" accept="application/json" hidden /></label>
       <button id="saveBtn">Save settings</button>
-      <a href="index.html" class="ghost link">Play →</a>
+      <a href="index.html" class="ghost link">Home →</a>
     </div>
   </header>
 
   <main>
     <section class="panel">
       <h2>Characters <span id="charcount" class="badge">0</span></h2>
-      <p class="muted">Upload your cast (aim for <b>151–200</b> images — PNG, JPG, SVG, WebP). Each image becomes a character; the filename becomes its name. Everything is stored on this device.</p>
+      <p class="muted">Manage local character packs. These are separate from the numbered AriMon set and physical cards. Each image becomes a character; the filename becomes its name. Everything is stored on this device.</p>
       <label class="upload">
         <input id="uploadInput" type="file" accept="image/*" multiple hidden />
         <span>＋ Upload character images</span>
@@ -35,7 +35,7 @@
 
     <section class="panel">
       <h2>Spawn behavior</h2>
-      <p class="muted">How many spheres appear and how far apart they sit in physical space.</p>
+      <p class="muted">Room hunts use four Ari Balls. These spacing controls are for metric mode.</p>
       <div class="grid">
         <label>Spheres per area (count)<input id="spawn-count" type="number" min="1" max="200" /></label>
         <label>Min spacing (feet)<input id="spawn-min" type="number" min="3" max="100" /></label>

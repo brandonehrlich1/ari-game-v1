@@ -98,3 +98,8 @@ label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color:
   border-radius: 12px; padding: 12px 18px; font-weight: 600;
 }
 .hidden { display: none; }
+body{background:#10131b}
+.topbar{background:#151923}
+.panel{background:#181e2a;border-color:#333d4e}
+#saveBtn{background:#f4cc84;color:#201f24}
+@media(max-width:600px){.topbar{position:static}.actions{flex-wrap:wrap}.char{grid-template-columns:44px minmax(0,1fr) auto}.char .freq{grid-row:2;grid-column:1/-1}.charactions input{min-width:0}main,.panel{min-width:0}.grid{grid-template-columns:1fr}}

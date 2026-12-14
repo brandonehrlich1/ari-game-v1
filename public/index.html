@@ -2,40 +2,49 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>AriMon Card Hunt</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>AriMon Go</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="AriMon" />
-  <meta name="theme-color" content="#e21b23" />
+  <meta name="theme-color" content="#10131b" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="ari-icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2" />
-  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-  <script src="https://unpkg.com/aframe-look-at-component@1.0.0/dist/aframe-look-at-component.min.js"></script>
+  <link rel="stylesheet" data-card-scanner href="card-scanner.css">
+  <link rel="stylesheet" data-device-style href="device.css">
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
   <video id="passthrough" class="hidden" autoplay playsinline muted></video>
 
-  <div id="gate" class="overlay">
-    <div class="card">
-      <h1>AriMon Card Hunt</h1>
-      <p>Find hidden Ari Balls and your real stuffed animals. Tap either one to catch its card.</p>
-      <ul class="reqs">
-        <li>📷 Allow camera access</li>
-        <li>🎴 Collect the first AriMon set</li>
-        <li>🔎 Pan around slowly to discover nearby Ari Balls</li>
-      </ul>
-      <button id="start">Start hunting</button>
-      <button id="stuffies-open" class="stuffies-action" type="button">🧸 Manage stuffies</button>
-      <p id="mode" class="hint">Checking AR support…</p>
-      <a class="adminlink" href="physical-collection.html">Physical card collection →</a><br><a class="adminlink" href="admin.html">Admin tools →</a>
+  <main id="gate" class="overlay">
+    <div class="home">
+      <header><h1>AriMon <em>Go</em></h1><button id="devices" type="button">My devices</button></header>
+      <section class="adventure">
+        <div class="orbit"><img alt="" src="assets/F5BAFFD4-8565-45B8-8E75-AEC99FAD12BB.png"></div>
+        <div class="intro"><small>ROOM HUNT</small><h2>Ready, Ari?</h2>
+          <p id="hunt-tip">Find four hidden Ari Balls or tap a real stuffy.</p></div>
+        <button id="start" type="button">Start hunting <span>→</span></button>
+        <label class="mix"><input id="mixed" type="checkbox" checked> Include my physical cards</label>
+        <p id="mode" role="status"></p>
+      </section>
+      <div class="home-title"><h2>My binder</h2><button id="scan" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M2 12h20"/></svg>Scan a card</button></div>
+      <nav id="shelves" aria-label="Binder sections">
+        <button data-shelf="ari"><span class="tile">A</span><span>AriMon<small id="ari-summary">My game cards</small></span></button>
+        <button data-shelf="physical"><span class="tile">◇</span><span>My Cards<small id="physical-summary">Physical collection</small></span></button>
+        <button data-shelf="stuffies"><span class="tile">★</span><span>Stuffies<small id="toy-summary">My real-life friends</small></span></button>
+      </nav>
+      <div class="utilities"><button id="vault-open">Collector Vault</button><button id="stuffies-open">Manage stuffies</button><button id="admin-open">Setup</button></div>
+      <button id="sync-status" type="button">Saved on this device</button>
     </div>
-  </div>
-
+  </main>
+  <dialog id="workspace"><header><button id="workspace-back">← Back</button><strong id="workspace-title"></strong></header><iframe title="AriMon tools" id="tool"></iframe></dialog>
+  <dialog id="conflict"><h2>Two versions of My Cards</h2><p>Both copies have edits. Choose the version to keep. A backup stays on this device.</p><button value="remote">Use synced copy</button><button value="local">Use this device</button><button value="">Decide later</button></dialog>
+  <div id="flat-hunt" class="hidden"></div>
   <div id="hud" class="hud hidden">
-    <div class="brand"><span class="brand-mark">◓</span>AriMon</div>
+    <button class="brand" id="end-hunt">← Home</button>
     <div id="score" class="score" aria-label="Collection progress">🎴 <b id="count">0</b><span class="score-sep">/</span><span id="total">151</span></div>
     <button id="gallery-open" class="pillbtn" type="button">Binder</button>
     <button id="regen" class="regen" type="button" title="Refresh hunt" aria-label="Refresh hunt">⟲</button>
@@ -53,7 +62,7 @@
       <div id="reveal-model" class="reveal-model hidden"></div>
       <p id="reveal-model-hint" class="stuffies-note hidden">Drag to rotate your 3D friend.</p>
       <button id="reveal-model-toggle" class="stuffies-action hidden" type="button">View 3D friend</button>
-      <button id="reveal-close">Keep hunting</button>
+      <p id="card-info"></p><button id="reveal-close">Keep hunting</button>
     </div>
   </div>
 
@@ -66,6 +75,7 @@
         </div>
         <button id="gallery-close" class="iconbtn" type="button" aria-label="Close binder">×</button>
       </div>
+      <nav id="binder-tabs" aria-label="Binder sections"><button data-shelf="ari">AriMon</button><button data-shelf="physical">My Cards</button><button data-shelf="stuffies">Stuffies</button></nav>
       <div id="gallery-progress" class="panel-progress">0 collected</div>
       <div id="gallery-grid" class="gallery-grid"></div>
     </div>
@@ -115,7 +125,7 @@
     </div>
   </div>
 
-  <a-scene
+  <template id="scene-template"><a-scene
     id="scene"
     class="hidden"
     vr-mode-ui="enabled: false"
@@ -133,8 +143,8 @@
         cursor="rayOrigin: mouse; fuse: false"
         raycaster="objects: .catchable; far: 30"></a-entity>
     </a-camera>
-  </a-scene>
+  </a-scene></template>
 
-  <script type="module" src="game.js?v=5"></script>
+  <script type="module" src="game.js?v=8"></script>
 </body>
 </html>

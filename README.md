@@ -1,51 +1,20 @@
-# AR Character Hunt (ari-game-v1)
+# AriMon Go
 
-A mobile web AR game. Open the link on your phone, point the **back camera**
-around, and find characters floating inside glowing **spheres** scattered every
-**10–20 feet** in real physical space — **indoors or outdoors**. Tap (or walk
-into) a sphere to catch the character.
+[Open the app](https://brandonehrlich1.github.io/ari-game-v1/). The home screen includes a room hunt, an on-device card scanner, the collector vault and a binder with AriMon, My Cards and Stuffies sections. The camera is optional for browsing. A mixed hunt awards two numbered AriMon and two physical-card finds. With the physical-card option off or the vault empty, all four are AriMon. Finds never create physical copies.
 
-Fully **self-contained**: upload your cast of **151–200 characters** right in
-the app (no accounts, no backend). Everything runs as a static site.
+## One private profile
 
-## 🔗 Live link
+The static interface and bundled game assets are public. The shared inventory lives in a private Supabase schema. The only client credential committed to the project is a publishable key. The SQL in `server/ari-profile.sql` sets up the private tables and device RPC. Initial provisioning also requires the SHA-256 digest of a randomly generated 32-byte lowercase hex parent key in an owner row. Keep that key file outside the repository.
 
-Deployed via GitHub Pages from `public/`:
+Open **My devices** and select the private parent key file on a trusted device. Use **Create invitation** to pair each additional browser. Open the link in the intended browser, name the device and select **Pair device**. Each invitation lasts ten minutes and is consumed once. Creating another invalidates the previous one. Reopen parent controls using the file to revoke a device. Anyone with the file has parent access.
 
-**https://brandonehrlich1.github.io/ari-game-v1/**
+The browser retains a device token and local inventory. Clearing site data or switching browser profiles requires pairing again. Revocation cuts off future sync. It cannot erase previously downloaded copies. Use a private device with a screen lock. Sites under this GitHub Pages origin share browser storage, so only deploy trusted code to that origin.
 
-(The `.github/workflows/deploy-pages.yml` workflow builds and publishes on every
-push. Admin/setup is at `…/ari-game-v1/admin.html`.)
+Sync runs after pairing, on return to the home screen, after catches and periodically while visible. Leave the vault using **Back** to sync inventory changes. Simultaneous edits to the same inventory revision trigger a choice of which copy to keep. Catch IDs merge. Synced data includes safe card metadata, catalog links, image comparison descriptors and built-in stuffy claims. Original photographs, video frames, custom toy images, training data and character packs stay local. Catalog images are requested from their hosts. Export a local backup before clearing browser data.
 
-## How it works
+## Development
 
-### Indoor + outdoor AR
-Placement is **metric**, so it isn't tied to GPS:
-
-- **WebXR (`immersive-ar`)** — on devices that support it (Android Chrome with
-  ARCore, AR headsets) you get full positional tracking: spheres are anchored
-  in the room and you **physically walk** between them, 10–20 ft apart, inside
-  or outside.
-- **Look-around fallback** — on devices without WebXR AR (e.g. iOS Safari) the
-  app uses the live camera feed + gyroscope so you can pan around to find and
-  tap spheres arranged on a viewable dome.
-
-### Characters: upload in the app
-Open **admin.html**, tap **Upload character images**, and select your images
-(PNG/JPG/SVG/WebP). Each image becomes a character (the filename becomes its
-name). They're stored on the device via **IndexedDB** — no server needed. Until
-you upload your own, a 12-character seed cast ships with the site.
-
-- **Frequency** — per-character relative spawn weight (0 disables, higher = more
-  common).
-- **Sphere style** — set a default look (radius, color, opacity, metalness,
-  roughness, character scale, wireframe, float) and override it per character.
-- **Spawn behavior** — count, min/max spacing (feet), spread radius.
-- **Export / Import pack** — move your characters + settings between devices as
-  a single JSON file.
-
-> Storage is per-device/per-browser. Set up your cast on the device you'll play
-> on, or use Export/Import to copy a pack across devices.
+Run `node --test tests/*.mjs` and `npm run check:cards`. For local testing, serve the public directory on localhost. Camera access on a phone requires HTTPS. A-Frame powers the look-around hunt. If it cannot load, four tap targets are still playable. Setup manages local packs and settings. The room hunt uses four fixed zones and the numbered card manifest. Metric spacing controls are reserved for metric mode.
 
 ## Run locally
 
@@ -85,14 +54,6 @@ of, or in addition to, in-app uploads): set `DRIVE_FOLDER_ID` +
 `GOOGLE_SERVICE_ACCOUNT_JSON` (see `.env.example`), run `npm run sync`, and
 commit. There's a manual `drive-sync` workflow for the same in CI. In-app
 uploads always take precedence over the baked-in default on a given device.
-
-## Notes
-
-- WebXR AR availability varies by device/browser; the fallback keeps the game
-  playable everywhere with a camera.
-- Possible follow-ups: persistent catches/score, rarity tiers, sound + haptics
-  on catch, and shared (server-backed) rosters so one admin's upload reaches all
-  players.
 
 ## Adding AriMon cards (no code edits)
 
