@@ -14,7 +14,7 @@
   <link rel="stylesheet" data-card-scanner href="card-scanner.css">
   <link rel="stylesheet" data-device-style href="device.css">
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="home.css?v=11">
+  <link rel="stylesheet" href="home.css?v=13">
 </head>
 <body>
   <video id="passthrough" class="hidden" autoplay playsinline muted></video>
@@ -58,11 +58,18 @@
     <div class="reveal-card-wrap">
       <div class="reveal-kicker">Caught AriMon</div>
       <h2 id="reveal-title">AriMon</h2>
-      <img id="reveal-img" alt="AriMon card" />
-      <div id="reveal-model" class="reveal-model hidden"></div>
-      <p id="reveal-model-hint" class="stuffies-note hidden">Drag to rotate your 3D friend.</p>
-      <button id="reveal-model-toggle" class="stuffies-action hidden" type="button">View 3D friend</button>
-      <p id="card-info"></p><button id="reveal-close">Keep hunting</button>
+      <div class="reveal-artwork">
+        <img id="reveal-img" alt="AriMon card" />
+        <div id="reveal-model" class="reveal-model hidden"></div>
+        <p id="reveal-model-hint" class="stuffies-note hidden">Drag to rotate your 3D friend.</p>
+        <button id="reveal-model-toggle" class="stuffies-action hidden" type="button">View 3D friend</button>
+      </div>
+      <div class="reveal-meta">
+        <p id="card-info"></p>
+        <p id="card-flavor" hidden></p>
+        <button id="reveal-original" type="button" hidden>Show original card</button>
+      </div>
+      <button id="reveal-close" type="button">Keep hunting</button>
     </div>
   </div>
 
@@ -75,7 +82,7 @@
         </div>
         <button id="gallery-close" class="iconbtn" type="button" aria-label="Close binder">×</button>
       </div>
-      <nav id="binder-tabs" aria-label="Binder sections"><button data-shelf="ari">AriMon</button><button data-shelf="physical">My Cards</button><button data-shelf="stuffies">Stuffies</button></nav>
+      <nav id="binder-tabs" aria-label="Binder sections"><button type="button" data-shelf="ari">AriMon</button><button type="button" data-shelf="physical">My Cards</button><button type="button" data-shelf="stuffies">Stuffies</button></nav>
       <div id="gallery-progress" class="panel-progress">0 collected</div>
       <div id="gallery-grid" class="gallery-grid"></div>
     </div>
@@ -145,6 +152,6 @@
     </a-camera>
   </a-scene></template>
 
-  <script type="module" src="game.js?v=12"></script>
+  <script type="module" src="game.js?v=13"></script>
 </body>
 </html>

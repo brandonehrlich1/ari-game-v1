@@ -4,259 +4,4417 @@
   "cards": [
     {
       "id": "001",
-      "number": "001/151",
       "name": "Turtwig Ari",
-      "src": "assets/cards/001-turtwig-ari.png?art=09d080a3170b00d6",
+      "number": "001/151",
       "type": "Grass",
-      "rarity": "Common"
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Tiny Tackle",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Garden Wiggle",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari brought the whole garden inside.",
+      "src": "assets/gold/001.webp?art=33ebbbffe9061b00",
+      "originalSrc": "assets/cards/001-turtwig-ari.png?art=09d080a3170b00d6"
     },
     {
       "id": "002",
-      "number": "002/151",
       "name": "Ivysari",
-      "src": "assets/cards/002-ivysari.png?art=42155b74bf33e6e3",
+      "number": "002/151",
       "type": "Grass",
-      "rarity": "Common"
+      "rarity": "Common",
+      "stage": "Stage 1",
+      "hp": 80,
+      "evoFrom": "BulbausAri",
+      "attacks": [
+        {
+          "name": "Leafy Lunch",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Viney Hug",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari insists the leaves are salad.",
+      "src": "assets/gold/002.webp?art=dbcaed6cafd46c89",
+      "originalSrc": "assets/cards/002-ivysari.png?art=42155b74bf33e6e3"
     },
     {
       "id": "003",
-      "number": "003/151",
       "name": "Venusari",
-      "src": "assets/cards/003-venusari.png?art=d1a9bda482adb15f",
+      "number": "003/151",
       "type": "Grass",
-      "rarity": "Rare"
+      "rarity": "Rare",
+      "stage": "Stage 2",
+      "hp": 120,
+      "evoFrom": "Ivysari",
+      "attacks": [
+        {
+          "name": "Big Bloom Boom",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Flower Fort",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Ari made a fort under the flower.",
+      "src": "assets/gold/003.webp?art=b2baa73637a6d0f9",
+      "originalSrc": "assets/cards/003-venusari.png?art=d1a9bda482adb15f"
     },
     {
       "id": "004",
-      "number": "004/151",
       "name": "Charari",
-      "src": "assets/cards/004-charari.png?art=14283b4beb98e289",
+      "number": "004/151",
       "type": "Fire",
-      "rarity": "Common"
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Sock Scorch",
+          "cost": [
+            "Fire"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Warm Wiggle",
+          "cost": [
+            "Fire",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari toasted one sock by accident.",
+      "src": "assets/gold/004.webp?art=8b4f94f55dd2608b",
+      "originalSrc": "assets/cards/004-charari.png?art=14283b4beb98e289"
     },
     {
       "id": "005",
-      "number": "005/151",
       "name": "Charmeleari",
-      "src": "assets/cards/005-charmeleari.png?art=074469f20592e481",
+      "number": "005/151",
       "type": "Fire",
-      "rarity": "Uncommon"
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "Charari",
+      "attacks": [
+        {
+          "name": "Ember Bounce",
+          "cost": [
+            "Fire"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Hot Cocoa Hop",
+          "cost": [
+            "Fire",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari says the cocoa needs more sparks.",
+      "src": "assets/gold/005.webp?art=29a8c41e8d0d56a4",
+      "originalSrc": "assets/cards/005-charmeleari.png?art=074469f20592e481"
     },
     {
       "id": "006",
-      "number": "006/151",
       "name": "Charizari",
-      "src": "assets/cards/006-charizari.png?art=d290a0ccb9580a3d",
-      "type": "Fire/Flying",
-      "rarity": "Rare"
+      "number": "006/151",
+      "type": "Fire",
+      "rarity": "Rare",
+      "stage": "Stage 2",
+      "hp": 110,
+      "evoFrom": "Charmeleari",
+      "attacks": [
+        {
+          "name": "Backyard Blaze",
+          "cost": [
+            "Fire"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Dragon Zoomies",
+          "cost": [
+            "Fire",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Ari is cleared for backyard takeoff.",
+      "src": "assets/gold/006.webp?art=729f84934a4e7506",
+      "originalSrc": "assets/cards/006-charizari.png?art=d290a0ccb9580a3d"
     },
     {
       "id": "007",
-      "number": "007/151",
       "name": "SquirtAri",
-      "src": "assets/cards/007_SquirtAri.png?art=ab33f451d84ce225",
+      "number": "007/151",
       "type": "Water",
-      "rarity": "Common"
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Tub Time Tap",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Bubble Trouble",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari splashed the ceiling again.",
+      "src": "assets/gold/007.webp?art=c905e8f43aa0293f",
+      "originalSrc": "assets/cards/007_SquirtAri.png?art=ab33f451d84ce225"
     },
     {
       "id": "008",
-      "number": "008/151",
       "name": "WartortAri",
-      "src": "assets/cards/008_WartortAri.png?art=7a066f6e0ae9b056",
+      "number": "008/151",
       "type": "Water",
-      "rarity": "Uncommon"
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "SquirtAri",
+      "attacks": [
+        {
+          "name": "Shell Shuffle",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Puddle Paddle",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari wears the shell to swim class.",
+      "src": "assets/gold/008.webp?art=bc7bad3815c3de05",
+      "originalSrc": "assets/cards/008_WartortAri.png?art=7a066f6e0ae9b056"
     },
     {
       "id": "009",
-      "number": "009/151",
       "name": "BlastAri",
-      "src": "assets/cards/009_BlastAri.png?art=6280f303c3599e72",
+      "number": "009/151",
       "type": "Water",
-      "rarity": "Rare"
+      "rarity": "Rare",
+      "stage": "Stage 2",
+      "hp": 110,
+      "evoFrom": "WartortAri",
+      "attacks": [
+        {
+          "name": "Cannon Bath",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Mega Splash",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Ari says bath time needs goggles.",
+      "src": "assets/gold/009.webp?art=fce90c64ee39061a",
+      "originalSrc": "assets/cards/009_BlastAri.png?art=6280f303c3599e72"
     },
     {
       "id": "010",
-      "number": "010/151",
       "name": "BulbausAri",
-      "src": "assets/cards/010_BulbausAri.png?art=2f25331efb7578d3",
+      "number": "010/151",
       "type": "Grass",
-      "rarity": "Common"
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 50,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Sprout Scout",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Seed Snack",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari planted snacks in the garden.",
+      "src": "assets/gold/010.webp?art=deb5a346897b02e9",
+      "originalSrc": "assets/cards/010_BulbausAri.png?art=2f25331efb7578d3"
     },
     {
       "id": "011",
-      "number": "011/151",
       "name": "CaterAri",
-      "src": "assets/cards/011_CaterAri.png?art=33e2a2684a60008f",
+      "number": "011/151",
       "type": "Grass",
-      "rarity": "Common"
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 50,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Leaf Munchies",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Cater Crawl",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari ate the leaf AND the napkin.",
+      "src": "assets/gold/011.webp?art=29d00b23d75d0175",
+      "originalSrc": "assets/cards/011_CaterAri.png?art=33e2a2684a60008f"
     },
     {
       "id": "012",
-      "number": "012/151",
       "name": "MetapodAri",
-      "src": "assets/cards/012_MetapodAri.png?art=5771d3022cf10289",
+      "number": "012/151",
       "type": "Grass",
-      "rarity": "Uncommon"
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "CaterAri",
+      "attacks": [
+        {
+          "name": "Blanket Cocoon",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Nap Attack",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari says this blanket is a costume.",
+      "src": "assets/gold/012.webp?art=587cbe98f02d6639",
+      "originalSrc": "assets/cards/012_MetapodAri.png?art=5771d3022cf10289"
     },
     {
       "id": "013",
-      "number": "013/151",
       "name": "ButterAri",
-      "src": "assets/cards/013_ButterAri.png?art=d5ba6b7ff3c24b52",
+      "number": "013/151",
       "type": "Grass",
-      "rarity": "Rare"
+      "rarity": "Rare",
+      "stage": "Stage 2",
+      "hp": 120,
+      "evoFrom": "MetapodAri",
+      "attacks": [
+        {
+          "name": "Flutter Fuss",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Rainbow Flap",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Ari left glitter on every flower.",
+      "src": "assets/gold/013.webp?art=43b8e484d5ea5980",
+      "originalSrc": "assets/cards/013_ButterAri.png?art=d5ba6b7ff3c24b52"
     },
     {
       "id": "014",
-      "number": "014/151",
       "name": "WeedAri",
-      "src": "assets/cards/014_WeedAri.png?art=08c2e3673fa32147",
+      "number": "014/151",
       "type": "Grass",
-      "rarity": "Common"
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Wiggly Walk",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Weedy Snack",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari found a snack under the leaf.",
+      "src": "assets/gold/014.webp?art=4374da569a74d66f",
+      "originalSrc": "assets/cards/014_WeedAri.png?art=08c2e3673fa32147"
     },
     {
       "id": "015",
-      "number": "015/151",
       "name": "KakunAri",
-      "src": "assets/cards/015_KakunAri.png?art=f17a6d57002e69e5",
+      "number": "015/151",
       "type": "Grass",
-      "rarity": "Uncommon"
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 70,
+      "evoFrom": "WeedAri",
+      "attacks": [
+        {
+          "name": "Cozy Casing",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Couch Cocoon",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari is busy being a sleeping bag.",
+      "src": "assets/gold/015.webp?art=f676516479400725",
+      "originalSrc": "assets/cards/015_KakunAri.png?art=f17a6d57002e69e5"
     },
     {
       "id": "016",
-      "number": "016/151",
       "name": "BeedrAri",
-      "src": "assets/cards/016_BeedrAri.png?art=2d0fc7e97c1c6596",
+      "number": "016/151",
       "type": "Grass",
-      "rarity": "Rare"
+      "rarity": "Rare",
+      "stage": "Stage 2",
+      "hp": 130,
+      "evoFrom": "KakunAri",
+      "attacks": [
+        {
+          "name": "Buzzing Buddy",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Picnic Patrol",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Ari has been promoted to picnic guard.",
+      "src": "assets/gold/016.webp?art=4082ba4c5817e663",
+      "originalSrc": "assets/cards/016_BeedrAri.png?art=2d0fc7e97c1c6596"
     },
     {
       "id": "017",
-      "number": "017/151",
       "name": "PidgeAri",
-      "src": "assets/cards/017_PidgeAri.png?art=0386b5dc56ed5489",
+      "number": "017/151",
       "type": "Colorless",
-      "rarity": "Common"
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Feather Flick",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Birdie Bounce",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari practices flying off the couch.",
+      "src": "assets/gold/017.webp?art=9ff536847399eb57",
+      "originalSrc": "assets/cards/017_PidgeAri.png?art=0386b5dc56ed5489"
     },
     {
       "id": "018",
-      "number": "018/151",
       "name": "PidgeottAri",
-      "src": "assets/cards/018_PidgeottAri.png?art=d18b98251f57f806",
+      "number": "018/151",
       "type": "Colorless",
-      "rarity": "Uncommon"
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 80,
+      "evoFrom": "PidgeAri",
+      "attacks": [
+        {
+          "name": "Windy Whoosh",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Nest Express",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari delivered twigs to the wrong nest.",
+      "src": "assets/gold/018.webp?art=20b28cd152f04b3b",
+      "originalSrc": "assets/cards/018_PidgeottAri.png?art=d18b98251f57f806"
+    },
+    {
+      "id": "019",
+      "name": "PidgeotAri",
+      "number": "019/151",
+      "type": "Colorless",
+      "rarity": "Rare",
+      "stage": "Stage 2",
+      "hp": 100,
+      "evoFrom": "PidgeottAri",
+      "attacks": [
+        {
+          "name": "Sky High Five",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Cloud Commute",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Ari waves at every cloud on the way.",
+      "src": "assets/gold/019.webp?art=0e52feddc0d7965b"
     },
     {
       "id": "020",
-      "number": "020/151",
       "name": "RattaAri",
-      "src": "assets/cards/020_RattaAri.png?art=5f8ac482f61e559a",
+      "number": "020/151",
       "type": "Colorless",
-      "rarity": "Common"
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Cheesy Cheeks",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Snack Scurry",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari found the cheese before bedtime.",
+      "src": "assets/gold/020.webp?art=9a23525abd50facc",
+      "originalSrc": "assets/cards/020_RattaAri.png?art=5f8ac482f61e559a"
     },
     {
       "id": "021",
-      "number": "021/151",
       "name": "RaticAri",
-      "src": "assets/cards/021_RaticAri.png?art=788ec85c0c4096a9",
+      "number": "021/151",
       "type": "Colorless",
-      "rarity": "Uncommon"
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "RattaAri",
+      "attacks": [
+        {
+          "name": "Crumb Chase",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Super Scurry",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari left a trail of cracker crumbs.",
+      "src": "assets/gold/021.webp?art=b3045d10546fd20a",
+      "originalSrc": "assets/cards/021_RaticAri.png?art=788ec85c0c4096a9"
     },
     {
       "id": "022",
-      "number": "022/151",
       "name": "SpearAri",
-      "src": "assets/cards/022_SpearAri.png?art=e4a193b411b1b912",
+      "number": "022/151",
       "type": "Colorless",
-      "rarity": "Common"
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 50,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Peckish Peck",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Fence Hop",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari is hungry again already.",
+      "src": "assets/gold/022.webp?art=bfdd9f60c6cfbb56",
+      "originalSrc": "assets/cards/022_SpearAri.png?art=e4a193b411b1b912"
     },
     {
       "id": "023",
-      "number": "023/151",
       "name": "FearAri",
-      "src": "assets/cards/023_FearAri.png?art=a30dd8599443ee5c",
+      "number": "023/151",
       "type": "Colorless",
-      "rarity": "Uncommon"
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "SpearAri",
+      "attacks": [
+        {
+          "name": "Big Beak Boop",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Swoopy Scoop",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari swooped in to grab the last fry.",
+      "src": "assets/gold/023.webp?art=b43dfade7bb825b1",
+      "originalSrc": "assets/cards/023_FearAri.png?art=a30dd8599443ee5c"
     },
     {
       "id": "024",
-      "number": "024/151",
       "name": "EkansAri",
-      "src": "assets/cards/024_EkansAri.png?art=71408233433c5c60",
+      "number": "024/151",
       "type": "Grass",
-      "rarity": "Common"
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Slinky Sneak",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Noodle Tangle",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari tied his shoelaces in a knot.",
+      "src": "assets/gold/024.webp?art=1bc0c64a50523aaa",
+      "originalSrc": "assets/cards/024_EkansAri.png?art=71408233433c5c60"
     },
     {
       "id": "025",
-      "number": "025/151",
       "name": "PikAriChu",
-      "src": "assets/cards/025_PikAriChu.png?art=59d10894c4ceb129",
+      "number": "025/151",
       "type": "Electric",
-      "rarity": "Rare"
+      "rarity": "Rare",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Static Hair",
+          "cost": [
+            "Electric",
+            "Colorless"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Couch Lightning",
+          "cost": [
+            "Electric",
+            "Electric"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Who rubbed a balloon on Ari?",
+      "src": "assets/gold/025.webp?art=b6e95497a15088ff",
+      "originalSrc": "assets/cards/025_PikAriChu.png?art=59d10894c4ceb129"
     },
     {
       "id": "026",
-      "number": "026/151",
       "name": "RaiAri",
-      "src": "assets/cards/026_RaiAri.png?art=494958dc6845e838",
+      "number": "026/151",
       "type": "Electric",
-      "rarity": "Rare"
+      "rarity": "Rare",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "PikAriChu",
+      "attacks": [
+        {
+          "name": "Thunder Giggle",
+          "cost": [
+            "Electric"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Sparky Sneakers",
+          "cost": [
+            "Electric",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari charged across the carpet in socks.",
+      "src": "assets/gold/026.webp?art=dab35881c67f71bc",
+      "originalSrc": "assets/cards/026_RaiAri.png?art=494958dc6845e838"
     },
     {
       "id": "027",
-      "number": "027/151",
       "name": "SandshAri",
-      "src": "assets/cards/027_SandshAri.png?art=70611dbd9103d507",
+      "number": "027/151",
       "type": "Fighting",
-      "rarity": "Common"
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Sandbox Spin",
+          "cost": [
+            "Fighting"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Sandy Snuggle",
+          "cost": [
+            "Fighting",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari brought the sandbox home in shoes.",
+      "src": "assets/gold/027.webp?art=2458eb8339c72d7a",
+      "originalSrc": "assets/cards/027_SandshAri.png?art=70611dbd9103d507"
     },
     {
       "id": "028",
-      "number": "028/151",
       "name": "SandslAri",
-      "src": "assets/cards/028_SandslAri.png?art=4633aac1119da266",
+      "number": "028/151",
       "type": "Fighting",
-      "rarity": "Uncommon"
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 80,
+      "evoFrom": "SandshAri",
+      "attacks": [
+        {
+          "name": "Spiky Somersault",
+          "cost": [
+            "Fighting"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Sandcastle Crash",
+          "cost": [
+            "Fighting",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari landed right on the sandcastle.",
+      "src": "assets/gold/028.webp?art=b81ad1727d42a2cd",
+      "originalSrc": "assets/cards/028_SandslAri.png?art=4633aac1119da266"
     },
     {
       "id": "029",
-      "number": "029/151",
       "name": "NidoranAriF",
-      "src": "assets/cards/029_NidoranAriF.png?art=2d59399ffac0b4b4",
+      "number": "029/151",
       "type": "Grass",
-      "rarity": "Common"
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 50,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Little Horn Boop",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Purple Pounce",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari calls this a very pointy hug.",
+      "src": "assets/gold/029.webp?art=b104c83a501e0473",
+      "originalSrc": "assets/cards/029_NidoranAriF.png?art=2d59399ffac0b4b4"
     },
     {
       "id": "030",
-      "number": "030/151",
       "name": "NidorinAriF",
-      "src": "assets/cards/030_NidorinAriF.png?art=735589d7a66de78d",
+      "number": "030/151",
       "type": "Grass",
-      "rarity": "Uncommon"
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "NidoranAriF",
+      "attacks": [
+        {
+          "name": "Royal Rumble",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Crown Tumble",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari borrowed a crown for snack time.",
+      "src": "assets/gold/030.webp?art=426f2991b193e663",
+      "originalSrc": "assets/cards/030_NidorinAriF.png?art=735589d7a66de78d"
+    },
+    {
+      "id": "031",
+      "name": "NidoqueenAri",
+      "number": "031/151",
+      "type": "Grass",
+      "rarity": "Rare",
+      "stage": "Stage 2",
+      "hp": 130,
+      "evoFrom": "NidorinAriF",
+      "attacks": [
+        {
+          "name": "Queenly Stomp",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Throne Throwdown",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Ari rules the pillow kingdom kindly.",
+      "src": "assets/gold/031.webp?art=b60339c98ba96a40"
+    },
+    {
+      "id": "032",
+      "name": "NidoranMAri",
+      "number": "032/151",
+      "type": "Grass",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 50,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Royal Wiggle",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Horn Honk",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari thinks the little horn is a horn.",
+      "src": "assets/gold/032.webp?art=92581c2077e96370"
+    },
+    {
+      "id": "033",
+      "name": "NidorinoAri",
+      "number": "033/151",
+      "type": "Grass",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 80,
+      "evoFrom": "NidoranMAri",
+      "attacks": [
+        {
+          "name": "Prickly Prance",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Prince Pounce",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari is the prince of muddy puddles.",
+      "src": "assets/gold/033.webp?art=92b1d6e3c786840d"
+    },
+    {
+      "id": "034",
+      "name": "NidokingAri",
+      "number": "034/151",
+      "type": "Grass",
+      "rarity": "Rare",
+      "stage": "Stage 2",
+      "hp": 120,
+      "evoFrom": "NidorinoAri",
+      "attacks": [
+        {
+          "name": "King Size Crash",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Crown Clobber",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Ari crowned the dog as his advisor.",
+      "src": "assets/gold/034.webp?art=91070d364d7bdc8d"
+    },
+    {
+      "id": "035",
+      "name": "ClefairyAri",
+      "number": "035/151",
+      "type": "Colorless",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Moonbeam Boop",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Bedtime Bounce",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari stayed up to wave at the moon.",
+      "src": "assets/gold/035.webp?art=b623efc6c9a110bf"
+    },
+    {
+      "id": "036",
+      "name": "ClefableAri",
+      "number": "036/151",
+      "type": "Colorless",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "ClefairyAri",
+      "attacks": [
+        {
+          "name": "Starry Snuggle",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Pillow Parade",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari invited the stars to a sleepover.",
+      "src": "assets/gold/036.webp?art=62c8b5d92e93686a"
+    },
+    {
+      "id": "037",
+      "name": "VulpixAri",
+      "number": "037/151",
+      "type": "Fire",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Tail Toast",
+          "cost": [
+            "Fire"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Cozy Cinders",
+          "cost": [
+            "Fire",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari warms his toes by six tails.",
+      "src": "assets/gold/037.webp?art=a3568282bed51aec"
+    },
+    {
+      "id": "038",
+      "name": "NinetalesAri",
+      "number": "038/151",
+      "type": "Fire",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "VulpixAri",
+      "attacks": [
+        {
+          "name": "Fluffy Fireworks",
+          "cost": [
+            "Fire"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Nine Tail Tango",
+          "cost": [
+            "Fire",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari tried to brush all nine tails.",
+      "src": "assets/gold/038.webp?art=49aae69aeec2044d"
+    },
+    {
+      "id": "039",
+      "name": "JigglypuffAri",
+      "number": "039/151",
+      "type": "Colorless",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Lullaby Giggle",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Puffy Pillow",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari fell asleep during his own song.",
+      "src": "assets/gold/039.webp?art=9eb7eba67e6b2b64"
+    },
+    {
+      "id": "040",
+      "name": "WigglytuffAri",
+      "number": "040/151",
+      "type": "Colorless",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "JigglypuffAri",
+      "attacks": [
+        {
+          "name": "Balloon Bounce",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Mega Lullaby",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari sang the grownups to sleep.",
+      "src": "assets/gold/040.webp?art=a9daf06807b70da9"
+    },
+    {
+      "id": "041",
+      "name": "ZubatAri",
+      "number": "041/151",
+      "type": "Grass",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Bathtub Bat",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Squeaky Swoop",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari mistook the cave for a blanket fort.",
+      "src": "assets/gold/041.webp?art=779da3733dc14c47"
+    },
+    {
+      "id": "042",
+      "name": "GolbatAri",
+      "number": "042/151",
+      "type": "Grass",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 80,
+      "evoFrom": "ZubatAri",
+      "attacks": [
+        {
+          "name": "Wingy Whoosh",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Cave Karaoke",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari echoes every silly word twice.",
+      "src": "assets/gold/042.webp?art=1b897f807bfc79b1"
+    },
+    {
+      "id": "043",
+      "name": "OddishAri",
+      "number": "043/151",
+      "type": "Grass",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 50,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Radish Rascal",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Garden Scoot",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari pulled up a very surprised plant.",
+      "src": "assets/gold/043.webp?art=3db035eb935a2b77"
+    },
+    {
+      "id": "044",
+      "name": "GloomAri",
+      "number": "044/151",
+      "type": "Grass",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "OddishAri",
+      "attacks": [
+        {
+          "name": "Droopy Doze",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Stinky Sniff",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari says that smell was the flower.",
+      "src": "assets/gold/044.webp?art=94bcfe74b4bac00f"
+    },
+    {
+      "id": "045",
+      "name": "VileplumeAri",
+      "number": "045/151",
+      "type": "Grass",
+      "rarity": "Rare",
+      "stage": "Stage 2",
+      "hp": 120,
+      "evoFrom": "GloomAri",
+      "attacks": [
+        {
+          "name": "Petal Puddle",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Bloom Kaboom",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Ari uses the flower as an umbrella.",
+      "src": "assets/gold/045.webp?art=50c9623225e3a7c0"
+    },
+    {
+      "id": "046",
+      "name": "ParasAri",
+      "number": "046/151",
+      "type": "Grass",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Mushroom Munch",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Crabby Creep",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari found a mushroom with little feet.",
+      "src": "assets/gold/046.webp?art=2a0a4bcd6c5fdd29"
+    },
+    {
+      "id": "047",
+      "name": "ParasectAri",
+      "number": "047/151",
+      "type": "Grass",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 70,
+      "evoFrom": "ParasAri",
+      "attacks": [
+        {
+          "name": "Spore Surprise",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Fungi Fumble",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari says the mushroom started it.",
+      "src": "assets/gold/047.webp?art=f32a7c20ddfd38f5"
+    },
+    {
+      "id": "048",
+      "name": "VenonatAri",
+      "number": "048/151",
+      "type": "Grass",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Fuzzy Peek",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Buggy Bounce",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari spotted two eyes in the fuzz.",
+      "src": "assets/gold/048.webp?art=17af45b5f75b25a6"
+    },
+    {
+      "id": "049",
+      "name": "VenomothAri",
+      "number": "049/151",
+      "type": "Grass",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "VenonatAri",
+      "attacks": [
+        {
+          "name": "Mothball Dance",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Powder Pounce",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari sneezed glitter into the air.",
+      "src": "assets/gold/049.webp?art=96807fafe4b508a5"
+    },
+    {
+      "id": "050",
+      "name": "DiglettAri",
+      "number": "050/151",
+      "type": "Fighting",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 50,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Peekaboo Dig",
+          "cost": [
+            "Fighting"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Dirt Dessert",
+          "cost": [
+            "Fighting",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari made mud pies for everyone.",
+      "src": "assets/gold/050.webp?art=eb9a8aee6f829817"
+    },
+    {
+      "id": "051",
+      "name": "DugtrioAri",
+      "number": "051/151",
+      "type": "Fighting",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 80,
+      "evoFrom": "DiglettAri",
+      "attacks": [
+        {
+          "name": "Triple Trouble",
+          "cost": [
+            "Fighting"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Tunnel Tickle",
+          "cost": [
+            "Fighting",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari dug three holes to find one toy.",
+      "src": "assets/gold/051.webp?art=960795528feef760"
+    },
+    {
+      "id": "052",
+      "name": "MeowthAri",
+      "number": "052/151",
+      "type": "Colorless",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Coin Flip Flop",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Kitty Caper",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari saved a shiny coin for candy.",
+      "src": "assets/gold/052.webp?art=293351f5b4b43610"
+    },
+    {
+      "id": "053",
+      "name": "PersianAri",
+      "number": "053/151",
+      "type": "Colorless",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "MeowthAri",
+      "attacks": [
+        {
+          "name": "Fancy Pounce",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Purrfect Prank",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari says the couch is his throne.",
+      "src": "assets/gold/053.webp?art=12410421422f77ca"
+    },
+    {
+      "id": "054",
+      "name": "PsyduckAri",
+      "number": "054/151",
+      "type": "Water",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 50,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Confused Quack",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Headache Hop",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari forgot why he came downstairs.",
+      "src": "assets/gold/054.webp?art=d182d29227da156a"
+    },
+    {
+      "id": "055",
+      "name": "GolduckAri",
+      "number": "055/151",
+      "type": "Water",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 80,
+      "evoFrom": "PsyduckAri",
+      "attacks": [
+        {
+          "name": "Pondside Paddle",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Duck Dash",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari beat his own splash record.",
+      "src": "assets/gold/055.webp?art=ed018f7402c34c34"
+    },
+    {
+      "id": "056",
+      "name": "MankeyAri",
+      "number": "056/151",
+      "type": "Fighting",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Monkey Business",
+          "cost": [
+            "Fighting"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Banana Bonk",
+          "cost": [
+            "Fighting",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari slipped on the imaginary banana.",
+      "src": "assets/gold/056.webp?art=3a59802976dbe702"
+    },
+    {
+      "id": "057",
+      "name": "PrimeapeAri",
+      "number": "057/151",
+      "type": "Fighting",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "MankeyAri",
+      "attacks": [
+        {
+          "name": "Grumpy Grin",
+          "cost": [
+            "Fighting"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Tantrum Tumble",
+          "cost": [
+            "Fighting",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari needs a snack and a deep breath.",
+      "src": "assets/gold/057.webp?art=9361cfb73a7103db"
+    },
+    {
+      "id": "058",
+      "name": "GrowlitheAri",
+      "number": "058/151",
+      "type": "Fire",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 50,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Puppy Pounce",
+          "cost": [
+            "Fire"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Warm Woof",
+          "cost": [
+            "Fire",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari taught his puppy to fetch socks.",
+      "src": "assets/gold/058.webp?art=1fd8dc2d6ca2c614"
+    },
+    {
+      "id": "059",
+      "name": "ArcanineAri",
+      "number": "059/151",
+      "type": "Fire",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 80,
+      "evoFrom": "GrowlitheAri",
+      "attacks": [
+        {
+          "name": "Big Dog Dash",
+          "cost": [
+            "Fire"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Flaming Fetch",
+          "cost": [
+            "Fire",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari needs a bigger leash.",
+      "src": "assets/gold/059.webp?art=39e96d83d462a7c2"
+    },
+    {
+      "id": "060",
+      "name": "PoliwagAri",
+      "number": "060/151",
+      "type": "Water",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Swirly Wiggle",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Puddle Plop",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari watched the swirl until dizzy.",
+      "src": "assets/gold/060.webp?art=e6ea19c1248bf7fa"
+    },
+    {
+      "id": "061",
+      "name": "PoliwhirlAri",
+      "number": "061/151",
+      "type": "Water",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "PoliwagAri",
+      "attacks": [
+        {
+          "name": "Whirlpool Whirl",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Belly Bounce",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari spun around before swimming.",
+      "src": "assets/gold/061.webp?art=898dfef5004af481"
+    },
+    {
+      "id": "062",
+      "name": "PoliwrathAri",
+      "number": "062/151",
+      "type": "Water",
+      "rarity": "Rare",
+      "stage": "Stage 2",
+      "hp": 110,
+      "evoFrom": "PoliwhirlAri",
+      "attacks": [
+        {
+          "name": "Puddle Punch",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Swirly Slam",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Ari challenged the waves to a race.",
+      "src": "assets/gold/062.webp?art=91508e7f56da362c"
+    },
+    {
+      "id": "063",
+      "name": "AbraAri",
+      "number": "063/151",
+      "type": "Psychic",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Sleepy Blink",
+          "cost": [
+            "Psychic"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Vanishing Nap",
+          "cost": [
+            "Psychic",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari disappeared right after bedtime.",
+      "src": "assets/gold/063.webp?art=f537914c90fc3e5e"
+    },
+    {
+      "id": "064",
+      "name": "KadabraAri",
+      "number": "064/151",
+      "type": "Psychic",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "AbraAri",
+      "attacks": [
+        {
+          "name": "Spoon Scoot",
+          "cost": [
+            "Psychic"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Magic Munch",
+          "cost": [
+            "Psychic",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari bent the spoon into a smile.",
+      "src": "assets/gold/064.webp?art=8a949b4b6961b015"
+    },
+    {
+      "id": "065",
+      "name": "AlakazamAri",
+      "number": "065/151",
+      "type": "Psychic",
+      "rarity": "Rare",
+      "stage": "Stage 2",
+      "hp": 110,
+      "evoFrom": "KadabraAri",
+      "attacks": [
+        {
+          "name": "Triple Spoon",
+          "cost": [
+            "Psychic"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Homework Hocus",
+          "cost": [
+            "Psychic",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Ari wishes homework would vanish.",
+      "src": "assets/gold/065.webp?art=90d36f1e73677784"
+    },
+    {
+      "id": "066",
+      "name": "MachopAri",
+      "number": "066/151",
+      "type": "Fighting",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Muscle Wiggle",
+          "cost": [
+            "Fighting"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Pocket Punch",
+          "cost": [
+            "Fighting",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari flexed before opening a juice box.",
+      "src": "assets/gold/066.webp?art=03a1c8d86b928453"
+    },
+    {
+      "id": "067",
+      "name": "MachokeAri",
+      "number": "067/151",
+      "type": "Fighting",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "MachopAri",
+      "attacks": [
+        {
+          "name": "Super Stretch",
+          "cost": [
+            "Fighting"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Sofa Lift",
+          "cost": [
+            "Fighting",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari volunteered to move the couch.",
+      "src": "assets/gold/067.webp?art=d19fa90ff324104f"
+    },
+    {
+      "id": "068",
+      "name": "MachampAri",
+      "number": "068/151",
+      "type": "Fighting",
+      "rarity": "Rare",
+      "stage": "Stage 2",
+      "hp": 130,
+      "evoFrom": "MachokeAri",
+      "attacks": [
+        {
+          "name": "Four Arm Hug",
+          "cost": [
+            "Fighting"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Toybox Toss",
+          "cost": [
+            "Fighting",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Ari can carry ALL the toys at once.",
+      "src": "assets/gold/068.webp?art=8ccec5d1c860cc4c"
+    },
+    {
+      "id": "069",
+      "name": "BellsproutAri",
+      "number": "069/151",
+      "type": "Grass",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 50,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Sprout Shout",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Viney Swing",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari pretends the garden is a jungle.",
+      "src": "assets/gold/069.webp?art=1166d42ebeb2a106"
+    },
+    {
+      "id": "070",
+      "name": "WeepinbellAri",
+      "number": "070/151",
+      "type": "Grass",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "BellsproutAri",
+      "attacks": [
+        {
+          "name": "Bell Ring Bash",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Drooly Dangle",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari rang the bell for more snacks.",
+      "src": "assets/gold/070.webp?art=04a38bb32d5e1f5a"
+    },
+    {
+      "id": "071",
+      "name": "VictreebelAri",
+      "number": "071/151",
+      "type": "Grass",
+      "rarity": "Rare",
+      "stage": "Stage 2",
+      "hp": 130,
+      "evoFrom": "WeepinbellAri",
+      "attacks": [
+        {
+          "name": "Leafy Lunchbox",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Big Vine Swing",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Ari packed an entire picnic inside.",
+      "src": "assets/gold/071.webp?art=c1b0f803b0434c86"
+    },
+    {
+      "id": "072",
+      "name": "TentacoolAri",
+      "number": "072/151",
+      "type": "Water",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 50,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Jelly Jiggle",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Tentacle Tickle",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari counts the wiggly arms twice.",
+      "src": "assets/gold/072.webp?art=0467233cbad2c5c3"
+    },
+    {
+      "id": "073",
+      "name": "TentacruelAri",
+      "number": "073/151",
+      "type": "Water",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 80,
+      "evoFrom": "TentacoolAri",
+      "attacks": [
+        {
+          "name": "Tidal Tangler",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Octo Oops",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari got tangled in his own beach towel.",
+      "src": "assets/gold/073.webp?art=4b143ff3b198a565"
+    },
+    {
+      "id": "074",
+      "name": "GeodudeAri",
+      "number": "074/151",
+      "type": "Fighting",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Rocky Roll",
+          "cost": [
+            "Fighting"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Pebble Punch",
+          "cost": [
+            "Fighting",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari brought a pet rock to school.",
+      "src": "assets/gold/074.webp?art=34c55047baeca0de"
+    },
+    {
+      "id": "075",
+      "name": "GravelerAri",
+      "number": "075/151",
+      "type": "Fighting",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "GeodudeAri",
+      "attacks": [
+        {
+          "name": "Boulder Bounce",
+          "cost": [
+            "Fighting"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Hilltop Tumble",
+          "cost": [
+            "Fighting",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari rolls downhill faster than planned.",
+      "src": "assets/gold/075.webp?art=c8536edcc046721f"
+    },
+    {
+      "id": "076",
+      "name": "GolemAri",
+      "number": "076/151",
+      "type": "Fighting",
+      "rarity": "Rare",
+      "stage": "Stage 2",
+      "hp": 110,
+      "evoFrom": "GravelerAri",
+      "attacks": [
+        {
+          "name": "Rock Fort",
+          "cost": [
+            "Fighting"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Boulder Boom",
+          "cost": [
+            "Fighting",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Ari built a fort with very heavy walls.",
+      "src": "assets/gold/076.webp?art=bedda4996df0f127"
+    },
+    {
+      "id": "077",
+      "name": "PonytaAri",
+      "number": "077/151",
+      "type": "Fire",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Ponytail Spark",
+          "cost": [
+            "Fire"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Gallop Giggle",
+          "cost": [
+            "Fire",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari asked for a pony with hot hair.",
+      "src": "assets/gold/077.webp?art=4bf58ce0aa5bf211"
+    },
+    {
+      "id": "078",
+      "name": "RapidashAri",
+      "number": "078/151",
+      "type": "Fire",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "PonytaAri",
+      "attacks": [
+        {
+          "name": "Speedy Sparkle",
+          "cost": [
+            "Fire"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Fire Hoof Hop",
+          "cost": [
+            "Fire",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari races the wind to the playground.",
+      "src": "assets/gold/078.webp?art=69f8e4ed11c092ca"
+    },
+    {
+      "id": "079",
+      "name": "SlowpokeAri",
+      "number": "079/151",
+      "type": "Water",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Slow Snack",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Lazy Splash",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari will finish that snack tomorrow.",
+      "src": "assets/gold/079.webp?art=8b8bad9e6bc98c58"
+    },
+    {
+      "id": "080",
+      "name": "SlowbroAri",
+      "number": "080/151",
+      "type": "Water",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "SlowpokeAri",
+      "attacks": [
+        {
+          "name": "Sofa Surf",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Delayed Splash",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari finally noticed it is bath time.",
+      "src": "assets/gold/080.webp?art=e4f8cc05ad34ebe1"
+    },
+    {
+      "id": "081",
+      "name": "MagnemiteAri",
+      "number": "081/151",
+      "type": "Electric",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Fridge Stick",
+          "cost": [
+            "Electric"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Magnet Mischief",
+          "cost": [
+            "Electric",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari stuck his artwork to the fridge.",
+      "src": "assets/gold/081.webp?art=15395d873cc88017"
+    },
+    {
+      "id": "082",
+      "name": "MagnetonAri",
+      "number": "082/151",
+      "type": "Electric",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 80,
+      "evoFrom": "MagnemiteAri",
+      "attacks": [
+        {
+          "name": "Triple Attraction",
+          "cost": [
+            "Electric"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Fridge Frenzy",
+          "cost": [
+            "Electric",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari collected every magnet at once.",
+      "src": "assets/gold/082.webp?art=cee9f1f6854107b9"
+    },
+    {
+      "id": "083",
+      "name": "FarfetchdAri",
+      "number": "083/151",
+      "type": "Colorless",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 50,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Leeky Peek",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Lunchbox Whack",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari insists the leek is a sword.",
+      "src": "assets/gold/083.webp?art=ebc62654a8f8b91a"
+    },
+    {
+      "id": "084",
+      "name": "DoduoAri",
+      "number": "084/151",
+      "type": "Colorless",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Double Take",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Two Head Hurry",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari and Ari disagree about lunch.",
+      "src": "assets/gold/084.webp?art=7613b6d0a15a370d"
+    },
+    {
+      "id": "085",
+      "name": "DodrioAri",
+      "number": "085/151",
+      "type": "Colorless",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "DoduoAri",
+      "attacks": [
+        {
+          "name": "Triple Chatter",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Three Way Race",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari needs three helmets for this ride.",
+      "src": "assets/gold/085.webp?art=d3143d934bbd8db6"
+    },
+    {
+      "id": "086",
+      "name": "SeelAri",
+      "number": "086/151",
+      "type": "Water",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Slippery Slide",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Seal of Approval",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari claps for every belly flop.",
+      "src": "assets/gold/086.webp?art=fb86156cc7159dca"
+    },
+    {
+      "id": "087",
+      "name": "DewgongAri",
+      "number": "087/151",
+      "type": "Water",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 70,
+      "evoFrom": "SeelAri",
+      "attacks": [
+        {
+          "name": "Snowy Snooze",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Icy Wiggle",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari made a snow angel in the sand.",
+      "src": "assets/gold/087.webp?art=b7d467dfaaae5adc"
+    },
+    {
+      "id": "088",
+      "name": "GrimerAri",
+      "number": "088/151",
+      "type": "Grass",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Slime Time",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Messy Muddle",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari definitely washed his hands first.",
+      "src": "assets/gold/088.webp?art=4a0e9a3fdf80b19c"
+    },
+    {
+      "id": "089",
+      "name": "MukAri",
+      "number": "089/151",
+      "type": "Grass",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "GrimerAri",
+      "attacks": [
+        {
+          "name": "Super Sludge",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Stinky Squish",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari says the slime is a new pet.",
+      "src": "assets/gold/089.webp?art=6bae134a47405f8b"
+    },
+    {
+      "id": "090",
+      "name": "ShellderAri",
+      "number": "090/151",
+      "type": "Water",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 50,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Shell Shut",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Tongue Tease",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari caught a silly face in a shell.",
+      "src": "assets/gold/090.webp?art=da364382fcb24bdf"
+    },
+    {
+      "id": "091",
+      "name": "CloysterAri",
+      "number": "091/151",
+      "type": "Water",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "ShellderAri",
+      "attacks": [
+        {
+          "name": "Clam Jam",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Shell Shockers",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari found a very grumpy treasure.",
+      "src": "assets/gold/091.webp?art=a52f56ed06f65766"
+    },
+    {
+      "id": "092",
+      "name": "GastlyAri",
+      "number": "092/151",
+      "type": "Psychic",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Ghostly Giggle",
+          "cost": [
+            "Psychic"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Spooky Puff",
+          "cost": [
+            "Psychic",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari says the spooky noise was him.",
+      "src": "assets/gold/092.webp?art=67081dbcba31fe5a"
+    },
+    {
+      "id": "093",
+      "name": "HaunterAri",
+      "number": "093/151",
+      "type": "Psychic",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 80,
+      "evoFrom": "GastlyAri",
+      "attacks": [
+        {
+          "name": "Sneaky Hands",
+          "cost": [
+            "Psychic"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Boo Crew",
+          "cost": [
+            "Psychic",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari hid behind the curtain to say boo.",
+      "src": "assets/gold/093.webp?art=fc217f556b7a45e2"
+    },
+    {
+      "id": "094",
+      "name": "GengarAri",
+      "number": "094/151",
+      "type": "Psychic",
+      "rarity": "Rare",
+      "stage": "Stage 2",
+      "hp": 100,
+      "evoFrom": "HaunterAri",
+      "attacks": [
+        {
+          "name": "Shadow Shenanigan",
+          "cost": [
+            "Psychic"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Midnight Prank",
+          "cost": [
+            "Psychic",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Ari left a whoopee cushion in shadow.",
+      "src": "assets/gold/094.webp?art=bd8e7b25b0317913"
+    },
+    {
+      "id": "095",
+      "name": "OnixAri",
+      "number": "095/151",
+      "type": "Fighting",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Rocky Roadtrip",
+          "cost": [
+            "Fighting"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Tunnel Twist",
+          "cost": [
+            "Fighting",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari needs a giant helmet for this ride.",
+      "src": "assets/gold/095.webp?art=a63054bf205cee76"
+    },
+    {
+      "id": "096",
+      "name": "DrowzeeAri",
+      "number": "096/151",
+      "type": "Psychic",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Sleepy Swing",
+          "cost": [
+            "Psychic"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Dreamy Doodle",
+          "cost": [
+            "Psychic",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari yawned halfway through a story.",
+      "src": "assets/gold/096.webp?art=78282505ec244382"
+    },
+    {
+      "id": "097",
+      "name": "HypnoAri",
+      "number": "097/151",
+      "type": "Psychic",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 80,
+      "evoFrom": "DrowzeeAri",
+      "attacks": [
+        {
+          "name": "Bedtime Pendulum",
+          "cost": [
+            "Psychic"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Snooze Cruise",
+          "cost": [
+            "Psychic",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari counts cookies instead of sheep.",
+      "src": "assets/gold/097.webp?art=db316034534d0cb4"
+    },
+    {
+      "id": "098",
+      "name": "KrabbyAri",
+      "number": "098/151",
+      "type": "Water",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 50,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Crabby Pinch",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Beach Bucket",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari found the bucket already occupied.",
+      "src": "assets/gold/098.webp?art=df6f85255a76d901"
+    },
+    {
+      "id": "099",
+      "name": "KinglerAri",
+      "number": "099/151",
+      "type": "Water",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "KrabbyAri",
+      "attacks": [
+        {
+          "name": "King Crab Clack",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Sandcastle King",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari gave the crab a paper crown.",
+      "src": "assets/gold/099.webp?art=667f89174e007984"
+    },
+    {
+      "id": "100",
+      "name": "VoltorbAri",
+      "number": "100/151",
+      "type": "Electric",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 50,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Ball Roll",
+          "cost": [
+            "Electric"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Static Surprise",
+          "cost": [
+            "Electric",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari kicked the ball and got a zap.",
+      "src": "assets/gold/100.webp?art=8edd4e601bc95fc5"
+    },
+    {
+      "id": "101",
+      "name": "ElectrodeAri",
+      "number": "101/151",
+      "type": "Electric",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "VoltorbAri",
+      "attacks": [
+        {
+          "name": "Big Bounce Boom",
+          "cost": [
+            "Electric"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Electric Oops",
+          "cost": [
+            "Electric",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari swears the ball bounced by itself.",
+      "src": "assets/gold/101.webp?art=16addbf8edcca1d9"
+    },
+    {
+      "id": "102",
+      "name": "ExeggcuteAri",
+      "number": "102/151",
+      "type": "Grass",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Egg Roll Call",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Breakfast Bunch",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari counted six eggs at breakfast.",
+      "src": "assets/gold/102.webp?art=77ca907b20480efd"
+    },
+    {
+      "id": "103",
+      "name": "ExeggutorAri",
+      "number": "103/151",
+      "type": "Grass",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 80,
+      "evoFrom": "ExeggcuteAri",
+      "attacks": [
+        {
+          "name": "Coconut Bonk",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Treetop Treat",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari packed a ladder for snack time.",
+      "src": "assets/gold/103.webp?art=fd1483c487db35b6"
+    },
+    {
+      "id": "104",
+      "name": "CuboneAri",
+      "number": "104/151",
+      "type": "Fighting",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 50,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Bone Drum",
+          "cost": [
+            "Fighting"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Lonely Lullaby",
+          "cost": [
+            "Fighting",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari turns a quiet day into a song.",
+      "src": "assets/gold/104.webp?art=8545f9106e32ffb5"
+    },
+    {
+      "id": "105",
+      "name": "MarowakAri",
+      "number": "105/151",
+      "type": "Fighting",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "CuboneAri",
+      "attacks": [
+        {
+          "name": "Boomerang Bone",
+          "cost": [
+            "Fighting"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Helmet Bonk",
+          "cost": [
+            "Fighting",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari remembered to wear his helmet.",
+      "src": "assets/gold/105.webp?art=d7e0967b7a940454"
+    },
+    {
+      "id": "106",
+      "name": "HitmonleeAri",
+      "number": "106/151",
+      "type": "Fighting",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Stretchy Kick",
+          "cost": [
+            "Fighting"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Shoe Fly",
+          "cost": [
+            "Fighting",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari kicked his sneaker over the fence.",
+      "src": "assets/gold/106.webp?art=b26c75af8fbcaf52"
+    },
+    {
+      "id": "107",
+      "name": "HitmonchanAri",
+      "number": "107/151",
+      "type": "Fighting",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Glove Tap",
+          "cost": [
+            "Fighting"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Punchline Punch",
+          "cost": [
+            "Fighting",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari practices boxing with pillows.",
+      "src": "assets/gold/107.webp?art=f4ec643337483b16"
+    },
+    {
+      "id": "108",
+      "name": "LickitungAri",
+      "number": "108/151",
+      "type": "Colorless",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 50,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Licky Sticky",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Tongue Twister",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari licked the spoon before dinner.",
+      "src": "assets/gold/108.webp?art=d5c6c1b2c789b01d"
+    },
+    {
+      "id": "109",
+      "name": "KoffingAri",
+      "number": "109/151",
+      "type": "Grass",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Smelly Sneak",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Cloudy Oops",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari blames the mysterious green cloud.",
+      "src": "assets/gold/109.webp?art=792710862e04f476"
+    },
+    {
+      "id": "110",
+      "name": "WeezingAri",
+      "number": "110/151",
+      "type": "Grass",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "KoffingAri",
+      "attacks": [
+        {
+          "name": "Double Trouble",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Puff and Phew",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari opened a window just in time.",
+      "src": "assets/gold/110.webp?art=58da04d638b9114c"
+    },
+    {
+      "id": "111",
+      "name": "RhyhornAri",
+      "number": "111/151",
+      "type": "Fighting",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Horn Honk Hop",
+          "cost": [
+            "Fighting"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Rocky Ride",
+          "cost": [
+            "Fighting",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari wants a seat belt for this ride.",
+      "src": "assets/gold/111.webp?art=93f98b26dca75427"
+    },
+    {
+      "id": "112",
+      "name": "RhydonAri",
+      "number": "112/151",
+      "type": "Fighting",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "RhyhornAri",
+      "attacks": [
+        {
+          "name": "Rhino Rumble",
+          "cost": [
+            "Fighting"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Playground Plow",
+          "cost": [
+            "Fighting",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari missed the swing and hit the sand.",
+      "src": "assets/gold/112.webp?art=7d03e74f7c2d889f"
+    },
+    {
+      "id": "113",
+      "name": "ChanseyAri",
+      "number": "113/151",
+      "type": "Colorless",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 50,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Eggcellent Care",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Bandage Bounce",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari brought a bandage for every bump.",
+      "src": "assets/gold/113.webp?art=c191dde4cfa3fde6"
+    },
+    {
+      "id": "114",
+      "name": "TangelaAri",
+      "number": "114/151",
+      "type": "Grass",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Noodle Vines",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Tangled Toes",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari tied his vines like shoelaces.",
+      "src": "assets/gold/114.webp?art=2efcfc4c76f7b73c"
+    },
+    {
+      "id": "115",
+      "name": "KangaskhanAri",
+      "number": "115/151",
+      "type": "Colorless",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Pouch Peek",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Baby Bounce",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari packed snacks in the baby pouch.",
+      "src": "assets/gold/115.webp?art=0cd243738035b10f"
+    },
+    {
+      "id": "116",
+      "name": "HorseaAri",
+      "number": "116/151",
+      "type": "Water",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Tiny Tide",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Seahorse Scoot",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari rides the bubbles to the surface.",
+      "src": "assets/gold/116.webp?art=b78d6040f04e20a1"
+    },
+    {
+      "id": "117",
+      "name": "SeadraAri",
+      "number": "117/151",
+      "type": "Water",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "HorseaAri",
+      "attacks": [
+        {
+          "name": "Spiky Swim",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Ocean Spin",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari wears goggles for every dive.",
+      "src": "assets/gold/117.webp?art=d01dd334df4ce6ab"
+    },
+    {
+      "id": "118",
+      "name": "GoldeenAri",
+      "number": "118/151",
+      "type": "Water",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Fishy Flick",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Golden Splash",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari named every fish in the pond.",
+      "src": "assets/gold/118.webp?art=a2c2031719954b28"
+    },
+    {
+      "id": "119",
+      "name": "SeakingAri",
+      "number": "119/151",
+      "type": "Water",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "GoldeenAri",
+      "attacks": [
+        {
+          "name": "Royal Ripple",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Finny Finale",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari crowned the biggest fish captain.",
+      "src": "assets/gold/119.webp?art=2ff64d0e8e76d2a5"
+    },
+    {
+      "id": "120",
+      "name": "StaryuAri",
+      "number": "120/151",
+      "type": "Water",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Star Splash",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Twinkle Tumble",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari found a star in the bathtub.",
+      "src": "assets/gold/120.webp?art=986fd50ce57a3e70"
+    },
+    {
+      "id": "121",
+      "name": "StarmieAri",
+      "number": "121/151",
+      "type": "Water",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 80,
+      "evoFrom": "StaryuAri",
+      "attacks": [
+        {
+          "name": "Starry Spin",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Bath Star Blast",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari polished the bathtub star bright.",
+      "src": "assets/gold/121.webp?art=896be1468c7b55a2"
+    },
+    {
+      "id": "122",
+      "name": "MrMimeAri",
+      "number": "122/151",
+      "type": "Psychic",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 50,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Invisible Wall",
+          "cost": [
+            "Psychic"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Mime Time",
+          "cost": [
+            "Psychic",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari walked into an imaginary door.",
+      "src": "assets/gold/122.webp?art=00bb19f60ab9426c"
+    },
+    {
+      "id": "123",
+      "name": "ScytherAri",
+      "number": "123/151",
+      "type": "Grass",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Scissor Snip",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Leafy Haircut",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari asked for just a tiny trim.",
+      "src": "assets/gold/123.webp?art=f68e6739cf3198d6"
+    },
+    {
+      "id": "124",
+      "name": "JynxAri",
+      "number": "124/151",
+      "type": "Psychic",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Snowy Smooch",
+          "cost": [
+            "Psychic"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Winter Wiggle",
+          "cost": [
+            "Psychic",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari wore mittens to a dance party.",
+      "src": "assets/gold/124.webp?art=6f7c4d87ed513303"
+    },
+    {
+      "id": "125",
+      "name": "ElectabuzzAri",
+      "number": "125/151",
+      "type": "Electric",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Outlet Oops",
+          "cost": [
+            "Electric"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Buzzing Biceps",
+          "cost": [
+            "Electric",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari charged up by sliding in socks.",
+      "src": "assets/gold/125.webp?art=3cf172aee5682e16"
+    },
+    {
+      "id": "126",
+      "name": "MagmarAri",
+      "number": "126/151",
+      "type": "Fire",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 50,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Magma Muffin",
+          "cost": [
+            "Fire"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Spicy Burp",
+          "cost": [
+            "Fire",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari says the muffin is extra toasty.",
+      "src": "assets/gold/126.webp?art=a7fbafbd58123d96"
+    },
+    {
+      "id": "127",
+      "name": "PinsirAri",
+      "number": "127/151",
+      "type": "Grass",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Pinchy Picnic",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Big Bug Hug",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari hugged the bug very carefully.",
+      "src": "assets/gold/127.webp?art=aef140d98f1af3bd"
+    },
+    {
+      "id": "128",
+      "name": "TaurosAri",
+      "number": "128/151",
+      "type": "Colorless",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Bullish Bounce",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Stampede Shuffle",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari heard the snack bell and ran.",
+      "src": "assets/gold/128.webp?art=168e11dcbc52af96"
+    },
+    {
+      "id": "129",
+      "name": "MagikarpAri",
+      "number": "129/151",
+      "type": "Water",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Flop Champion",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Puddle Plunk",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari won the prize for biggest flop.",
+      "src": "assets/gold/129.webp?art=899c56cf5728f64d"
+    },
+    {
+      "id": "130",
+      "name": "GyaradosAri",
+      "number": "130/151",
+      "type": "Water",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "MagikarpAri",
+      "attacks": [
+        {
+          "name": "Splash Tantrum",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Wave Rave",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari made the entire pool splash back.",
+      "src": "assets/gold/130.webp?art=546d0298879f1b95"
+    },
+    {
+      "id": "131",
+      "name": "LaprasAri",
+      "number": "131/151",
+      "type": "Water",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 50,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Ferry Friend",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Lake Lullaby",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari brought snacks for the boat ride.",
+      "src": "assets/gold/131.webp?art=733ed951f1a23c05"
+    },
+    {
+      "id": "132",
+      "name": "DittoAri",
+      "number": "132/151",
+      "type": "Colorless",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Copycat Capers",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Wiggly Double",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari copied every face in the mirror.",
+      "src": "assets/gold/132.webp?art=6334245f15e0bb36"
     },
     {
       "id": "133",
-      "number": "133/151",
       "name": "EveAri",
-      "src": "assets/cards/133_EveAri.png?art=40c7716fd8a28c1d",
+      "number": "133/151",
       "type": "Colorless",
-      "rarity": "Rare"
+      "rarity": "Rare",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Fluffy Fumble",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Choosey Zoomies",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari cannot pick just one costume.",
+      "src": "assets/gold/133.webp?art=14e74f9a3785fec1",
+      "originalSrc": "assets/cards/133_EveAri.png?art=40c7716fd8a28c1d"
+    },
+    {
+      "id": "134",
+      "name": "VaporAri",
+      "number": "134/151",
+      "type": "Water",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "EveAri",
+      "attacks": [
+        {
+          "name": "Bath Splash",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Tidal Tickle",
+          "cost": [
+            "Water",
+            "Water"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "The floor is now a pool.",
+      "src": "assets/gold/134.webp?art=3c2c21cee382076f"
+    },
+    {
+      "id": "135",
+      "name": "JoltAri",
+      "number": "135/151",
+      "type": "Electric",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "EveAri",
+      "attacks": [
+        {
+          "name": "Sock Sparks",
+          "cost": [
+            "Electric"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Thunder Zoomies",
+          "cost": [
+            "Electric",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari became a fuzzy lightning bolt.",
+      "src": "assets/gold/135.webp?art=057c6ce5246d8207"
+    },
+    {
+      "id": "136",
+      "name": "FlareAri",
+      "number": "136/151",
+      "type": "Fire",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "EveAri",
+      "attacks": [
+        {
+          "name": "Toasty Paws",
+          "cost": [
+            "Fire",
+            "Colorless"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Campfire Zoomies",
+          "cost": [
+            "Fire",
+            "Fire"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "He likes his marshmallows crispy.",
+      "src": "assets/gold/136.webp?art=22e98cc9ff36513f"
+    },
+    {
+      "id": "137",
+      "name": "PorygonAri",
+      "number": "137/151",
+      "type": "Colorless",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Pixel Peek",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Digital Doodle",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari turned the screen into a doodle.",
+      "src": "assets/gold/137.webp?art=85fb9cf05c8888d8"
+    },
+    {
+      "id": "138",
+      "name": "OmanyteAri",
+      "number": "138/151",
+      "type": "Water",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Fossil Fidget",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Spiral Splash",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari found an ancient bath toy.",
+      "src": "assets/gold/138.webp?art=df908631ef3c3e7f"
+    },
+    {
+      "id": "139",
+      "name": "OmastarAri",
+      "number": "139/151",
+      "type": "Water",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "OmanyteAri",
+      "attacks": [
+        {
+          "name": "Shell Science",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Ancient Splash",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari brought a fossil to swim class.",
+      "src": "assets/gold/139.webp?art=fcb785e6bf15b176"
+    },
+    {
+      "id": "140",
+      "name": "KabutoAri",
+      "number": "140/151",
+      "type": "Water",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 50,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Fossil Find",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Tiny Shell Dash",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari dug up a very old little friend.",
+      "src": "assets/gold/140.webp?art=e261017ce871334a"
+    },
+    {
+      "id": "141",
+      "name": "KabutopsAri",
+      "number": "141/151",
+      "type": "Water",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "KabutoAri",
+      "attacks": [
+        {
+          "name": "Clawful History",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Ancient Scramble",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari forgot fossils could run so fast.",
+      "src": "assets/gold/141.webp?art=c147f107ad1d81a8"
+    },
+    {
+      "id": "142",
+      "name": "AerodactylAri",
+      "number": "142/151",
+      "type": "Colorless",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Dino Flyby",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Prehistoric Peek",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari found a dinosaur above the slide.",
+      "src": "assets/gold/142.webp?art=816ff190d378bb87"
+    },
+    {
+      "id": "143",
+      "name": "SnorlaxAri",
+      "number": "143/151",
+      "type": "Colorless",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Snacktime Snooze",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Pillow Quake",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari fell asleep guarding the snacks.",
+      "src": "assets/gold/143.webp?art=8df5931ae8a19e34"
+    },
+    {
+      "id": "144",
+      "name": "ArticunoAri",
+      "number": "144/151",
+      "type": "Water",
+      "rarity": "Rare Holo",
+      "stage": "Basic",
+      "hp": 100,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Frosty Feather",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Snow Day Swoop",
+          "cost": [
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari declared an official snow day.",
+      "src": "assets/gold/144.webp?art=5e766dbae029c81b"
+    },
+    {
+      "id": "145",
+      "name": "ZapdosAri",
+      "number": "145/151",
+      "type": "Electric",
+      "rarity": "Rare Holo",
+      "stage": "Basic",
+      "hp": 130,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Zap Attack",
+          "cost": [
+            "Electric"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Stormy Sprint",
+          "cost": [
+            "Electric",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari outran the rain to the porch.",
+      "src": "assets/gold/145.webp?art=adaf4c5102fb4cf4"
+    },
+    {
+      "id": "146",
+      "name": "MoltresAri",
+      "number": "146/151",
+      "type": "Fire",
+      "rarity": "Rare Holo",
+      "stage": "Basic",
+      "hp": 120,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Fiery Flight",
+          "cost": [
+            "Fire"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Sunny Side Swoop",
+          "cost": [
+            "Fire",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari toasted breakfast on the wing.",
+      "src": "assets/gold/146.webp?art=47d56f33fd8f7cf1"
+    },
+    {
+      "id": "147",
+      "name": "DratiniAri",
+      "number": "147/151",
+      "type": "Colorless",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Dragon Wiggle",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Little Lagoon",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari met a dragon in the kiddie pool.",
+      "src": "assets/gold/147.webp?art=9bf3dc406e3b081a"
+    },
+    {
+      "id": "148",
+      "name": "DragonairAri",
+      "number": "148/151",
+      "type": "Colorless",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 70,
+      "evoFrom": "DratiniAri",
+      "attacks": [
+        {
+          "name": "Cloud Coil",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Skyward Swish",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari took the scenic route to the sky.",
+      "src": "assets/gold/148.webp?art=ed9ce85b9e662bf6"
+    },
+    {
+      "id": "149",
+      "name": "DragoniteAri",
+      "number": "149/151",
+      "type": "Colorless",
+      "rarity": "Rare Holo",
+      "stage": "Stage 2",
+      "hp": 130,
+      "evoFrom": "DragonairAri",
+      "attacks": [
+        {
+          "name": "Giant Group Hug",
+          "cost": [
+            "Colorless"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Dragon Delivery",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Ari delivers hugs by express flight.",
+      "src": "assets/gold/149.webp?art=283fdf038f97e747"
     },
     {
       "id": "150",
-      "number": "150/151",
       "name": "MewtwoAri",
-      "src": "assets/cards/150_MewtwoAri.png?art=449c112da56c5299",
+      "number": "150/151",
       "type": "Psychic",
-      "rarity": "Rare"
+      "rarity": "Rare",
+      "stage": "Basic",
+      "hp": 130,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Mindful Mischief",
+          "cost": [
+            "Psychic"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Brainwave Bounce",
+          "cost": [
+            "Psychic",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari thinks very hard about cookies.",
+      "src": "assets/gold/150.webp?art=ec70d6756b3362d5",
+      "originalSrc": "assets/cards/150_MewtwoAri.png?art=449c112da56c5299"
     },
     {
       "id": "151",
-      "number": "151/151",
       "name": "MewAri",
-      "src": "assets/cards/151_MewAri.png?art=fc72fa43250c2669",
+      "number": "151/151",
       "type": "Psychic",
-      "rarity": "Rare"
+      "rarity": "Rare",
+      "stage": "Basic",
+      "hp": 120,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Pocket Wish",
+          "cost": [
+            "Psychic"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Playful Psyche",
+          "cost": [
+            "Psychic",
+            "Colorless"
+          ],
+          "dmg": "30"
+        }
+      ],
+      "flavor": "Ari made a wish for one more game.",
+      "src": "assets/gold/151.webp?art=a25c960b23ef4f65",
+      "originalSrc": "assets/cards/151_MewAri.png?art=fc72fa43250c2669"
     }
   ]
 }

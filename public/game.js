@@ -17,7 +17,6 @@ const MIN_TAP_TARGET_RADIUS_M = 0.18;
 
 const MIN_BALL_TAP_RADIUS_PX = 22;
 const COLLECTION_KEY = 'arimon.collection.v1';
-const BINDER_PAGE_SIZE = 9;
 const FALLBACK_TOTAL_BALLS = 4;
 const MAX_VISIBLE_FALLBACK_BALLS = 2;
 
@@ -67,12 +66,13 @@ let revealPending = false, galleryPending = false;
 const $ = id => document.getElementById(id);
 const FINDS = 'arimon.finds.v1';
 let physical = [], finds = loadCollection(FINDS), shelf = 'ari', viewingBinder = false;
+let binderReturn, galleryOrigin, galleryGeneration = 0;
 let flat = false, initialZone, session = 0, syncTimer, syncState, revealTimer;
 let dataReady;
 function ensureDataLoaded() {
   return dataReady ??= Promise.all([loadCards(), resolveConfig().catch(() => ({}))]).then(([,config]) => {
     state.config = config;
-    els.total.textContent = state.cards.length;
+    els.total.textContent = state.totalCards;
     for (const id of loadCollection()) state.collection.add(id);
     updateCollectionCount();
   });
@@ -80,12 +80,12 @@ function ensureDataLoaded() {
 
 async function loadCards() {
   try {
-    const res = await fetch('data/cards.json', {cache:'no-cache',signal:AbortSignal.timeout(8000)});
+    const res = await fetch('data/cards.json?v=13', {cache:'no-cache',signal:AbortSignal.timeout(8000)});
     if (!res.ok) throw new Error(`cards.json ${res.status}`);
     const data = await res.json();
-    const cards = Array.isArray(data.cards) ? data.cards.filter((c) => c.id && c.src) : [];
+    const cards = Array.isArray(data.cards) ? data.cards.filter((c) => c?.id && typeof c.src === 'string' && c.src) : [];
     if (!cards.length) throw new Error('cards.json has no cards');
-    state.cards = cards;
+    state.cards = [...new Map(cards.map(card => [String(card.id), {...card, id:String(card.id)}])).values()];
     state.totalCards = data.total || 151;
   } catch (e) {
     console.warn('Using fallback cards:', e);
@@ -116,7 +116,7 @@ function saveCollection(key = COLLECTION_KEY, records = state.collection) {
 function updateCollectionCount() {
   const n = state.cards.filter(c => state.collection.has(c.id)).length;
   els.count.textContent = n;
-  $('ari-summary').textContent = n + ' of ' + state.cards.length + ' caught';
+  $('ari-summary').textContent = n + ' of ' + state.totalCards + ' caught';
   const count = physical.filter(c => finds.has(c.id)).length;
   $('physical-summary').textContent = physical.length ? physical.length + ' cards · ' + count + ' found' : 'Pair a device or import your vault';
   $('mixed').disabled = !physical.length;
@@ -300,6 +300,7 @@ function flashScreen() {
 
 let revealedModel=null, showingModel=false;
 const modelHost=document.getElementById('reveal-model'),modelToggle=document.getElementById('reveal-model-toggle'),modelHint=document.getElementById('reveal-model-hint');
+const originalToggle = $('reveal-original');
 function setModelVisible(show){
   closeModelPreview();showingModel=false;modelHost.classList.add('hidden');modelHint.classList.add('hidden');els.revealImg.classList.remove('hidden');modelToggle.textContent='View 3D friend';
   if(!show||!revealedModel)return;
@@ -319,29 +320,66 @@ function setModelVisible(show){
 modelToggle.addEventListener('click',()=>setModelVisible(!showingModel));
 function showReveal(card, wasNew, viewing=false) {
   viewingBinder = viewing;
-  pauseStuffiesHunt();closeGallery();
+  const ariCard = !card.physical && !String(card.id).startsWith('stuffy-');
+  const pane = els.gallery.querySelector('.panel-card');
+  binderReturn = viewing ? { scroll: pane.scrollTop, ariId: ariCard ? String(card.id) : null } : null;
+  pauseStuffiesHunt();closeGallery(false);
   els.revealClose.textContent = viewing ? 'Back to binder' : state.running ? 'Keep hunting' : 'Back home';
   if (!viewing && state.running && state.found.size===state.spawns.length) {
     els.revealClose.textContent='Hide four more Ari Balls';
   }
-  $('card-info').textContent = card.physical ? [card.setName,surface(card).label,card.rarity,card.hp && card.hp+' HP',card.confidence].filter(Boolean).join(' · ') : '';
-  els.revealImg.onerror = () => { els.revealImg.onerror = null; if (card.originalPhoto) els.revealImg.src = card.originalPhoto; };
-  els.revealTitle.textContent = card.name;
+  $('card-info').textContent = (card.physical
+    ? [card.setName, surface(card).label, card.rarity, card.hp && card.hp+' HP', card.confidence]
+    : [card.type, card.rarity, card.hp && card.hp+' HP', card.stage && String(card.stage)])
+    .filter(Boolean).join(' · ');
+  const flavor = $('card-flavor');
+  flavor.textContent = ariCard && typeof card.flavor === 'string' ? card.flavor : '';
+  flavor.hidden = !flavor.textContent;
+  const original = ariCard && typeof card.originalSrc === 'string' && card.originalSrc && card.originalSrc !== card.src ? card.originalSrc : '';
+  originalToggle.hidden = !original;
+  const showArtwork = (isOriginal = false) => {
+    els.revealImg.alt = card.name + (isOriginal ? ', original card' : ' card');
+    originalToggle.textContent = isOriginal ? 'Show finished card' : 'Show original card';
+    originalToggle.setAttribute('aria-pressed', String(isOriginal));
+    els.revealImg.onerror = () => {
+      els.revealImg.onerror = null;
+      if (card.physical && card.originalPhoto) els.revealImg.src = card.originalPhoto;
+      else if (original && !isOriginal) showArtwork(true);
+      else if (isOriginal) {
+        originalToggle.textContent = 'Original artwork unavailable';
+        originalToggle.setAttribute('aria-pressed', 'false');
+        els.revealImg.alt = card.name + ', artwork unavailable';
+        if (els.revealImg.src !== new URL(card.src, document.baseURI).href) els.revealImg.src = card.src;
+      }
+    };
+    els.revealImg.src = isOriginal ? original : card.src;
+  };
+  originalToggle.onclick = () => showArtwork(originalToggle.getAttribute('aria-pressed') !== 'true');
   els.revealImg.referrerPolicy='no-referrer';
-  els.revealImg.src = card.src;
-  els.revealImg.alt = `${card.name} card`;
+  showArtwork();
+  els.revealTitle.textContent = card.name;
   const kicker = els.reveal.querySelector('.reveal-kicker');
-  if (kicker) kicker.textContent = `${viewing ? 'Your collection' : wasNew ? 'New card caught' : 'Duplicate card'} · ${card.number || card.id}`;
+  const ownership = ariCard && state.collection.has(card.id);
+  kicker.textContent = (card.physical
+    ? (viewing ? 'My Cards' : wasNew ? 'New find' : 'Found again')
+    : (viewing ? (ariCard ? (ownership ? 'Caught' : 'Not yet caught') : 'Your collection') : wasNew ? 'New card caught' : 'Duplicate card'))
+    + ' · ' + (card.number || card.id);
+  kicker.classList.toggle('ari-caught', Boolean(viewing && ownership));
+  els.reveal.classList.toggle('ari-detail', viewing && ariCard);
   els.reveal.classList.remove('hidden');
+  els.reveal.querySelector('.reveal-card-wrap').scrollTop = 0;
+  els.revealClose.focus({ preventScroll: true });
   revealedModel=modelKey(card);modelToggle.classList.toggle('hidden',!revealedModel);setModelVisible(Boolean(revealedModel));
-  if(card.physical) kicker.textContent = (viewing ? 'My Cards' : wasNew ? 'New find' : 'Found again') + ' · ' + (card.number || card.id);
   if(!viewing)toast(`${wasNew ? 'Added' : 'Duplicate'} ${card.name}! 🎴`);
 }
 function hideReveal() {
   setModelVisible(false);
   revealedModel=null;
   els.reveal.classList.add('hidden');
-  if(viewingBinder) void openGallery();
+  if(viewingBinder) {
+    viewingBinder = false;
+    void openGallery(undefined, binderReturn);
+  }
   else if(state.running && state.found.size===state.spawns.length) {generateSpawns(); renderSpawns();}
 }
 let toastTimer;
@@ -352,25 +390,38 @@ function toast(msg) {
   toastTimer = setTimeout(() => els.toast.classList.add('hidden'), 1800);
 }
 
-async function openGallery(e) {
+async function openGallery(e, restore) {
   e?.preventDefault?.();
   e?.stopPropagation?.();
   if(revealPending||stuffyTapPending()||galleryPending)return;
+  if(!restore) galleryOrigin = e?.currentTarget || document.activeElement;
   galleryPending=true;pauseStuffiesHunt();
   try {
     await ensureDataLoaded();
     for(const id of loadCollection()) state.collection.add(id);
     await renderGallery();
     els.gallery?.classList.remove('hidden');
+    const pane = els.gallery.querySelector('.panel-card');
+    pane.scrollTop = restore?.scroll || 0;
+    const tile = restore?.ariId && [...pane.querySelectorAll('[data-ari-id]')].find(button => button.dataset.ariId === restore.ariId);
+    (tile || els.galleryClose).focus({ preventScroll: true });
   } catch (err) {
     toast('Binder failed to load');
     console.error(err);
   } finally {galleryPending=false;}
 }
 let findsOnly = false, cardQuery = '';
-function closeGallery() { els.gallery?.classList.add('hidden'); }
+let ariQuery = '', ariOwnership = 'all', ariType = '', refreshAriShelf;
+function closeGallery(restoreFocus = true) {
+  if(els.gallery.classList.contains('hidden'))return;
+  els.gallery.classList.add('hidden');
+  if(restoreFocus && galleryOrigin?.isConnected)galleryOrigin.focus({ preventScroll: true });
+}
 async function renderGallery() {
   if (!els.galleryGrid) return;
+  const generation = ++galleryGeneration;
+  els.gallery.dataset.shelf = shelf;
+  refreshAriShelf = undefined;
   els.galleryGrid.replaceChildren();
   els.galleryProgress.textContent = '';
   for(const b of $('binder-tabs').children) b.setAttribute('aria-pressed',String(b.dataset.shelf === shelf));
@@ -419,73 +470,124 @@ async function renderGallery() {
   }
   // Reconcile prior real-stuffy catches into the existing numbered binder.
   try {const linked=await claimedStuffyCards();let changed=false;for(const c of linked)if(!state.collection.has(c.arimonCardId)){state.collection.add(c.arimonCardId);changed=true;}if(changed){saveCollection();updateCollectionCount();}}catch(e){console.warn('Stuffy card reconciliation unavailable',e);}
-  const cardById = new Map(state.cards.map((card) => [String(card.id).padStart(3, '0'), card]));
-  const available = state.cards.length;
-  const caughtAvailable = state.cards.filter((c) => state.collection.has(c.id)).length;
-  if (els.galleryProgress) {
-    const pct = available ? Math.round((caughtAvailable / available) * 100) : 0;
-    els.galleryProgress.innerHTML = `<strong>${caughtAvailable}/${available}</strong> available AriMon caught · ${pct}% complete <span>${state.totalCards}-slot master set</span>`;
+  if(generation!==galleryGeneration||shelf!=='ari')return;
+  renderAriBinder();
+}
+
+function binderElement(tag, text = '', className = '') {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = text;
+  return element;
+}
+
+function renderAriBinder() {
+  const cards = [...state.cards].sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
+  const tools = binderElement('div', '', 'ari-tools');
+  const searchLabel = binderElement('label', '', 'ari-search');
+  const search = binderElement('input');
+  search.type = 'search';
+  search.placeholder = 'Name, number, type, or rarity';
+  search.value = ariQuery;
+  searchLabel.append(binderElement('span', 'Search AriMon'), search);
+
+  const ownershipLabel = binderElement('label', '', 'ari-filter');
+  const ownership = binderElement('select');
+  for(const [value, text] of [['all','All cards'],['caught','Caught'],['unowned','Not yet caught']]){
+    const option = binderElement('option',text);
+    option.value = value;
+    ownership.append(option);
   }
-  els.galleryGrid.innerHTML = '';
+  ownership.value = ariOwnership;
+  ownershipLabel.append(binderElement('span', 'Ownership'), ownership);
 
-  const availablePage = document.createElement('section');
-  availablePage.className = 'binder-page binder-page-featured';
-  const availableTitle = document.createElement('div');
-  availableTitle.className = 'binder-page-title';
-  availableTitle.textContent = `Available AriMon · ${available} loaded`;
-  availablePage.appendChild(availableTitle);
-  const availableGrid = document.createElement('div');
-  availableGrid.className = 'binder-grid';
-  [...state.cards]
-    .sort((a, b) => String(a.id).localeCompare(String(b.id), undefined, { numeric: true }))
-    .forEach((card) => availableGrid.appendChild(renderBinderSlot(card, String(card.id).padStart(3, '0'), true)));
-  availablePage.appendChild(availableGrid);
-  els.galleryGrid.appendChild(availablePage);
+  const typeLabel = binderElement('label', '', 'ari-filter');
+  const types = binderElement('select');
+  const allTypes = binderElement('option', 'All types');
+  allTypes.value = '';
+  types.append(allTypes);
+  const uniqueTypes = [...new Set(cards.flatMap(card => card.type ? [String(card.type)] : []))].sort();
+  for(const type of uniqueTypes){
+    const option = binderElement('option', type);
+    option.value = type;
+    types.append(option);
+  }
+  types.value = uniqueTypes.includes(ariType) ? ariType : '';
+  typeLabel.append(binderElement('span', 'Type'), types);
+  tools.append(searchLabel, ownershipLabel, typeLabel);
 
-  for (let pageStart = 1; pageStart <= state.totalCards; pageStart += BINDER_PAGE_SIZE) {
-    const pageEnd = Math.min(pageStart + BINDER_PAGE_SIZE - 1, state.totalCards);
-    const hasRegisteredCard = range(pageStart, pageEnd).some((n) => cardById.has(String(n).padStart(3, '0')));
-    if (!hasRegisteredCard && pageStart > 27) continue;
-    const page = document.createElement('section');
-    page.className = 'binder-page';
+  const result = binderElement('p', '', 'ari-results');
+  result.setAttribute('role', 'status');
+  const grid = binderElement('div', '', 'ari-grid');
+  const shelfNode = binderElement('section', '', 'ari-shelf');
+  shelfNode.setAttribute('aria-label', 'AriMon cards');
+  shelfNode.append(tools, result, grid);
+  els.galleryGrid.append(shelfNode);
+  const stats = els.galleryProgress;
+  const count = binderElement('strong');
+  const detail = binderElement('div', '', 'ari-progress-detail');
+  detail.append(count, binderElement('span', cards.length + (cards.length === 1 ? ' illustrated card' : ' illustrated cards')));
+  const progress = binderElement('progress');
+  progress.max = state.totalCards;
+  progress.setAttribute('aria-label', 'AriMon caught');
+  stats.replaceChildren(detail, progress);
+  const slots = new Map(cards.map(card => [card.id, renderAriCard(card)]));
+  grid.append(...[...slots.values()].map(item => item.button));
+  const empty = binderElement('p', 'No cards match these filters.', 'ari-empty');
+  grid.append(empty);
 
-    const title = document.createElement('div');
-    title.className = 'binder-page-title';
-    title.textContent = `Master Set ${String(pageStart).padStart(3, '0')}–${String(pageEnd).padStart(3, '0')}`;
-    page.appendChild(title);
-
-    const grid = document.createElement('div');
-    grid.className = 'binder-grid';
-    for (let n = pageStart; n <= pageEnd; n++) {
-      const id = String(n).padStart(3, '0');
-      const card = cardById.get(id);
-      grid.appendChild(renderBinderSlot(card, id, false));
+  function draw() {
+    const query = ariQuery.trim().toLocaleLowerCase();
+    let matching = 0;
+    let caughtCount = 0;
+    for(const card of cards){
+      const caught = state.collection.has(card.id);
+      if(caught)caughtCount++;
+      const matchesOwnership = ownership.value === 'all' || caught === (ownership.value === 'caught');
+      const matchesType = !types.value || String(card.type) === types.value;
+      const matchesQuery = !query || [card.name, card.number, card.id, card.type, card.rarity, card.stage].join(' ').toLocaleLowerCase().includes(query);
+      const show = matchesOwnership && matchesType && matchesQuery;
+      const item = slots.get(card.id);
+      item.button.hidden = !show;
+      item.button.classList.toggle('ari-owned', caught);
+      item.status.textContent = caught ? '✓ Caught' : 'Not yet caught';
+      if(show)matching++;
     }
-    page.appendChild(grid);
-    els.galleryGrid.appendChild(page);
+    count.textContent = caughtCount + ' of ' + state.totalCards + ' caught';
+    progress.value = caughtCount;
+    result.textContent = matching + (matching === 1 ? ' card shown' : ' cards shown');
+    empty.hidden = matching > 0;
   }
-
+  search.addEventListener('input', () => { ariQuery = search.value; draw(); });
+  ownership.addEventListener('change', () => { ariOwnership = ownership.value; draw(); });
+  types.addEventListener('change', () => { ariType = types.value; draw(); });
+  refreshAriShelf = draw;
+  draw();
 }
 
-function range(start, end) {
-  return Array.from({ length: end - start + 1 }, (_, i) => start + i);
-}
-
-function renderBinderSlot(card, id, compact) {
-  const owned = !!card && state.collection.has(card.id);
-  const item = document.createElement('button');
-  item.className = `gallery-item binder-slot ${compact ? 'compact' : ''} ${owned ? 'owned' : card ? 'registered locked' : 'empty locked'}`;
-  item.type = 'button';
-  if (owned) {
-    item.innerHTML = `<img src="${card.src}" alt="${card.name}"><span>${card.number || `${id}/151`}</span><strong>${card.name}</strong>`;
-    item.addEventListener('click', (evt) => { evt.preventDefault(); evt.stopPropagation(); showReveal(card, false, true); });
-
-  } else if (card) {
-    item.innerHTML = `<div class="card-back">?</div><span>${card.number || `${id}/151`}</span><strong>Uncaught</strong>`;
-  } else {
-    item.innerHTML = `<div class="card-back muted">?</div><span>${id}/151</span><strong>Future</strong>`;
-  }
-  return item;
+function renderAriCard(card) {
+  const button = binderElement('button', '', 'ari-card');
+  button.type = 'button';
+  button.dataset.ariId = card.id;
+  const artwork = binderElement('div', '', 'ari-card-art');
+  const image = new Image();
+  image.alt = '';
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  image.onerror = () => {
+    if(card.originalSrc && image.getAttribute('src') !== card.originalSrc) image.src = card.originalSrc;
+    else artwork.replaceChildren(binderElement('span', 'Artwork unavailable', 'ari-missing-art'));
+  };
+  image.src = card.src;
+  artwork.append(image);
+  const caption = binderElement('div', '', 'ari-card-caption');
+  const name = binderElement('strong', card.name || 'AriMon');
+  const number = binderElement('span', card.number || card.id, 'ari-card-number');
+  const status = binderElement('span', '', 'ari-card-status');
+  caption.append(name, number, status);
+  button.append(artwork, caption);
+  button.addEventListener('click', () => showReveal(card, false, true));
+  return { button, status };
 }
 
 function catchNearestScreenBall(clientX, clientY) {
@@ -616,6 +718,26 @@ els.galleryOpen?.addEventListener('touchend', openGallery, { passive: false });
 els.galleryClose?.addEventListener('click', closeGallery);
 els.galleryClose?.addEventListener('touchend', (e) => { e.preventDefault(); closeGallery(); }, { passive: false });
 els.gallery?.addEventListener('click', (e) => { if (e.target === els.gallery) closeGallery(); });
+document.addEventListener('keydown', event => {
+  if(document.querySelector('dialog[open], .device-overlay, .card-scanner-overlay, #stuffies-panel:not(.hidden)'))return;
+  const revealOpen = !els.reveal.classList.contains('hidden');
+  const panel = revealOpen ? els.reveal : !els.gallery.classList.contains('hidden') ? els.gallery : null;
+  if(!panel)return;
+  if(event.key==='Escape'){
+    event.preventDefault();
+    if(revealOpen)hideReveal();
+    else closeGallery();
+  }else if(event.key==='Tab'){
+    const controls = [...panel.querySelectorAll('button, input, select, [tabindex="0"]')].filter(control =>
+      !control.disabled && !control.closest('.hidden, [hidden]'));
+    const first = controls[0], last = controls.at(-1);
+    if(!first)return;
+    if(!panel.contains(document.activeElement) || (event.shiftKey ? document.activeElement===first : document.activeElement===last)){
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  }
+});
 installScreenTapFallback();
 initStuffies({ closeGallery, canHunt, getCards: () => state.cards, cameraStream: () => els.video.srcObject, resume: () => {if(state.running)void startStuffiesHunt(els.video);}, startHunt: () => {if(!state.running&&!els.start.disabled)void start();}, onLiveClaim: (card,wasNew) => {if(card.arimonCardId){const isNewCard=!state.collection.has(card.arimonCardId);state.collection.add(card.arimonCardId);try{saveCollection();updateCollectionCount();}catch(e){console.warn('Linked binder save unavailable',e);}wasNew=isNewCard;}flashScreen();showReveal(card,wasNew);void startStuffiesHunt(els.video);}, onViewCard: card => showReveal(card,false,true) });
 
@@ -629,6 +751,7 @@ async function refreshCards() {
     $('toy-summary').textContent=cards.length ? cards.length+' linked catches' : 'My real-life friends';
   }).catch(()=>{});
   if (!els.gallery.classList.contains('hidden') && shelf==='physical') await renderGallery();
+  else if (!els.gallery.classList.contains('hidden') && shelf==='ari') refreshAriShelf?.();
 }
 async function syncProfile(resolve) {
   if ($('workspace').open) return;
@@ -691,7 +814,7 @@ $('workspace').onclose=async()=>{
 $('workspace-back').onclick=()=>$('workspace').close();
 $('vault-open').onclick=()=>openTool('physical-collection');
 $('admin-open').onclick=()=>openTool('admin');
-for(const b of document.querySelectorAll('[data-shelf]')) b.onclick=async()=>{
+for(const b of document.querySelectorAll('#shelves [data-shelf], #binder-tabs [data-shelf]')) b.onclick=async()=>{
   shelf=b.dataset.shelf;
   if(shelf==='physical'){ findsOnly=false;cardQuery='';await refreshCards(); }
   if(els.gallery.classList.contains('hidden'))await openGallery();

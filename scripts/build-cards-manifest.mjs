@@ -122,6 +122,19 @@ function build() {
     cards.push(card);
   }
 
+  const edition = join(root, 'data', 'gold.json');
+  if (existsSync(edition)) {
+    const rows = JSON.parse(readFileSync(edition,'utf8'));
+    const original = new Map(cards.map(c=>[c.id,c.src]));
+    if (rows.length !== SET_TOTAL || rows.some((row,i)=>row.id!==String(i+1).padStart(3,'0'))) fail('Incomplete gold set');
+    cards.length = 0;
+    for (const row of rows) {
+      const file = 'assets/gold/' + row.id + '.webp';
+      const bytes = readFileSync(join(root,'public',file));
+      const hash = createHash('sha256').update(bytes).digest('hex').slice(0,16);
+      cards.push({...row,src:file+'?art='+hash,originalSrc:original.get(row.id)});
+    }
+  }
   cards.sort((a, b) => Number(a.id) - Number(b.id));
   return { setId: SET_ID, total: SET_TOTAL, cards };
 }
