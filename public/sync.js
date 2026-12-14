@@ -1,3 +1,4 @@
+import { originalPhotoImport } from './legacy-import.js';
 import { hasDevice, rpc } from './device.js';
 import { getHostedClaimIds, mergeHostedClaimIds } from './stuffies.js?v=8';
 
@@ -316,19 +317,20 @@ function backup(store, current, revision, remote) {
 
 async function syncRequest(db, resolve) {
   const sent = await storage(db, 'readonly', ['current', STATE_KEY], values => ({
-    cards: visibleCards(values.current), state: values[STATE_KEY] || DEFAULT_STATE
+    original: values.current?.cards, cards: visibleCards(values.current), state: values[STATE_KEY] || DEFAULT_STATE
   }));
   const state = sent.state;
+  const upgrade = !resolve && await originalPhotoImport(sent.original);
   const blocked = state.conflict && !resolve;
   const explicitLocal = Boolean(state.conflict && resolve === 'local');
   const explicitRemote = Boolean(state.conflict && resolve === 'remote');
   const unknownBase = !state.base && !state.initialized;
   // An initial pull establishes the remote revision before uploading anything.
-  const candidate = sent.cards && !blocked && !explicitRemote && (!unknownBase || explicitLocal)
+  const candidate = !upgrade && sent.cards && !blocked && !explicitRemote && (!unknownBase || explicitLocal)
     ? withMissingCards(sent.cards, explicitLocal ? state.conflict.cards : state.base) : null;
   const outgoing = candidate?.length && (explicitLocal || !same(candidate, state.base)) ? candidate : null;
   const response = validateResponse(await rpc('sync', {
-    revision: explicitLocal ? state.conflict.revision : state.revision,
+    revision: upgrade ? -1 : explicitLocal ? state.conflict.revision : state.revision,
     cards: outgoing,
     catches: await catches()
   }));
@@ -344,7 +346,13 @@ async function syncRequest(db, resolve) {
     let conflict = state.conflict;
     let next = null;
     let status = 'synced';
-    if (response.conflict) {
+    const sharedIds = new Set(remote?.map(row=>row.id));
+    if (upgrade && !localChanged && !response.conflict && remote?.some(row=>row.scan)
+        && sent.original.every(row=>sharedIds.has(row.id))) {
+      backup(store, current, response.revision, remote);
+      next = base = remote;
+      conflict = null;
+    } else if (response.conflict) {
       if (!blocked || !conflict || response.revision !== conflict.revision) backup(store, current, response.revision, remote);
       conflict = { revision: response.revision, cards: remote };
       status = 'conflict';

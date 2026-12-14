@@ -4,7 +4,7 @@ import { pin } from './integrity.js';
 import { resolveConfig } from './storage.js';
 import { modelKey, openModelPreview, closeModelPreview } from './stuffies-3d.js?v=5';
 import { hasDevice, openDevices, hasInvitation } from './device.js';
-import { syncNow } from './sync.js';
+import { syncNow } from './sync.js?v=12';
 import { openCardScanner } from './card-scanner.js';
 import { readPhysical, chooseRewards } from './universe.js';
 import { stopScan, initStuffies, renderStuffiesBinder, claimedStuffyCards, startStuffiesHunt, pauseStuffiesHunt, tryStuffyTap, stuffyTapPending } from './stuffies.js?v=8';
