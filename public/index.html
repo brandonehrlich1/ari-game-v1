@@ -14,39 +14,46 @@
   <link rel="stylesheet" data-card-scanner href="card-scanner.css">
   <link rel="stylesheet" data-device-style href="device.css">
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="home.css?v=13">
+  <link rel="stylesheet" href="home.css?v=15">
+  <link rel="stylesheet" href="live-card.css?v=15">
 </head>
 <body>
   <video id="passthrough" class="hidden" autoplay playsinline muted></video>
 
   <main id="gate" class="overlay">
     <div class="home">
-      <header><h1>AriMon <em>Go</em></h1><button id="devices" type="button">My devices</button></header>
+      <header><h1>AriMon <em>Go</em></h1></header>
       <section class="adventure">
         <div class="orbit"><img alt="" src="assets/F5BAFFD4-8565-45B8-8E75-AEC99FAD12BB.png"></div>
         <div class="intro"><small>ROOM HUNT</small><h2>Ready, Ari?</h2>
-          <p id="hunt-tip">Find four hidden Ari Balls or tap a real stuffy.</p></div>
-        <button id="start" type="button">Start hunting <span>→</span></button>
-        <label class="mix"><input id="mixed" type="checkbox" checked> Include my physical cards</label>
+          <p id="hunt-tip">Find Ari Balls, show a card, or tap a stuffy.</p></div>
+        <button id="start" type="button">Start Hunting <span aria-hidden="true">→</span></button>
         <p id="mode" role="status"></p>
       </section>
-      <div class="home-title"><h2>My binder</h2><button id="scan" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M2 12h20"/></svg>Scan a card</button></div>
-      <nav id="shelves" aria-label="Binder sections">
-        <button data-shelf="ari"><span class="tile">A</span><span>AriMon<small id="ari-summary">My game cards</small></span></button>
-        <button data-shelf="physical"><span class="tile">◇</span><span>My Cards<small id="physical-summary">Physical collection</small></span></button>
-        <button data-shelf="stuffies"><span class="tile">★</span><span>Stuffies<small id="toy-summary">My real-life friends</small></span></button>
+      <nav id="shelves" aria-label="Main menu">
+        <button type="button" data-shelf="ari"><span class="tile" aria-hidden="true">A</span><span>My Binder<small id="ari-summary">My game cards</small></span></button>
+        <button id="settings-open" type="button" aria-haspopup="dialog" aria-controls="settings"><span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16M8 4v6m7-1v6m-5-1v6"/></svg></span><span>Settings</span></button>
       </nav>
-      <div class="utilities"><button id="vault-open">Collector Vault</button><button id="stuffies-open">Manage stuffies</button><button id="admin-open">Setup</button></div>
-      <button id="sync-status" type="button">Saved on this device</button>
     </div>
   </main>
+  <dialog id="settings" aria-labelledby="settings-title">
+    <header class="settings-heading"><h2 id="settings-title">Settings</h2><button id="settings-close" class="iconbtn" type="button" aria-label="Close settings">×</button></header>
+    <label class="mix"><input id="mixed" type="checkbox" checked> Include my physical cards in hunts</label>
+    <p>Pair once to unlock camera and motion. Your device may ask for permission.</p><div class="settings-actions">
+      <button id="devices" type="button">My devices</button>
+      <button id="stuffies-open" type="button">Manage stuffies</button>
+      <button id="admin-open" type="button">Setup</button>
+    </div>
+    <button id="sync-status" type="button">Saved on this device</button>
+  </dialog>
   <dialog id="workspace"><header><button id="workspace-back">← Back</button><strong id="workspace-title"></strong></header><iframe title="AriMon tools" id="tool"></iframe></dialog>
   <dialog id="conflict"><h2>Two versions of My Cards</h2><p>Both copies have edits. Choose the version to keep. A backup stays on this device.</p><button value="remote">Use synced copy</button><button value="local">Use this device</button><button value="">Decide later</button></dialog>
   <div id="flat-hunt" class="hidden"></div>
   <div id="hud" class="hud hidden">
-    <button class="brand" id="end-hunt">← Home</button>
+    <button class="brand" id="end-hunt" type="button" aria-label="Pause and open main menu">Pause</button>
     <div id="score" class="score" aria-label="Collection progress">🎴 <b id="count">0</b><span class="score-sep">/</span><span id="total">151</span></div>
-    <button id="gallery-open" class="pillbtn" type="button">Binder</button>
+    <button id="gallery-open" class="pillbtn" type="button">My Binder</button>
+    <button id="hunt-settings" class="pillbtn" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-controls="settings"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16M8 4v6m7-1v6m-5-1v6"/></svg></button>
     <button id="regen" class="regen" type="button" title="Refresh hunt" aria-label="Refresh hunt">⟲</button>
   </div>
 
@@ -82,8 +89,14 @@
         </div>
         <button id="gallery-close" class="iconbtn" type="button" aria-label="Close binder">×</button>
       </div>
-      <nav id="binder-tabs" aria-label="Binder sections"><button type="button" data-shelf="ari">AriMon</button><button type="button" data-shelf="physical">My Cards</button><button type="button" data-shelf="stuffies">Stuffies</button></nav>
+      <nav id="binder-tabs" aria-label="Binder sections"><button type="button" data-shelf="ari">AriMon</button><button type="button" data-shelf="stuffies">Stuffies</button><button type="button" data-shelf="physical">Cards</button></nav>
       <div id="gallery-progress" class="panel-progress">0 collected</div>
+      <div id="binder-card-actions">
+        <button id="scan" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M2 12h20"/></svg>Scan a card</button>
+        <button id="vault-open" type="button" hidden>Collector Vault</button>
+      </div>
+      <span id="physical-summary" hidden>Physical collection</span>
+      <span id="toy-summary" hidden>My real-life friends</span>
       <div id="gallery-grid" class="gallery-grid"></div>
     </div>
   </div>
@@ -152,6 +165,7 @@
     </a-camera>
   </a-scene></template>
 
-  <script type="module" src="game.js?v=14"></script>
+  <script type="module" src="game.js?v=15"></script>
+  <script type="module" src="navigation.js?v=15"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 import { originalPhotoImport } from './legacy-import.js';
 import { hasDevice, rpc } from './device.js';
-import { getHostedClaimIds, mergeHostedClaimIds } from './stuffies.js?v=8';
+import { getHostedClaimIds, mergeHostedClaimIds } from './stuffies.js?v=15';
 
 const DB_NAME = 'arimon-collector-vault';
 const STORE = 'snapshots';

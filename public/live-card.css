@@ -1,0 +1,8 @@
+#live-card{position:fixed;bottom:24%;left:50%;transform:translateX(-50%);z-index:44;border:2px solid #ffdb83;background:#12233bf7;color:#fff;border-radius:20px;padding:8px 18px 8px 9px;text-align:left;box-shadow:0 6px 28px #0006;max-width:90vw;width:max-content;font:600 13px system-ui}
+#live-card:not([hidden]){display:flex;align-items:center;gap:12px}
+#live-card img{width:48px;height:66px;object-fit:contain}
+#live-card strong{display:block;color:#ffdc88;font-size:17px}
+#live-card:not([hidden])~.stuffy-target{visibility:hidden}
+body:has(#live-card:not([hidden])) :is(.stuffy-target,.stuffy-hunt-status){visibility:hidden}
+.collection-tools .containers{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.collection-tools .containers button{font-size:12px;padding:8px;color:#f7d28d}

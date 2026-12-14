@@ -46,7 +46,7 @@ function queryDescriptors(canvas) {
   return descriptors;
 }
 
-function decodeDescriptor(value) {
+export function decodeDescriptor(value) {
   try {
     if (Array.isArray(value) || ArrayBuffer.isView(value)) return scannerDescriptor(value);
     if (typeof value === 'string') {
@@ -57,8 +57,8 @@ function decodeDescriptor(value) {
   return null;
 }
 
-function descriptorFromCanvas(canvas) {
-  const small = document.createElement('canvas');
+export function descriptorFromCanvas(canvas) {
+  const small = typeof document==='undefined' ? new OffscreenCanvas(SIDE,SIDE) : document.createElement('canvas');
   small.width = small.height = SIDE;
   const ctx = small.getContext('2d', { willReadFrequently: true });
   ctx.drawImage(canvas, 0, 0, SIDE, SIDE);
@@ -132,6 +132,12 @@ export async function openCardScanner(cards, onFind) {
 
   cameraAttempt = (async () => {
     try {
+      const {approved}=await import('./approval.js');
+      if(!await approved()){
+        if(!closed)$('.cs-camera-message').textContent='Camera locked. Pair in Settings or choose a photo.';
+        return;
+      }
+      if(closed)return;
       if (!navigator.mediaDevices?.getUserMedia) throw new Error('Camera unavailable');
       const acquired = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
       if (closed) { acquired.getTracks().forEach(t => t.stop()); return; }

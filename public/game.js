@@ -1,13 +1,15 @@
+import {watchCards} from './live-card.js';
+import {approved} from './approval.js';
 import { surface } from './finish.js';
 import { pin } from './integrity.js';
 /* AriMon Card Hunt — game logic (static / self-contained). */
 import { resolveConfig } from './storage.js';
 import { modelKey, openModelPreview, closeModelPreview } from './stuffies-3d.js?v=5';
 import { hasDevice, openDevices, hasInvitation } from './device.js';
-import { syncNow } from './sync.js?v=12';
-import { openCardScanner } from './card-scanner.js';
-import { readPhysical, chooseRewards } from './universe.js';
-import { stopScan, initStuffies, renderStuffiesBinder, claimedStuffyCards, startStuffiesHunt, pauseStuffiesHunt, tryStuffyTap, stuffyTapPending } from './stuffies.js?v=8';
+import { syncNow } from './sync.js?v=15';
+import { openCardScanner } from './card-scanner.js?v=15';
+import { readPhysical, chooseRewards } from './universe.js?v=15';
+import { stopScan, initStuffies, renderStuffiesBinder, claimedStuffyCards, startStuffiesHunt, pauseStuffiesHunt, tryStuffyTap, stuffyTapPending } from './stuffies.js?v=15';
 
 const FT_PER_M = 3.28084;
 const ARI_SPHERE_ASSET = 'assets/F5BAFFD4-8565-45B8-8E75-AEC99FAD12BB.png';
@@ -158,7 +160,7 @@ function generateSpawns() {
     }
   }
 
-  const rewards = chooseRewards(state.cards, $('mixed').checked ? physical : [], state.collection, finds);
+  const rewards = chooseRewards(state.cards, $('mixed').checked ? physical : [], state.collection, finds, Math.random, physical, pts.length);
   state.spawns = pts.map((p, i) => ({
     id: `spawn-${Date.now()}-${i}`,
     x: p.x,
@@ -469,7 +471,12 @@ async function renderGallery() {
     }
     search.oninput=()=>{cardQuery=search.value;drawCards();};
     toggle.onclick=()=>{findsOnly=!findsOnly;drawCards();};
-    controls.append(search,toggle,vault);
+    const containers=document.createElement('div');containers.className='containers';
+    for(const [id,label] of Object.entries({TL:'Top Loaders',MH:'Mini Hits',ZIP:'Black Zipper',GR:'Greninja',BOX:'Bulk Box'})){
+      const btn=document.createElement('button');btn.textContent=label;
+      btn.onclick=()=>openTool('physical-collection',id);containers.append(btn);
+    }
+    controls.append(containers,search,toggle,vault);
     els.galleryGrid.append(controls,grid);
     drawCards();
     return;
@@ -637,7 +644,7 @@ function canHunt(){return state.running&&!revealPending&&!galleryPending&&els.re
 function installScreenTapFallback() {
   window.addEventListener('pointerup', (e) => {
     if (!state.running) return;
-    if (e.target.closest?.('.hud, .reveal, .overlay, .panel, .stuffies-hunt, #flat-hunt button')) return;
+    if (e.target.closest?.('.hud, .reveal, .overlay, .panel, .stuffies-hunt, #live-card, #flat-hunt button')) return;
     if (!canHunt() || stuffyTapPending()) return;
     if (catchNearestScreenBall(e.clientX, e.clientY)) e.preventDefault();
     else void tryStuffyTap(e.clientX,e.clientY);
@@ -669,6 +676,18 @@ function prepareEngine() {
   return engine;
 }
 
+let stopCards=()=>{};
+function trackCards(){
+  stopCards();
+  if(!state.running || !els.video.srcObject)return;
+  stopCards=watchCards(els.video,physical,state.cards,
+    ()=>canHunt()&&!stuffyTapPending()&&!document.querySelector('.card-scanner-overlay'),
+    (card,digital)=>{
+      const target=digital||card;
+      const fresh=recordFind(target);
+      flashScreen();showReveal(target,fresh);
+    });
+}
 async function start() {
   if(state.running || els.start.disabled) return;
   els.gate.inert=true;
@@ -676,34 +695,42 @@ async function start() {
   const current=++session;
   els.start.disabled=true;
   els.mode.textContent='Preparing your hunt…';
-  navigator.mediaDevices?.getUserMedia?.({video:{facingMode:{ideal:'environment'}},audio:false})
-    .then(stream=>{
-      if(current!==session) { stream.getTracks().forEach(t=>t.stop()); return; }
-      els.video.srcObject=stream;els.video.classList.remove('hidden');
-      if(state.running) void startStuffiesHunt(els.video);
-    }).catch(()=>{if(current===session)toast('No camera · You can still catch Ari Balls');});
+  const permission=approved();
   try { await Promise.all([ensureDataLoaded(), refreshCards()]); }
   catch { endHunt();toast('Could not start. Please retry.');return; }
-  const ready=await Promise.race([prepareEngine(),new Promise(resolve=>setTimeout(()=>resolve(false),5500))]);
+  const allowed=await Promise.race([permission,new Promise(r=>setTimeout(()=>r(false),4500))]);
+  if(current!==session)return;
+  if(allowed){
+    await refreshCards();
+    if(current!==session)return;
+  navigator.mediaDevices?.getUserMedia?.({video:{facingMode:{ideal:'environment'}},audio:false})
+    .then(stream=>{
+      if(current!==session || document.hidden) { stream.getTracks().forEach(t=>t.stop()); return; }
+      els.video.srcObject=stream;els.video.classList.remove('hidden');
+      if(state.running){trackCards();void startStuffiesHunt(els.video);}
+    }).catch(()=>{if(current===session)toast('No camera · You can still catch Ari Balls');});
+  }
+  const ready=allowed && await Promise.race([prepareEngine(),new Promise(resolve=>setTimeout(()=>resolve(false),5500))]);
   if(current!==session)return;
   flat=!ready;
   state.running=true;
   els.gate.classList.add('hidden');
   els.mode.textContent='';
-  for(const el of [els.hud,$('stuffies-hunt')])el.classList.remove('hidden');
+  els.hud.classList.remove('hidden');
   if(flat) $('flat-hunt').classList.remove('hidden');
   else {
     els.scene.classList.remove('hidden'); els.scene.play(); els.scene.resize?.();
     els.reticle.classList.remove('hidden');
   }
   generateSpawns();renderSpawns();
-  if(els.video.srcObject)void startStuffiesHunt(els.video);
+  if(els.video.srcObject){trackCards();void startStuffiesHunt(els.video);}
+  else if(!allowed)toast(hasDevice()?'Tap mode · Verify pairing in Settings':'Tap mode · Pair in Settings for camera play');
   else if(!navigator.mediaDevices?.getUserMedia)toast('Camera unavailable · Tap an Ari Ball');
 }
 function endHunt() {
   session++;state.running=false;
   clearTimeout(revealTimer);revealPending=false;
-  stopScan();clearSpawns();
+  stopCards();stopScan();clearSpawns();
   els.video.srcObject?.getTracks().forEach(t=>t.stop());els.video.srcObject=null;
   els.scene?.pause?.();
   for(const el of [els.hud,els.scene,els.video,els.reticle,$('flat-hunt'),$('stuffies-hunt')])el?.classList.add('hidden');
@@ -746,10 +773,15 @@ document.addEventListener('keydown', event => {
   }
 });
 installScreenTapFallback();
-initStuffies({ closeGallery, canHunt, getCards: () => state.cards, cameraStream: () => els.video.srcObject, resume: () => {if(state.running)void startStuffiesHunt(els.video);}, startHunt: () => {if(!state.running&&!els.start.disabled)void start();}, onLiveClaim: (card,wasNew) => {if(card.arimonCardId){const isNewCard=!state.collection.has(card.arimonCardId);state.collection.add(card.arimonCardId);try{saveCollection();updateCollectionCount();}catch(e){console.warn('Linked binder save unavailable',e);}wasNew=isNewCard;}flashScreen();showReveal(card,wasNew);void startStuffiesHunt(els.video);}, onViewCard: card => showReveal(card,false,true) });
+initStuffies({ closeGallery, approved, canHunt, getCards: () => state.cards, cameraStream: () => els.video.srcObject, resume: () => {if(state.running)void startStuffiesHunt(els.video);}, startHunt: () => {if(!state.running&&!els.start.disabled)void start();}, onLiveClaim: (card,wasNew) => {if(card.arimonCardId){const isNewCard=!state.collection.has(card.arimonCardId);state.collection.add(card.arimonCardId);try{saveCollection();updateCollectionCount();}catch(e){console.warn('Linked binder save unavailable',e);}wasNew=isNewCard;}flashScreen();showReveal(card,wasNew);void startStuffiesHunt(els.video);}, onViewCard: card => showReveal(card,false,true) });
 
 async function refreshCards() {
-  try { physical = await readPhysical(); }
+  try {
+    const rows=await readPhysical();
+    const changed=physical.length!==rows.length || rows.some((c,i)=>physical[i]?.scanDescriptor!==c.scanDescriptor);
+    physical=rows;
+    if(changed && state.running)trackCards();
+  }
   catch { $('mode').textContent='Open the vault to check local storage.'; }
   for(const id of loadCollection(FINDS))finds.add(id);
   for(const id of loadCollection())state.collection.add(id);
@@ -766,6 +798,7 @@ async function syncProfile(resolve) {
   $('sync-status').textContent='Syncing…';
   const result=await syncNow({resolve});
   syncState=result.status;
+  if(['unpaired','error','offline'].includes(syncState))lockSensors();
   $('sync-status').textContent=({
     conflict:'Two vault versions · Review',
     offline:'Saved here · Offline',
@@ -792,17 +825,24 @@ for(const b of $('conflict').querySelectorAll('button'))b.onclick=()=>{
 $('devices').onclick=openDevices;
 window.addEventListener('arimon-synced',refreshCards);
 window.addEventListener('arimon-paired',scheduleSync);
-window.addEventListener('arimon-unpaired',scheduleSync);
+function lockSensors(){
+  if(state.running && (!flat || els.video.srcObject))endHunt();
+  document.querySelector('.card-scanner-overlay')?.dispatchEvent(new Event('scanner-close'));
+  window.dispatchEvent(new Event('arimon-lock-sensors'));
+}
+window.addEventListener('arimon-unpaired',()=>{lockSensors();scheduleSync();});
+window.addEventListener('storage',e=>{if(!e.key||e.key==='arimon-device-token-v1')lockSensors();});
 window.addEventListener('online',scheduleSync);
 window.addEventListener('pageshow',()=>{void refreshCards();scheduleSync();});
 document.addEventListener('visibilitychange',()=>{
   if(!document.hidden) {void refreshCards();scheduleSync();}
+  else if(els.video.srcObject)endHunt();
 });
 setInterval(()=>{if(!document.hidden && hasDevice())void syncProfile();},60000);
-function openTool(name) {
+function openTool(name,space) {
   if(state.running)endHunt();
   $('workspace-title').textContent=name==='admin'?'Setup':'Collector Vault';
-  $('tool').src=name+'.html';
+  $('tool').src=name+'.html'+(space?'?space='+space:'');
   $('workspace').showModal();
 }
 $('tool').onload=()=>{
@@ -834,7 +874,9 @@ $('scan').onclick=async()=>{
     $('mode').textContent='Pair this device or import cards in Collector Vault first.';
     return;
   }
+  if(state.running)endHunt();
   await openCardScanner(physical,card=>{
+    closeGallery();
     const fresh=recordFind(card);
     flashScreen();showReveal(card,fresh);
   });
@@ -843,5 +885,6 @@ try { $('mixed').checked=localStorage.getItem('arimon.mixed')!=='off'; } catch {
 $('mixed').onchange=()=>{
   try {localStorage.setItem('arimon.mixed',$('mixed').checked?'on':'off');} catch {}
 };
-if(hasInvitation())void openDevices();
-void ensureDataLoaded().then(refreshCards);
+if(hasInvitation()){void openDevices();void ensureDataLoaded().then(refreshCards);}
+else if(hasDevice())void start();
+else void ensureDataLoaded().then(refreshCards);

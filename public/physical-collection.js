@@ -866,7 +866,8 @@ async function applyImport(merge) {
 }
 
 fillSelect($('space'), true);
-$('space').value = 'TL';
+const requestedSpace=new URLSearchParams(location.search).get('space');
+$('space').value = bySpace.has(requestedSpace) ? requestedSpace : 'TL';
 $('space').addEventListener('change', () => selectSpace($('space').value));
 $('filter').addEventListener('change', () => { page = 0; render(); });
 $('layout').addEventListener('change', () => { defaultLayout = false; page = 0; render(); });

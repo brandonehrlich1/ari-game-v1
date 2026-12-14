@@ -375,6 +375,8 @@ async function startLiveTeach(r){
   status('stuffies-teach-status','Starting camera…');
   $('stuffies-teach-save').disabled=true;$('stuffies-teach-test').disabled=true;
   try{
+    if(!await hooks.approved?.())throw new Error('Pair this device in Settings first.');
+    if(generation!==teachGeneration)return;
     const existing=hooks.cameraStream?.();
     let stream=existing;
     if(!stream?.getVideoTracks().some(t=>t.readyState==='live')){
@@ -667,6 +669,7 @@ export function initStuffies(options={}) {
   $('stuffies-threshold').addEventListener('input',()=>{if(!busy)updatePreview();});
   $('stuffies-save').addEventListener('click',save);
   $('stuffies-reset').addEventListener('click',()=>{if(!busy)showCreator();});
+  window.addEventListener('arimon-lock-sensors',()=>{stopLiveTeach();stopScan();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseStuffiesHunt();});
   window.addEventListener('pagehide',()=>{stopLiveTeach();stopScan();});
 }

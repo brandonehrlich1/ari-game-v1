@@ -261,3 +261,50 @@ body:has(#start:disabled) #gate button:not(#start){pointer-events:none}
 @media(max-width:375px) {
   .ari-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+/* Main menu and settings */
+#shelves { grid-template-columns: repeat(2, minmax(0,1fr)); }
+#shelves button { min-width: 0; min-height: 71px; }
+#shelves .tile { flex: 0 0 44px; }
+#shelves #settings-open .tile { background: #343b53; color: #c7d7f3; }
+#hud { grid-template-columns: minmax(0,1fr) repeat(4,auto); }
+#hunt-settings { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; min-width: 35px; }
+#binder-card-actions { display: none; justify-content: flex-end; gap: 8px; margin: 0 0 12px; }
+#gallery[data-shelf="physical"] #binder-card-actions { display: flex; }
+#binder-card-actions button { font: 650 14px system-ui, sans-serif; cursor: pointer; color: var(--gold); }
+#settings {
+  width: min(92vw, 440px);
+  max-height: min(90dvh, 600px);
+  overflow: auto;
+  padding: 20px;
+  border: 1px solid #53627c;
+  border-radius: 18px;
+  background: linear-gradient(150deg, #243351, #18202e 72%);
+  color: #f6f8fd;
+  box-shadow: 0 24px 65px #000a;
+}
+#settings::backdrop { background: #090d18d9; }
+.settings-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.settings-heading h2 { margin: 0; font: 500 32px Georgia, serif; letter-spacing: -.03em; }
+#settings .mix { justify-content: flex-start; margin: 14px 0; padding: 10px; border: 1px solid #617291; border-radius: 9px; cursor: pointer; }
+.settings-actions { display: grid; gap: 8px; }
+#settings .settings-actions button, #settings #sync-status {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 43px;
+  padding: 9px 12px;
+  border: 1px solid #52617b;
+  border-radius: 9px;
+  background: #243047;
+  color: #f6f8fd;
+  font: 650 14px system-ui, sans-serif;
+  cursor: pointer;
+}
+#settings #sync-status { margin-top: 10px; color: var(--gold); }
+#settings :focus-visible, #hunt-settings:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media(max-width:400px) {
+  #shelves button { padding: 10px; gap: 7px; font-size: 15px; }
+  #shelves .tile { width: 34px; height: 34px; flex-basis: 34px; border-radius: 9px; }
+  #shelves small { font-size: 11px; }
+}
