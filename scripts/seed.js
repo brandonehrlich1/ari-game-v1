@@ -5,7 +5,7 @@
 //   public/assets/characters/*.svg   -> placeholder art
 //   public/seed-characters.json      -> default roster (relative image paths)
 //   public/default-config.json       -> default spawn + sphere settings
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -45,12 +45,17 @@ function avatarSvg(name, color) {
 </svg>`;
 }
 
+// Keep the roster and tuning checked into the repository during Pages builds.
+function seedFile(path, data) {
+  if (!existsSync(path) || process.argv.includes('--replace')) writeFileSync(path, data);
+}
+
 const characters = seeds.map(([id, name, color]) => {
-  writeFileSync(join(charDir, `${id}.svg`), avatarSvg(name, color));
+  seedFile(join(charDir, `${id}.svg`), avatarSvg(name, color));
   return { id, name, image: `assets/characters/${id}.svg`, color };
 });
 
-writeFileSync(
+seedFile(
   join(pub, 'seed-characters.json'),
   JSON.stringify({ generatedAt: new Date().toISOString(), source: 'seed', count: characters.length, characters }, null, 2) + '\n'
 );
@@ -75,6 +80,6 @@ const defaultConfig = {
   },
   characters: {}
 };
-writeFileSync(join(pub, 'default-config.json'), JSON.stringify(defaultConfig, null, 2) + '\n');
+seedFile(join(pub, 'default-config.json'), JSON.stringify(defaultConfig, null, 2) + '\n');
 
-console.log(`Seeded ${characters.length} characters + default-config.json into public/`);
+console.log(`Checked starter assets, roster and settings in public/`);
