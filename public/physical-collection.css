@@ -183,3 +183,9 @@ dialog::backdrop { background: #070a10d9; }
   .detail-grid { grid-template-columns: 1fr; }
   .detail-preview { width: min(62%, 220px); margin: auto; }
 }
+
+.surface { display:inline-block; margin-top:4px; color:#b5c5db; font:600 11px/1.4 system-ui; overflow-wrap:anywhere }
+.surface:is(.holo,.reverse,.confetti,.border,.normal) { padding:2px 7px; color:#15253b; border-radius:6px; background:#d1dae5 }
+.surface:is(.holo,.border) { background:linear-gradient(115deg,#ffdf93,#fffada,#ffb8d7) }
+.surface.reverse { background:linear-gradient(115deg,#80edec,#dffbff,#c4b4ff) }
+.surface.confetti { background:linear-gradient(115deg,#ffaed6,#ffed9c,#9affdc,#d2beff) }

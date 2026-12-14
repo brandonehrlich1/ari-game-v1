@@ -1,3 +1,4 @@
+import { surface } from './finish.js';
 import { pin } from './integrity.js';
 /* AriMon Card Hunt — game logic (static / self-contained). */
 import { resolveConfig } from './storage.js';
@@ -323,7 +324,7 @@ function showReveal(card, wasNew, viewing=false) {
   if (!viewing && state.running && state.found.size===state.spawns.length) {
     els.revealClose.textContent='Hide four more Ari Balls';
   }
-  $('card-info').textContent = card.physical ? [card.setName,card.rarity,card.hp && card.hp+' HP',card.confidence].filter(Boolean).join(' · ') : '';
+  $('card-info').textContent = card.physical ? [card.setName,surface(card).label,card.rarity,card.hp && card.hp+' HP',card.confidence].filter(Boolean).join(' · ') : '';
   els.revealImg.onerror = () => { els.revealImg.onerror = null; if (card.originalPhoto) els.revealImg.src = card.originalPhoto; };
   els.revealTitle.textContent = card.name;
   els.revealImg.src = card.src;
@@ -383,7 +384,7 @@ async function renderGallery() {
       const button=document.createElement('button');
       button.className='gallery-item binder-slot owned';
       const image=new Image(); image.src=card.src; image.alt=card.name; image.loading='lazy';
-      const label=document.createElement('strong'); label.textContent=card.name;
+      const label=document.createElement('strong'); label.textContent=card.name+' · '+surface(card).label;
       button.append(image,label); button.onclick=()=>showReveal(card,false,true); grid.append(button);
     }
     els.galleryGrid.append(vault,grid);

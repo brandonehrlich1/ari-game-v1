@@ -1,3 +1,4 @@
+import { surface } from './finish.js';
 const groups = [
   { id: 'TL', label: 'Top Loaders', count: 26, cols: 3, size: 9, color: '#edbe75', kind: '9-card display' },
   { id: 'MH', label: 'Mini Hits', count: 23, cols: 1, size: 1, capacity: 25, color: '#ef9c9c', kind: 'Single-pocket pages' },
@@ -312,6 +313,9 @@ function matches(record, query, filter) {
   if (query && !keyText([record.id, record.name, setName(record), cardNumber(record), finish(record), record.position, record.catalogId, record.rarity, record.artist].join(' ')).includes(query)) return false;
   const item = state.get(record.id);
   switch (filter) {
+    case 'foil': return ['reverse','holo','confetti','border'].includes(surface(record).kind);
+    case 'reverse': case 'normal': case 'confetti': case 'holo': return surface(record).kind === filter;
+    case 'unknown': return !surface(record).kind && record.space !== 'CODE';
     case 'review': return item.confidence !== 'Confirmed' && item.confidence !== 'Category only';
     case 'duplicates': return (duplicates.get(item.duplicate)?.length ?? 0) > 1;
     case 'artwork': return Boolean(item.art.length);
@@ -437,6 +441,8 @@ function pocket(record) {
   const copies = duplicates.get(item.duplicate)?.length ?? 0;
   if (copies > 1) meta.append(element('span', copies + (item.duplicate.startsWith('name:') ? ' named' : ' copies')));
   caption.append(title, meta);
+  const f = surface(record);
+  if (f.kind || f.catalog || record.finish) caption.append(element('span', f.label === 'Finish unknown' ? 'Options · ' + f.catalog : f.label, 'surface ' + f.kind));
   node.append(face, caption);
   return node;
 }
@@ -474,7 +480,12 @@ function inspect(id) {
   fact(facts, 'Rarity', record.rarity);
   fact(facts, 'HP', record.hp);
   fact(facts, 'Illustrator', record.artist);
-  fact(facts, 'Observed finish', finish(record));
+  const f = surface(record);
+  if (record.space !== 'CODE') {
+    fact(facts, 'Copy finish', f.label);
+    if (f.catalog) fact(facts, 'Catalog options', f.catalog);
+    if (record.variant) fact(facts, 'Original notes', record.variant);
+  }
   fact(facts, 'Location', bySpace.get(record.space).label);
   const layoutPosition = record.layout?.face && record.layout?.pocket ? 'Face ' + record.layout.face + ', pocket ' + record.layout.pocket : '';
   fact(facts, 'Pocket or position', clean(record.position) || layoutPosition || 'Unrecorded');
@@ -585,7 +596,7 @@ function editCard(record) {
   if (record.space !== 'CODE') {
     const specs = [
       ['name', 'Name', record.name], ['setName', 'Set', setName(record)], ['number', 'Collector number', cardNumber(record)],
-      ['finish', 'Observed finish', finish(record)], ['rarity', 'Rarity', record.rarity], ['position', 'Pocket or position', record.position],
+      ['finish', 'Finish override (e.g. Reverse holo)', record.finish || ''], ['rarity', 'Rarity', record.rarity], ['position', 'Pocket or position', record.position],
       ['imageUrl', 'Photo URL', record.imageUrl], ['marketValue', 'Personal value note', record.marketValue]
     ];
     for (const [name, label, value] of specs) {
@@ -634,7 +645,7 @@ function editCard(record) {
         status: 'pending review', confidence: 'Unresolved', catalogId: '', catalogUrl: '',
         catalogImage: '', scanDescriptor: '', artist: '', hp: '', price: null, priceDate: '', priceSource: '',
         types: [], attacks: [], abilities: [], stage: '', regulationMark: '',
-        matchStatus: 'Identity edited locally', alternatives: []
+        variants: {}, matchStatus: 'Identity edited locally', alternatives: []
       });
       if (itemUsesCatalogScan(latest)) edits.scan = '';
     }
@@ -676,7 +687,7 @@ function catalogDetails(id) {
 function catalogEdits(card, record) {
   return {
     scanDescriptor: card.id===record.catalogId ? record.scanDescriptor : '',
-    catalogId: card.id,
+    catalogId: card.id, variants: card.variants || {},
     catalogUrl: 'https://www.tcgdex.net/database/' + encodeURIComponent(card.id),
     scan: card.image ? card.image + '/high.webp' : record.scan,
     imageKind: card.image ? 'catalog_scan' : record.imageKind,
