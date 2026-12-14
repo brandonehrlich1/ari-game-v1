@@ -254,7 +254,7 @@ export function closeModelPreview(){
 }
 export function openModelPreview(key,host){
   closeModelPreview();
-  const T=window.AFRAME?.THREE||window.THREE;
+  const T=rendererLibrary();
   if(!T||!models[key])throw Error('3D renderer unavailable');
   const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
   let asset;
@@ -264,20 +264,7 @@ export function openModelPreview(key,host){
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));renderer.setSize(width,height);
     if('outputColorSpace'in renderer&&T.SRGBColorSpace)renderer.outputColorSpace=T.SRGBColorSpace;
     renderer.setClearColor(0x000000,0);
-    const scene=new T.Scene(), camera=new T.PerspectiveCamera(33,width/height,.1,30);
-    asset.root.updateMatrixWorld(true);
-    const bounds=new T.Box3().setFromObject(asset.root),center=bounds.getCenter(new T.Vector3()),size=bounds.getSize(new T.Vector3());
-    const radius=Math.max(size.x,size.y,size.z)*.62;
-    const distance=radius/Math.sin(Math.min(1,width/height)*33*Math.PI/360);
-    const direction=new T.Vector3(.72,.28,1).normalize();
-    camera.position.copy(center).addScaledVector(direction,distance);camera.lookAt(center);
-    scene.add(new T.HemisphereLight(0xfff6de,0x6e7892,1.55));
-    const light=new T.DirectionalLight(0xfff7ea,1.8);light.position.set(3,5,4);scene.add(light);
-    const fill=new T.DirectionalLight(0xb3dafa,1.1);fill.position.set(-4,2,-3);scene.add(fill);
-    const rim=new T.DirectionalLight(0xffffff,.65);rim.position.set(0,4,-4);scene.add(rim);
-    scene.add(asset.root);
-    const floor=new T.Mesh(new T.CircleGeometry(1.05,48),new T.MeshBasicMaterial({color:0x9bdfb9,transparent:true,opacity:.16,depthWrite:false}));
-    floor.rotation.x=-Math.PI/2;floor.position.y=-.012;scene.add(floor);
+    const {scene,camera,floor}=stage(T,asset,width,height);
     host.replaceChildren(renderer.domElement);
     const abort=new AbortController(),opts={signal:abort.signal};
     const state={renderer,asset,floor,abort,frame:0};current=state;
@@ -292,3 +279,89 @@ export function openModelPreview(key,host){
   }catch(e){asset?.dispose();renderer.dispose();renderer.forceContextLoss?.();throw e;}
 }
 window.addEventListener('pagehide',closeModelPreview);
+
+function stage(T,asset,width,height){
+    const scene=new T.Scene(), camera=new T.PerspectiveCamera(33,width/height,.1,30);
+    asset.root.updateMatrixWorld(true);
+    const bounds=new T.Box3().setFromObject(asset.root),center=bounds.getCenter(new T.Vector3()),size=bounds.getSize(new T.Vector3());
+    const radius=Math.max(size.x,size.y,size.z)*.62;
+    const distance=radius/Math.sin(Math.min(1,width/height)*33*Math.PI/360);
+    const direction=new T.Vector3(.72,.28,1).normalize();
+    camera.position.copy(center).addScaledVector(direction,distance);camera.lookAt(center);
+    scene.add(new T.HemisphereLight(0xfff6de,0x6e7892,1.55));
+    const light=new T.DirectionalLight(0xfff7ea,1.8);light.position.set(3,5,4);scene.add(light);
+    const fill=new T.DirectionalLight(0xb3dafa,1.1);fill.position.set(-4,2,-3);scene.add(fill);
+    const rim=new T.DirectionalLight(0xffffff,.65);rim.position.set(0,4,-4);scene.add(rim);
+    scene.add(asset.root);
+    const floor=new T.Mesh(new T.CircleGeometry(1.05,48),new T.MeshBasicMaterial({color:0x9bdfb9,transparent:true,opacity:.16,depthWrite:false}));
+    floor.rotation.x=-Math.PI/2;floor.position.y=-.012;scene.add(floor);
+    return {scene,camera,floor};
+}
+
+let localThree;
+export function rendererLibrary(){return window.AFRAME?.THREE||window.THREE||localThree;}
+export async function loadLibrary(){
+  if(!rendererLibrary())localThree=await import('./vendor/three.module.min.js');
+  return rendererLibrary();
+}
+
+// A single offscreen WebGL context paints all tiles. Redraw only on interaction.
+export async function mountToys(grid,signal){
+  const tiles=grid.querySelectorAll('[data-toy]');
+  if(!tiles.length)return;
+  const T=await loadLibrary();
+  if(signal.aborted)return;
+  const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
+  renderer.setSize(360,360);
+  const assets=new Map();
+  signal.addEventListener('abort',()=>{
+    for(const {asset,floor} of assets.values()){
+      asset.dispose();floor.geometry.dispose();floor.material.dispose();
+    }
+    renderer.dispose();renderer.forceContextLoss();
+  },{once:true});
+  for(const tile of tiles){
+    await new Promise(requestAnimationFrame);
+    if(signal.aborted)return;
+    const key=tile.dataset.toy;
+    if(!models[key])continue;
+    if(!assets.has(key)){
+      const asset=models[key](T);
+      assets.set(key,{asset,...stage(T,asset,1,1)});
+    }
+    const {asset,scene,camera}=assets.get(key);
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=360;
+    canvas.setAttribute('aria-hidden','true');
+    const ctx=canvas.getContext('2d');
+    let angle=.25,start,dragged=false;
+    function draw(){
+      asset.root.rotation.y=angle;
+      renderer.render(scene,camera);
+      ctx.clearRect(0,0,360,360);
+      ctx.drawImage(renderer.domElement,0,0);
+    }
+    draw();
+    tile.querySelector('img').replaceWith(canvas);
+    const opts={signal};
+    canvas.addEventListener('pointerdown',e=>{
+      dragged=false;start={x:e.clientX,angle};
+      canvas.setPointerCapture(e.pointerId);
+    },opts);
+    canvas.addEventListener('pointermove',e=>{
+      if(!start)return;
+      const dx=e.clientX-start.x;
+      if(!dragged&&Math.abs(dx)<6)return;
+      dragged=true;angle=start.angle+dx*.028;draw();
+    },opts);
+    canvas.addEventListener('lostpointercapture',()=>{start=null;},opts);
+    tile.addEventListener('click',e=>{
+      if(dragged&&e.detail){e.stopImmediatePropagation();dragged=false;}
+    },{signal,capture:true});
+    tile.addEventListener('keydown',e=>{
+      if(['ArrowRight','ArrowLeft'].includes(e.key)){
+        e.preventDefault();angle+=e.key==='ArrowRight'?.25:-.25;draw();
+      }
+    },opts);
+  }
+}

@@ -631,19 +631,21 @@ export async function claimedStuffyCards(){
 }
 export async function renderStuffiesBinder(container) {
   const sectionEl=document.createElement('section');sectionEl.className='binder-page binder-page-featured stuffies-binder';
-  const title=document.createElement('div');title.className='binder-page-title';title.textContent='Real-life Stuffies';
+  const title=document.createElement('div');title.className='binder-page-title';title.textContent='3D Stuffies';
   const label=document.createElement('p');label.className='stuffies-note';
   const btn=document.createElement('button');btn.type='button';btn.className='stuffies-action';btn.textContent='Manage stuffies';btn.addEventListener('click',()=>open());
   const grid=document.createElement('div');grid.className='binder-grid';
   sectionEl.append(title,label,btn,grid);container.prepend(sectionEl);
   try{
     const items=await records();
-    label.textContent=items.filter(r=>r.claimed).length+' / '+items.length+' claimed · linked AriMon cards also unlock in the main set';
+    if(!sectionEl.isConnected)return;
+    label.textContent=items.filter(r=>r.claimed).length+' / '+items.length+' claimed · Drag to spin · Tap to open';
     for(const r of items){
       const item=document.createElement('button');item.type='button';item.className='gallery-item binder-slot '+(r.claimed?'owned':'registered locked');
       const name=document.createElement('strong');name.textContent=r.claimed?r.name:((r.refs?.length||0)<2?r.name+' · Train to catch':'Unclaimed stuffy');
       if(r.claimed){
         const card=displayCard(r),im=document.createElement('img');
+        if(card.modelKey)item.dataset.toy=card.modelKey;
         im.src=card.src;im.alt=card.name;item.append(im);
         const number=document.createElement('span');number.textContent=card.number+' · '+card.name;item.append(number);
         item.addEventListener('click',()=>{hooks.closeGallery?.();hooks.onViewCard?.(card);});

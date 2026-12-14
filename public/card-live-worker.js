@@ -1,4 +1,4 @@
-import {decodeDescriptor,descriptorFromCanvas} from './card-scanner.js?v=15';
+import {decodeDescriptor,descriptorFromCanvas} from './card-scanner.js?v=16';
 // Normalize each channel once per reference, instead of once per comparison.
 function normalize(v){
   if(!v)return null;

@@ -1,15 +1,15 @@
 import {watchCards} from './live-card.js';
-import {approved} from './approval.js';
+import {approved} from './approval.js?v=16';
 import { surface } from './finish.js';
 import { pin } from './integrity.js';
 /* AriMon Card Hunt — game logic (static / self-contained). */
 import { resolveConfig } from './storage.js';
-import { modelKey, openModelPreview, closeModelPreview } from './stuffies-3d.js?v=5';
+import { modelKey, openModelPreview, closeModelPreview, mountToys, rendererLibrary, loadLibrary } from './stuffies-3d.js?v=6';
 import { hasDevice, openDevices, hasInvitation } from './device.js';
-import { syncNow } from './sync.js?v=15';
-import { openCardScanner } from './card-scanner.js?v=15';
+import { syncNow } from './sync.js?v=16';
+import { openCardScanner } from './card-scanner.js?v=16';
 import { readPhysical, chooseRewards } from './universe.js?v=15';
-import { stopScan, initStuffies, renderStuffiesBinder, claimedStuffyCards, startStuffiesHunt, pauseStuffiesHunt, tryStuffyTap, stuffyTapPending } from './stuffies.js?v=15';
+import { stopScan, initStuffies, renderStuffiesBinder, claimedStuffyCards, startStuffiesHunt, pauseStuffiesHunt, tryStuffyTap, stuffyTapPending } from './stuffies.js?v=16';
 
 const FT_PER_M = 3.28084;
 const ARI_SPHERE_ASSET = 'assets/F5BAFFD4-8565-45B8-8E75-AEC99FAD12BB.png';
@@ -306,10 +306,10 @@ const originalToggle = $('reveal-original');
 function setModelVisible(show){
   closeModelPreview();showingModel=false;modelHost.classList.add('hidden');modelHint.classList.add('hidden');els.revealImg.classList.remove('hidden');modelToggle.textContent='View 3D friend';
   if(!show||!revealedModel)return;
-  if(!window.AFRAME && !window.THREE) {
+  if(!rendererLibrary()) {
     const expected=revealedModel;
     modelToggle.textContent='Loading 3D…';
-    prepareEngine().then(ok=>{
+    loadLibrary().catch(()=>false).then(ok=>{
       if(revealedModel!==expected)return;
       if(ok)setModelVisible(true);
       else {modelToggle.textContent='Retry 3D';toast('3D unavailable. Your card is saved.');}
@@ -420,12 +420,15 @@ async function openGallery(e, restore) {
 }
 let findsOnly = false, cardQuery = '';
 let ariQuery = '', ariOwnership = 'all', ariType = '', refreshAriShelf;
+let toys;
 function closeGallery(restoreFocus = true) {
+  toys?.abort();
   if(els.gallery.classList.contains('hidden'))return;
   els.gallery.classList.add('hidden');
   if(restoreFocus && galleryOrigin?.isConnected)galleryOrigin.focus({ preventScroll: true });
 }
 async function renderGallery() {
+  toys?.abort();
   if (!els.galleryGrid) return;
   const generation = ++galleryGeneration;
   els.gallery.dataset.shelf = shelf;
@@ -433,7 +436,12 @@ async function renderGallery() {
   els.galleryGrid.replaceChildren();
   els.galleryProgress.textContent = '';
   for(const b of $('binder-tabs').children) b.setAttribute('aria-pressed',String(b.dataset.shelf === shelf));
-  if (shelf === 'stuffies') return renderStuffiesBinder(els.galleryGrid);
+  if (shelf === 'stuffies') {
+    const controller=toys=new AbortController();
+    await renderStuffiesBinder(els.galleryGrid);
+    if(!controller.signal.aborted)mountToys(els.galleryGrid,controller.signal).catch(e=>console.warn('3D shelf unavailable',e));
+    return;
+  }
   if (shelf === 'physical') {
     const found = physical.filter(c => finds.has(c.id));
     els.galleryProgress.textContent = physical.length ? physical.length + ' cards · ' + found.length + ' found in hunts or scans' : 'Pair a device or import your vault to see your cards.';

@@ -308,3 +308,15 @@ body:has(#start:disabled) #gate button:not(#start){pointer-events:none}
   #shelves .tile { width: 34px; height: 34px; flex-basis: 34px; border-radius: 9px; }
   #shelves small { font-size: 11px; }
 }
+
+.stuffies-binder .binder-page-title {position:static}
+.stuffies-binder .stuffies-action {margin:10px 0 14px}
+.stuffies-binder canvas {
+  display:block;width:100%;aspect-ratio:1;touch-action:pan-y;cursor:grab;
+  border-radius:12px;margin-bottom:8px;
+  background:radial-gradient(ellipse at 50% 76%,#a1e7ff52,transparent 46%),linear-gradient(#182a43,#3b5976);
+}
+.stuffies-binder canvas:active {cursor:grabbing}
+
+#gallery[data-shelf="stuffies"] #gallery-progress:empty {display:none}
+.stuffies-binder [data-toy] {display:flex;flex-direction:column;align-items:stretch;min-width:0}

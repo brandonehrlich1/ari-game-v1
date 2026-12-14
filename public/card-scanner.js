@@ -132,7 +132,7 @@ export async function openCardScanner(cards, onFind) {
 
   cameraAttempt = (async () => {
     try {
-      const {approved}=await import('./approval.js');
+      const {approved}=await import('./approval.js?v=16');
       if(!await approved()){
         if(!closed)$('.cs-camera-message').textContent='Camera locked. Pair in Settings or choose a photo.';
         return;
