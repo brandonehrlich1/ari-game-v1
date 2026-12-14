@@ -61,3 +61,12 @@ body:has(#start:disabled) #gate button:not(#start){pointer-events:none}
 #gallery .panel-kicker{display:none}
 #gallery-title{margin:0}
 #gallery .panel-card{overscroll-behavior:contain}
+.collection-tools{display:grid;grid-template-columns:1fr auto;gap:8px;margin:0 0 14px}
+.collection-tools input,.collection-tools button{min-width:0;border-radius:12px;border:1px solid #ffffff30;background:#17243b;color:#fff;padding:11px;font:600 14px system-ui}
+.collection-tools input{grid-column:1/-1;font-size:16px}
+.collection-tools input::placeholder{color:#bac9e1}
+#gallery-grid .collection-tools .vault-link{margin:0}
+.collection-tools button[aria-pressed=true]{background:#28579a}
+.physical-grid .gallery-item img{aspect-ratio:5/7;object-fit:contain;border-radius:5px}
+.physical-grid .gallery-item span{margin-top:4px}
+@media(max-width:520px){.physical-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

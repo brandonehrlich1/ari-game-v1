@@ -118,7 +118,7 @@ function updateCollectionCount() {
   els.count.textContent = n;
   $('ari-summary').textContent = n + ' of ' + state.cards.length + ' caught';
   const count = physical.filter(c => finds.has(c.id)).length;
-  $('physical-summary').textContent = physical.length ? count + ' of ' + physical.length + ' found' : 'Pair a device or import your vault';
+  $('physical-summary').textContent = physical.length ? physical.length + ' cards · ' + count + ' found' : 'Pair a device or import your vault';
   $('mixed').disabled = !physical.length;
 }
 function sphereStyle() { return state.config?.defaultSphere || {}; }
@@ -327,6 +327,7 @@ function showReveal(card, wasNew, viewing=false) {
   $('card-info').textContent = card.physical ? [card.setName,surface(card).label,card.rarity,card.hp && card.hp+' HP',card.confidence].filter(Boolean).join(' · ') : '';
   els.revealImg.onerror = () => { els.revealImg.onerror = null; if (card.originalPhoto) els.revealImg.src = card.originalPhoto; };
   els.revealTitle.textContent = card.name;
+  els.revealImg.referrerPolicy='no-referrer';
   els.revealImg.src = card.src;
   els.revealImg.alt = `${card.name} card`;
   const kicker = els.reveal.querySelector('.reveal-kicker');
@@ -366,6 +367,7 @@ async function openGallery(e) {
     console.error(err);
   } finally {galleryPending=false;}
 }
+let findsOnly = false, cardQuery = '';
 function closeGallery() { els.gallery?.classList.add('hidden'); }
 async function renderGallery() {
   if (!els.galleryGrid) return;
@@ -375,19 +377,44 @@ async function renderGallery() {
   if (shelf === 'stuffies') return renderStuffiesBinder(els.galleryGrid);
   if (shelf === 'physical') {
     const found = physical.filter(c => finds.has(c.id));
-    els.galleryProgress.textContent = found.length + ' of ' + physical.length + ' found · Hunt or scan to find more';
+    els.galleryProgress.textContent = physical.length ? physical.length + ' cards · ' + found.length + ' found in hunts or scans' : 'Pair a device or import your vault to see your cards.';
+    const controls = document.createElement('div');
+    controls.className = 'collection-tools';
+    const search = document.createElement('input');
+    search.type = 'search'; search.placeholder = 'Search cards, sets or numbers';
+    search.setAttribute('aria-label',search.placeholder);
+    search.value = cardQuery;
+    const toggle = document.createElement('button');
     const vault = document.createElement('button');
-    vault.className = 'vault-link'; vault.textContent = 'See all physical cards →';
+    vault.className = 'vault-link'; vault.textContent = 'Collector Vault →';
     vault.onclick = () => openTool('physical-collection');
-    const grid = document.createElement('div'); grid.className='binder-grid';
-    for(const card of found) {
-      const button=document.createElement('button');
-      button.className='gallery-item binder-slot owned';
-      const image=new Image(); image.src=card.src; image.alt=card.name; image.loading='lazy';
-      const label=document.createElement('strong'); label.textContent=card.name+' · '+surface(card).label;
-      button.append(image,label); button.onclick=()=>showReveal(card,false,true); grid.append(button);
+    const grid = document.createElement('div'); grid.className='binder-grid physical-grid';
+    function drawCards() {
+      toggle.textContent = findsOnly ? 'Show all cards' : 'Found only';
+      toggle.setAttribute('aria-pressed',String(findsOnly));
+      const query = cardQuery.trim().toLowerCase();
+      const cards = (findsOnly ? found : physical).filter(c =>
+        !query || [c.name,c.setName,c.number,c.id].join(' ').toLowerCase().includes(query));
+      grid.replaceChildren();
+      if (!cards.length && physical.length) grid.textContent = query ? 'No matches' : 'Hunt or scan to find cards.';
+      for (const card of cards) {
+        const button=document.createElement('button');
+        button.className='gallery-item binder-slot owned';
+        const image=new Image(); image.loading='lazy'; image.decoding='async';
+        image.alt=card.name; image.referrerPolicy='no-referrer';
+        image.onerror=()=>{ image.onerror=null; if(card.originalPhoto) image.src=card.originalPhoto; };
+        image.src=card.src;
+        const label=document.createElement('strong'); label.textContent=card.name;
+        const status=document.createElement('span');
+        status.textContent=(finds.has(card.id) ? '✓ Found · ' : '') + (surface(card).kind ? surface(card).label : card.number || card.id);
+        button.append(image,label,status); button.onclick=()=>showReveal(card,false,true); grid.append(button);
+      }
     }
-    els.galleryGrid.append(vault,grid);
+    search.oninput=()=>{cardQuery=search.value;drawCards();};
+    toggle.onclick=()=>{findsOnly=!findsOnly;drawCards();};
+    controls.append(search,toggle,vault);
+    els.galleryGrid.append(controls,grid);
+    drawCards();
     return;
   }
   // Reconcile prior real-stuffy catches into the existing numbered binder.
@@ -666,6 +693,7 @@ $('vault-open').onclick=()=>openTool('physical-collection');
 $('admin-open').onclick=()=>openTool('admin');
 for(const b of document.querySelectorAll('[data-shelf]')) b.onclick=async()=>{
   shelf=b.dataset.shelf;
+  if(shelf==='physical'){ findsOnly=false;cardQuery='';await refreshCards(); }
   if(els.gallery.classList.contains('hidden'))await openGallery();
   else await renderGallery();
   els.gallery.querySelector('.panel-card').scrollTop=0;
