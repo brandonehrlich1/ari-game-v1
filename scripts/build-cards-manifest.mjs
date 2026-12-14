@@ -26,6 +26,7 @@
  * field) by hand and they survive re-runs. Add `"lockName": true` to a card if
  * you want to keep a hand-tuned name even when the file is renamed.
  */
+import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -112,7 +113,7 @@ function build() {
       id,
       number: `${id}/${SET_TOTAL}`,
       name,
-      src: `assets/cards/${file}`
+      src: `assets/cards/${file}?art=${createHash('sha256').update(readFileSync(join(cardsDir, file))).digest('hex').slice(0,16)}`
     };
     // carry forward curated metadata if present
     for (const key of ['type', 'rarity', 'lockName']) {

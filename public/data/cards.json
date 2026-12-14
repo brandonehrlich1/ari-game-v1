@@ -6,7 +6,7 @@
       "id": "001",
       "number": "001/151",
       "name": "Turtwig Ari",
-      "src": "assets/cards/001-turtwig-ari.png",
+      "src": "assets/cards/001-turtwig-ari.png?art=09d080a3170b00d6",
       "type": "Grass",
       "rarity": "Common"
     },
@@ -14,7 +14,7 @@
       "id": "002",
       "number": "002/151",
       "name": "Ivysari",
-      "src": "assets/cards/002-ivysari.png",
+      "src": "assets/cards/002-ivysari.png?art=42155b74bf33e6e3",
       "type": "Grass",
       "rarity": "Common"
     },
@@ -22,7 +22,7 @@
       "id": "003",
       "number": "003/151",
       "name": "Venusari",
-      "src": "assets/cards/003-venusari.png",
+      "src": "assets/cards/003-venusari.png?art=d1a9bda482adb15f",
       "type": "Grass",
       "rarity": "Rare"
     },
@@ -30,7 +30,7 @@
       "id": "004",
       "number": "004/151",
       "name": "Charari",
-      "src": "assets/cards/004-charari.png",
+      "src": "assets/cards/004-charari.png?art=14283b4beb98e289",
       "type": "Fire",
       "rarity": "Common"
     },
@@ -38,7 +38,7 @@
       "id": "005",
       "number": "005/151",
       "name": "Charmeleari",
-      "src": "assets/cards/005-charmeleari.png",
+      "src": "assets/cards/005-charmeleari.png?art=074469f20592e481",
       "type": "Fire",
       "rarity": "Uncommon"
     },
@@ -46,7 +46,7 @@
       "id": "006",
       "number": "006/151",
       "name": "Charizari",
-      "src": "assets/cards/006-charizari.png",
+      "src": "assets/cards/006-charizari.png?art=d290a0ccb9580a3d",
       "type": "Fire/Flying",
       "rarity": "Rare"
     },
@@ -54,7 +54,7 @@
       "id": "007",
       "number": "007/151",
       "name": "SquirtAri",
-      "src": "assets/cards/007_SquirtAri.png",
+      "src": "assets/cards/007_SquirtAri.png?art=ab33f451d84ce225",
       "type": "Water",
       "rarity": "Common"
     },
@@ -62,7 +62,7 @@
       "id": "008",
       "number": "008/151",
       "name": "WartortAri",
-      "src": "assets/cards/008_WartortAri.png",
+      "src": "assets/cards/008_WartortAri.png?art=7a066f6e0ae9b056",
       "type": "Water",
       "rarity": "Uncommon"
     },
@@ -70,7 +70,7 @@
       "id": "009",
       "number": "009/151",
       "name": "BlastAri",
-      "src": "assets/cards/009_BlastAri.png",
+      "src": "assets/cards/009_BlastAri.png?art=6280f303c3599e72",
       "type": "Water",
       "rarity": "Rare"
     },
@@ -78,7 +78,7 @@
       "id": "010",
       "number": "010/151",
       "name": "BulbausAri",
-      "src": "assets/cards/010_BulbausAri.png",
+      "src": "assets/cards/010_BulbausAri.png?art=2f25331efb7578d3",
       "type": "Grass",
       "rarity": "Common"
     },
@@ -86,7 +86,7 @@
       "id": "011",
       "number": "011/151",
       "name": "CaterAri",
-      "src": "assets/cards/011_CaterAri.png",
+      "src": "assets/cards/011_CaterAri.png?art=33e2a2684a60008f",
       "type": "Grass",
       "rarity": "Common"
     },
@@ -94,7 +94,7 @@
       "id": "012",
       "number": "012/151",
       "name": "MetapodAri",
-      "src": "assets/cards/012_MetapodAri.png",
+      "src": "assets/cards/012_MetapodAri.png?art=5771d3022cf10289",
       "type": "Grass",
       "rarity": "Uncommon"
     },
@@ -102,7 +102,7 @@
       "id": "013",
       "number": "013/151",
       "name": "ButterAri",
-      "src": "assets/cards/013_ButterAri.png",
+      "src": "assets/cards/013_ButterAri.png?art=d5ba6b7ff3c24b52",
       "type": "Grass",
       "rarity": "Rare"
     },
@@ -110,7 +110,7 @@
       "id": "014",
       "number": "014/151",
       "name": "WeedAri",
-      "src": "assets/cards/014_WeedAri.png",
+      "src": "assets/cards/014_WeedAri.png?art=08c2e3673fa32147",
       "type": "Grass",
       "rarity": "Common"
     },
@@ -118,7 +118,7 @@
       "id": "015",
       "number": "015/151",
       "name": "KakunAri",
-      "src": "assets/cards/015_KakunAri.png",
+      "src": "assets/cards/015_KakunAri.png?art=f17a6d57002e69e5",
       "type": "Grass",
       "rarity": "Uncommon"
     },
@@ -126,7 +126,7 @@
       "id": "016",
       "number": "016/151",
       "name": "BeedrAri",
-      "src": "assets/cards/016_BeedrAri.png",
+      "src": "assets/cards/016_BeedrAri.png?art=2d0fc7e97c1c6596",
       "type": "Grass",
       "rarity": "Rare"
     },
@@ -134,7 +134,7 @@
       "id": "017",
       "number": "017/151",
       "name": "PidgeAri",
-      "src": "assets/cards/017_PidgeAri.png",
+      "src": "assets/cards/017_PidgeAri.png?art=0386b5dc56ed5489",
       "type": "Colorless",
       "rarity": "Common"
     },
@@ -142,7 +142,7 @@
       "id": "018",
       "number": "018/151",
       "name": "PidgeottAri",
-      "src": "assets/cards/018_PidgeottAri.png",
+      "src": "assets/cards/018_PidgeottAri.png?art=d18b98251f57f806",
       "type": "Colorless",
       "rarity": "Uncommon"
     },
@@ -150,7 +150,7 @@
       "id": "020",
       "number": "020/151",
       "name": "RattaAri",
-      "src": "assets/cards/020_RattaAri.png",
+      "src": "assets/cards/020_RattaAri.png?art=5f8ac482f61e559a",
       "type": "Colorless",
       "rarity": "Common"
     },
@@ -158,7 +158,7 @@
       "id": "021",
       "number": "021/151",
       "name": "RaticAri",
-      "src": "assets/cards/021_RaticAri.png",
+      "src": "assets/cards/021_RaticAri.png?art=788ec85c0c4096a9",
       "type": "Colorless",
       "rarity": "Uncommon"
     },
@@ -166,7 +166,7 @@
       "id": "022",
       "number": "022/151",
       "name": "SpearAri",
-      "src": "assets/cards/022_SpearAri.png",
+      "src": "assets/cards/022_SpearAri.png?art=e4a193b411b1b912",
       "type": "Colorless",
       "rarity": "Common"
     },
@@ -174,7 +174,7 @@
       "id": "023",
       "number": "023/151",
       "name": "FearAri",
-      "src": "assets/cards/023_FearAri.png",
+      "src": "assets/cards/023_FearAri.png?art=a30dd8599443ee5c",
       "type": "Colorless",
       "rarity": "Uncommon"
     },
@@ -182,7 +182,7 @@
       "id": "024",
       "number": "024/151",
       "name": "EkansAri",
-      "src": "assets/cards/024_EkansAri.png",
+      "src": "assets/cards/024_EkansAri.png?art=71408233433c5c60",
       "type": "Grass",
       "rarity": "Common"
     },
@@ -190,7 +190,7 @@
       "id": "025",
       "number": "025/151",
       "name": "PikAriChu",
-      "src": "assets/cards/025_PikAriChu.png",
+      "src": "assets/cards/025_PikAriChu.png?art=59d10894c4ceb129",
       "type": "Electric",
       "rarity": "Rare"
     },
@@ -198,7 +198,7 @@
       "id": "026",
       "number": "026/151",
       "name": "RaiAri",
-      "src": "assets/cards/026_RaiAri.png",
+      "src": "assets/cards/026_RaiAri.png?art=494958dc6845e838",
       "type": "Electric",
       "rarity": "Rare"
     },
@@ -206,7 +206,7 @@
       "id": "027",
       "number": "027/151",
       "name": "SandshAri",
-      "src": "assets/cards/027_SandshAri.png",
+      "src": "assets/cards/027_SandshAri.png?art=70611dbd9103d507",
       "type": "Fighting",
       "rarity": "Common"
     },
@@ -214,7 +214,7 @@
       "id": "028",
       "number": "028/151",
       "name": "SandslAri",
-      "src": "assets/cards/028_SandslAri.png",
+      "src": "assets/cards/028_SandslAri.png?art=4633aac1119da266",
       "type": "Fighting",
       "rarity": "Uncommon"
     },
@@ -222,7 +222,7 @@
       "id": "029",
       "number": "029/151",
       "name": "NidoranAriF",
-      "src": "assets/cards/029_NidoranAriF.png",
+      "src": "assets/cards/029_NidoranAriF.png?art=2d59399ffac0b4b4",
       "type": "Grass",
       "rarity": "Common"
     },
@@ -230,7 +230,7 @@
       "id": "030",
       "number": "030/151",
       "name": "NidorinAriF",
-      "src": "assets/cards/030_NidorinAriF.png",
+      "src": "assets/cards/030_NidorinAriF.png?art=735589d7a66de78d",
       "type": "Grass",
       "rarity": "Uncommon"
     },
@@ -238,7 +238,7 @@
       "id": "133",
       "number": "133/151",
       "name": "EveAri",
-      "src": "assets/cards/133_EveAri.png",
+      "src": "assets/cards/133_EveAri.png?art=40c7716fd8a28c1d",
       "type": "Colorless",
       "rarity": "Rare"
     },
@@ -246,7 +246,7 @@
       "id": "150",
       "number": "150/151",
       "name": "MewtwoAri",
-      "src": "assets/cards/150_MewtwoAri.png",
+      "src": "assets/cards/150_MewtwoAri.png?art=449c112da56c5299",
       "type": "Psychic",
       "rarity": "Rare"
     },
@@ -254,7 +254,7 @@
       "id": "151",
       "number": "151/151",
       "name": "MewAri",
-      "src": "assets/cards/151_MewAri.png",
+      "src": "assets/cards/151_MewAri.png?art=fc72fa43250c2669",
       "type": "Psychic",
       "rarity": "Rare"
     }
