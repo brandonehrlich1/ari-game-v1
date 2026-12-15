@@ -1,7 +1,7 @@
 import { pin } from './integrity.js';
 /* Stuffies: local creator, camera matching, and binder extension. */
 import { normalize, matchViews, frameCrop, advanceMatch, confirmMatch, mergeReferences, referenceName, rankViews, applyTraining } from './stuffies-match.js';
-import { HOSTED_VERSION, HOSTED_STUFFIES, hostedIdentity, nextCatch, resolveOfficialStuffyCard } from './stuffies-catalog.js?v=5';
+import { HOSTED_VERSION, HOSTED_STUFFIES, hostedIdentity, nextCatch, resolveOfficialStuffyCard } from './stuffies-catalog.js?v=17';
 
 const DB = 'arimon-stuffies-v1';
 const LIMIT = 6;

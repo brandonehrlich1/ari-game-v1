@@ -1,15 +1,15 @@
-import {watchCards} from './live-card.js';
-import {approved} from './approval.js?v=16';
+import {watchCards} from './live-card.js?v=17';
+import {approved} from './approval.js?v=17';
 import { surface } from './finish.js';
 import { pin } from './integrity.js';
 /* AriMon Card Hunt — game logic (static / self-contained). */
 import { resolveConfig } from './storage.js';
 import { modelKey, openModelPreview, closeModelPreview, mountToys, rendererLibrary, loadLibrary } from './stuffies-3d.js?v=6';
 import { hasDevice, openDevices, hasInvitation } from './device.js';
-import { syncNow } from './sync.js?v=16';
-import { openCardScanner } from './card-scanner.js?v=16';
-import { readPhysical, chooseRewards } from './universe.js?v=15';
-import { stopScan, initStuffies, renderStuffiesBinder, claimedStuffyCards, startStuffiesHunt, pauseStuffiesHunt, tryStuffyTap, stuffyTapPending } from './stuffies.js?v=16';
+import { syncNow } from './sync.js?v=17';
+import { openCardScanner } from './card-scanner.js?v=17';
+import { readPhysical, chooseRewards } from './universe.js?v=17';
+import { stopScan, initStuffies, renderStuffiesBinder, claimedStuffyCards, startStuffiesHunt, pauseStuffiesHunt, tryStuffyTap, stuffyTapPending } from './stuffies.js?v=17';
 
 const FT_PER_M = 3.28084;
 const ARI_SPHERE_ASSET = 'assets/F5BAFFD4-8565-45B8-8E75-AEC99FAD12BB.png';
@@ -54,7 +54,7 @@ const els = {
 const state = {
   config: null,
   cards: FALLBACK_CARDS,
-  totalCards: 151,
+  totalCards: 267,
   spawns: [],
   found: new Set(),
   collection: new Set(),
@@ -82,17 +82,17 @@ function ensureDataLoaded() {
 
 async function loadCards() {
   try {
-    const res = await fetch('data/cards.json?v=14', {cache:'no-cache',signal:AbortSignal.timeout(8000)});
+    const res = await fetch('data/cards.json?v=17', {cache:'no-cache',signal:AbortSignal.timeout(8000)});
     if (!res.ok) throw new Error(`cards.json ${res.status}`);
     const data = await res.json();
     const cards = Array.isArray(data.cards) ? data.cards.filter((c) => c?.id && typeof c.src === 'string' && c.src) : [];
     if (!cards.length) throw new Error('cards.json has no cards');
     state.cards = [...new Map(cards.map(card => [String(card.id), {...card, id:String(card.id)}])).values()];
-    state.totalCards = data.total || 151;
+    state.totalCards = data.total || state.cards.length;
   } catch (e) {
     console.warn('Using fallback cards:', e);
     state.cards = FALLBACK_CARDS;
-    state.totalCards = 151;
+    state.totalCards = state.cards.length;
   }
 }
 
@@ -332,7 +332,7 @@ function showReveal(card, wasNew, viewing=false) {
   }
   $('card-info').textContent = (card.physical
     ? [card.setName, surface(card).label, card.rarity, card.hp && card.hp+' HP', card.confidence]
-    : [card.type, card.rarity, card.hp && card.hp+' HP', card.stage && String(card.stage)])
+    : [card.species, card.region, card.type, card.rarity, card.hp && card.hp+' HP', card.stage && String(card.stage)])
     .filter(Boolean).join(' · ');
   const flavor = $('card-flavor');
   flavor.textContent = ariCard && typeof card.flavor === 'string' ? card.flavor : '';
@@ -508,7 +508,7 @@ function renderAriBinder() {
   const searchLabel = binderElement('label', '', 'ari-search');
   const search = binderElement('input');
   search.type = 'search';
-  search.placeholder = 'Name, number, type, or rarity';
+  search.placeholder = 'Name, region, number or type';
   search.value = ariQuery;
   searchLabel.append(binderElement('span', 'Search AriMon'), search);
 
@@ -566,7 +566,7 @@ function renderAriBinder() {
       if(caught)caughtCount++;
       const matchesOwnership = ownership.value === 'all' || caught === (ownership.value === 'caught');
       const matchesType = !types.value || String(card.type) === types.value;
-      const matchesQuery = !query || [card.name, card.number, card.id, card.type, card.rarity, card.stage].join(' ').toLocaleLowerCase().includes(query);
+      const matchesQuery = !query || [card.name, card.number, card.id, card.type, card.rarity, card.stage, card.species, card.region, card.id==='001'?'Sinnoh':''].join(' ').toLocaleLowerCase().includes(query);
       const show = matchesOwnership && matchesType && matchesQuery;
       const item = slots.get(card.id);
       item.button.hidden = !show;

@@ -48,6 +48,7 @@ export const HOSTED_STUFFIES=[
   {
   "id": "stuffy-hosted-chimchar",
   "key": "chimchar",
+    "cardId": "154",
   "name": "Chimchar",
   "aliases": [
     "chimchar",

@@ -21,9 +21,9 @@ export function readPhysical() {
 }
 
 const roster = 'turtwig ivysaur venusaur charmander charmeleon charizard squirtle wartortle blastoise bulbasaur caterpie metapod butterfree weedle kakuna beedrill pidgey pidgeotto pidgeot rattata raticate spearow fearow ekans pikachu raichu sandshrew sandslash nidoranf nidorina nidoqueen nidoranm nidorino nidoking clefairy clefable vulpix ninetales jigglypuff wigglytuff zubat golbat oddish gloom vileplume paras parasect venonat venomoth diglett dugtrio meowth persian psyduck golduck mankey primeape growlithe arcanine poliwag poliwhirl poliwrath abra kadabra alakazam machop machoke machamp bellsprout weepinbell victreebel tentacool tentacruel geodude graveler golem ponyta rapidash slowpoke slowbro magnemite magneton farfetchd doduo dodrio seel dewgong grimer muk shellder cloyster gastly haunter gengar onix drowzee hypno krabby kingler voltorb electrode exeggcute exeggutor cubone marowak hitmonlee hitmonchan lickitung koffing weezing rhyhorn rhydon chansey tangela kangaskhan horsea seadra goldeen seaking staryu starmie mrmime scyther jynx electabuzz magmar pinsir tauros magikarp gyarados lapras ditto eevee vaporeon jolteon flareon porygon omanyte omastar kabuto kabutops aerodactyl snorlax articuno zapdos moltres dratini dragonair dragonite mewtwo mew'.split(' ');
-const featured = new Set('turtwig greninja lucario umbreon mimikyu fuecoco sprigatito piplup quaxly chimchar'.split(' '));
+const featured = new Set('turtwig greninja lucario umbreon mimikyu fuecoco sprigatito piplup quaxly chimchar lugia hooh rayquaza rowlet'.split(' '));
 export function species(card) {
-  if (!card.physical) return roster[Number(card.id)-1] || '';
+  if (!card.physical) return card.species?.toLowerCase().replace(/[^a-z0-9]/g,'') || roster[Number(card.id)-1] || '';
   return String(card.name||'').toLowerCase().replace(/^.+?['’]s\s+/,'').replace(/['’]/g,'')
     .replace(/\s*(?:\(|–|—).*$/,'').replace(/^(?:(?:mega|alolan|galarian|hisuian|paldean|radiant|dark|shining) )+/,'')
     .replace(/(?: |-)(?:ex|gx|v|vstar|vmax|break|lv\.x)$/,'')

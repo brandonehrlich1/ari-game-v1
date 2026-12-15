@@ -13,7 +13,7 @@ function composeCard(c,src,box){
   g.font=font+' '+size+'px "'+family+'",sans-serif';g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';g.fillText(t,x,y,max)
  }
  function circle(x,y,r,fill){g.fillStyle=fill;g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fill()}
- const colors={Grass:['#93d777','#ecffbd','#279549','❧'],Water:['#8bcfff','#e3f6ff','#1f82cd','💧'],Fire:['#ff9365','#ffe5cc','#e53821','🔥'],Fighting:['#eaa079','#ffdfb3','#bd5531','✦'],Psychic:['#cc94fa','#ffe1ff','#9b4bd5','◉'],Electric:['#ffcf36','#fff6b8','#e4940e','ϟ'],Colorless:['#cfced5','#fff9e5','#807e8b','★']};
+ const colors={Dark:['#8098b2','#e1edf9','#354256','☾'],Dragon:['#aa96ff','#f6ecff','#634aab','✦'],Steel:['#bbc9d9','#fff','#576575','✧'],Ice:['#80e8f3','#ddfcff','#339fbb','❄'],Ghost:['#be9feb','#efe6ff','#603598','☾'],Ground:['#ebb379','#fff2da','#a15835','◆'],Rock:['#d8b490','#fff4ce','#9c6847','◆'],Bug:['#bfdb65','#f0ffce','#64952d','✽'],Poison:['#db91db','#ffe6ff','#883a99','✹'],Normal:['#dfcea9','#fff4cf','#b18e63','★'],Grass:['#93d777','#ecffbd','#279549','❧'],Water:['#8bcfff','#e3f6ff','#1f82cd','💧'],Fire:['#ff9365','#ffe5cc','#e53821','🔥'],Fighting:['#eaa079','#ffdfb3','#bd5531','✦'],Psychic:['#cc94fa','#ffe1ff','#9b4bd5','◉'],Electric:['#ffcf36','#fff6b8','#e4940e','ϟ'],Colorless:['#cfced5','#fff9e5','#807e8b','★']};
  function pip(x,y,r,type){
   const [a,b,d,s]=colors[type]||colors.Colorless;
   circle(x,y+2,r+1,'#714715');const p=g.createRadialGradient(x-r*.3,y-r*.45,r*.08,x,y,r);
@@ -45,7 +45,7 @@ function composeCard(c,src,box){
  panel(44,111,145,37,17,grad(44,111,44,149,['#ffed8c','#ffffc7','#e5a022']),'#91510d',2);
  txt(c.stage.toUpperCase(),116,131,21,'center',ink,120);
  g.shadowColor='#151020';g.shadowBlur=7;g.shadowOffsetY=2;
- txt((c.evoFrom?'Evolves from '+c.evoFrom:'AriMon Base Set').toUpperCase(),63,614,19,'left','#fff',460);
+ txt((c.evoFrom?'Evolves from '+c.evoFrom:(c.region ? c.region+' • Star Scouts' : 'AriMon Base Set')).toUpperCase(),63,614,19,'left','#fff',460);
  txt(c.type.toUpperCase(),734,614,19,'right','#fff',146);
  g.shadowBlur=0;g.shadowOffsetY=0;
  c.attacks.forEach((move,i)=>{

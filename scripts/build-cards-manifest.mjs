@@ -142,7 +142,14 @@ function build() {
     }
   }
   cards.sort((a, b) => Number(a.id) - Number(b.id));
-  return { setId: SET_ID, total: SET_TOTAL, cards };
+  const expansion = JSON.parse(readFileSync(join(root,'data','expansion.json'),'utf8'));
+  for (const row of expansion) {
+    if (+row.id !== cards.length+1) fail('Unexpected expansion ID '+row.id);
+    const file = 'assets/expansion/'+row.id+'.webp';
+    const hash = createHash('sha256').update(readFileSync(join(root,'public',file))).digest('hex').slice(0,16);
+    cards.push({...row,src:file+'?art='+hash});
+  }
+  return { setId: SET_ID, total: cards.length, cards };
 }
 
 const check = process.argv.includes('--check');

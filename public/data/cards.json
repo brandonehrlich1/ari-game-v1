@@ -1,6 +1,6 @@
 {
   "setId": "arimon-151-v1",
-  "total": 151,
+  "total": 267,
   "cards": [
     {
       "id": "001",
@@ -4539,6 +4539,3834 @@
       "flavor": "Ari made a wish for one more game.",
       "src": "assets/gold/151.webp?art=a25c960b23ef4f65",
       "originalSrc": "assets/cards/151_MewAri.png?art=fc72fa43250c2669"
+    },
+    {
+      "id": "152",
+      "name": "Grotle Ari",
+      "number": "152/267",
+      "species": "Grotle",
+      "dex": 388,
+      "region": "Sinnoh",
+      "type": "Grass",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "Turtwig Ari",
+      "attacks": [
+        {
+          "name": "Orchard Hop",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Orchard Parade",
+          "cost": [
+            "Grass",
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "70"
+        }
+      ],
+      "flavor": "Ari packed a spare orchard in his lunchbox.",
+      "src": "assets/expansion/152.webp?art=40c21a8c1d812d83"
+    },
+    {
+      "id": "153",
+      "name": "Torterra Ari",
+      "number": "153/267",
+      "species": "Torterra",
+      "dex": 389,
+      "region": "Sinnoh",
+      "type": "Grass",
+      "rarity": "Rare",
+      "stage": "Stage 2",
+      "hp": 130,
+      "evoFrom": "Grotle Ari",
+      "attacks": [
+        {
+          "name": "Island Twirl",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Island Express",
+          "cost": [
+            "Grass",
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "110"
+        }
+      ],
+      "flavor": "Ari taught the island to do a backflip.",
+      "src": "assets/expansion/153.webp?art=bb461fbbaa2e63dc"
+    },
+    {
+      "id": "154",
+      "name": "ChimchAri",
+      "number": "154/267",
+      "species": "Chimchar",
+      "dex": 390,
+      "region": "Sinnoh",
+      "type": "Fire",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Ember Dash",
+          "cost": [
+            "Fire"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Ember Launch",
+          "cost": [
+            "Fire",
+            "Fire",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari toasted his marshmallow before he found a stick.",
+      "src": "assets/expansion/154.webp?art=163b2b13bd6a52b6"
+    },
+    {
+      "id": "155",
+      "name": "Monferno Ari",
+      "number": "155/267",
+      "species": "Monferno",
+      "dex": 391,
+      "region": "Sinnoh",
+      "type": "Fire",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "ChimchAri",
+      "attacks": [
+        {
+          "name": "Torch Boop",
+          "cost": [
+            "Fire"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Torch Adventure",
+          "cost": [
+            "Fire",
+            "Fire",
+            "Colorless"
+          ],
+          "dmg": "70"
+        }
+      ],
+      "flavor": "Ari calls this his lucky torch.",
+      "src": "assets/expansion/155.webp?art=ff280497a2f12e27"
+    },
+    {
+      "id": "156",
+      "name": "Infernape Ari",
+      "number": "156/267",
+      "species": "Infernape",
+      "dex": 392,
+      "region": "Sinnoh",
+      "type": "Fire",
+      "rarity": "Rare",
+      "stage": "Stage 2",
+      "hp": 130,
+      "evoFrom": "Monferno Ari",
+      "attacks": [
+        {
+          "name": "Bonfire Shuffle",
+          "cost": [
+            "Fire"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Bonfire Stampede",
+          "cost": [
+            "Fire",
+            "Fire",
+            "Colorless"
+          ],
+          "dmg": "110"
+        }
+      ],
+      "flavor": "Nobody told the bonfire it was bedtime.",
+      "src": "assets/expansion/156.webp?art=4d08d9c7811ac5f7"
+    },
+    {
+      "id": "157",
+      "name": "PiplAri",
+      "number": "157/267",
+      "species": "Piplup",
+      "dex": 393,
+      "region": "Sinnoh",
+      "type": "Water",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Iceberg Scoot",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Iceberg Surprise",
+          "cost": [
+            "Water",
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari slides into breakfast on his belly.",
+      "src": "assets/expansion/157.webp?art=a12261bb4355e1ec"
+    },
+    {
+      "id": "158",
+      "name": "Prinplup Ari",
+      "number": "158/267",
+      "species": "Prinplup",
+      "dex": 394,
+      "region": "Sinnoh",
+      "type": "Water",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "PiplAri",
+      "attacks": [
+        {
+          "name": "Admiral Flip",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Admiral Blitz",
+          "cost": [
+            "Water",
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "70"
+        }
+      ],
+      "flavor": "The admiral followed Ari all the way home.",
+      "src": "assets/expansion/158.webp?art=e5f3e5e6adc831d8"
+    },
+    {
+      "id": "159",
+      "name": "Empoleon Ari",
+      "number": "159/267",
+      "species": "Empoleon",
+      "dex": 395,
+      "region": "Sinnoh",
+      "type": "Water",
+      "rarity": "Rare",
+      "stage": "Stage 2",
+      "hp": 130,
+      "evoFrom": "Prinplup Ari",
+      "attacks": [
+        {
+          "name": "Trident Wink",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Trident Burst",
+          "cost": [
+            "Water",
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "110"
+        }
+      ],
+      "flavor": "Ari put a cape on the trident.",
+      "src": "assets/expansion/159.webp?art=811bd36a5fc41a0b"
+    },
+    {
+      "id": "160",
+      "name": "Starly Ari",
+      "number": "160/267",
+      "species": "Starly",
+      "dex": 396,
+      "region": "Sinnoh",
+      "type": "Normal",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Feather Pounce",
+          "cost": [
+            "Normal"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Feather Boom",
+          "cost": [
+            "Normal",
+            "Normal",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari found a feather under his pillow.",
+      "src": "assets/expansion/160.webp?art=e3fbe76c59c0954b"
+    },
+    {
+      "id": "161",
+      "name": "Staravia Ari",
+      "number": "161/267",
+      "species": "Staravia",
+      "dex": 397,
+      "region": "Sinnoh",
+      "type": "Normal",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "Starly Ari",
+      "attacks": [
+        {
+          "name": "Breeze Roll",
+          "cost": [
+            "Normal"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Breeze Rally",
+          "cost": [
+            "Normal",
+            "Normal",
+            "Colorless"
+          ],
+          "dmg": "70"
+        }
+      ],
+      "flavor": "Ari wants a breeze for his birthday.",
+      "src": "assets/expansion/161.webp?art=4ba38168f8706d08"
+    },
+    {
+      "id": "162",
+      "name": "Staraptor Ari",
+      "number": "162/267",
+      "species": "Staraptor",
+      "dex": 398,
+      "region": "Sinnoh",
+      "type": "Normal",
+      "rarity": "Rare",
+      "stage": "Stage 2",
+      "hp": 130,
+      "evoFrom": "Staravia Ari",
+      "attacks": [
+        {
+          "name": "Jet Hop",
+          "cost": [
+            "Normal"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Jet Rescue",
+          "cost": [
+            "Normal",
+            "Normal",
+            "Colorless"
+          ],
+          "dmg": "110"
+        }
+      ],
+      "flavor": "Ari packed a spare jet in his lunchbox.",
+      "src": "assets/expansion/162.webp?art=617b99e7afcc02ec"
+    },
+    {
+      "id": "163",
+      "name": "Bidoof Ari",
+      "number": "163/267",
+      "species": "Bidoof",
+      "dex": 399,
+      "region": "Sinnoh",
+      "type": "Normal",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Timber Twirl",
+          "cost": [
+            "Normal"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Timber Parade",
+          "cost": [
+            "Normal",
+            "Normal",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari taught the timber to do a backflip.",
+      "src": "assets/expansion/163.webp?art=097675384431621b"
+    },
+    {
+      "id": "164",
+      "name": "Bibarel Ari",
+      "number": "164/267",
+      "species": "Bibarel",
+      "dex": 400,
+      "region": "Sinnoh",
+      "type": "Normal",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "Bidoof Ari",
+      "attacks": [
+        {
+          "name": "Dam Dash",
+          "cost": [
+            "Normal"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Dam Express",
+          "cost": [
+            "Normal",
+            "Normal",
+            "Colorless"
+          ],
+          "dmg": "70"
+        }
+      ],
+      "flavor": "One tiny dam and suddenly it’s a party.",
+      "src": "assets/expansion/164.webp?art=be0d55bd292230cd"
+    },
+    {
+      "id": "165",
+      "name": "Kricketot Ari",
+      "number": "165/267",
+      "species": "Kricketot",
+      "dex": 401,
+      "region": "Sinnoh",
+      "type": "Bug",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Fiddle Boop",
+          "cost": [
+            "Bug"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Fiddle Launch",
+          "cost": [
+            "Bug",
+            "Bug",
+            "Colorless"
+          ],
+          "dmg": "50"
+        }
+      ],
+      "flavor": "Ari calls this his lucky fiddle.",
+      "src": "assets/expansion/165.webp?art=a5634624aee57b7e"
+    },
+    {
+      "id": "166",
+      "name": "Kricketune Ari",
+      "number": "166/267",
+      "species": "Kricketune",
+      "dex": 402,
+      "region": "Sinnoh",
+      "type": "Bug",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 110,
+      "evoFrom": "Kricketot Ari",
+      "attacks": [
+        {
+          "name": "Concert Shuffle",
+          "cost": [
+            "Bug"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Concert Adventure",
+          "cost": [
+            "Bug",
+            "Bug",
+            "Colorless"
+          ],
+          "dmg": "90"
+        }
+      ],
+      "flavor": "Nobody told the concert it was bedtime.",
+      "src": "assets/expansion/166.webp?art=b5bf3bd6f8d38464"
+    },
+    {
+      "id": "167",
+      "name": "Shinx Ari",
+      "number": "167/267",
+      "species": "Shinx",
+      "dex": 403,
+      "region": "Sinnoh",
+      "type": "Electric",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Spark Scoot",
+          "cost": [
+            "Electric"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Spark Stampede",
+          "cost": [
+            "Electric",
+            "Electric",
+            "Colorless"
+          ],
+          "dmg": "40"
+        }
+      ],
+      "flavor": "Ari made a spark out of couch cushions.",
+      "src": "assets/expansion/167.webp?art=24fa2e537594f899"
+    },
+    {
+      "id": "168",
+      "name": "Luxio Ari",
+      "number": "168/267",
+      "species": "Luxio",
+      "dex": 404,
+      "region": "Sinnoh",
+      "type": "Electric",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "Shinx Ari",
+      "attacks": [
+        {
+          "name": "Neon Flip",
+          "cost": [
+            "Electric"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Neon Surprise",
+          "cost": [
+            "Electric",
+            "Electric",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "The neon followed Ari all the way home.",
+      "src": "assets/expansion/168.webp?art=0d8e85fc2548f74f"
+    },
+    {
+      "id": "169",
+      "name": "Luxray Ari",
+      "number": "169/267",
+      "species": "Luxray",
+      "dex": 405,
+      "region": "Sinnoh",
+      "type": "Electric",
+      "rarity": "Rare",
+      "stage": "Stage 2",
+      "hp": 140,
+      "evoFrom": "Luxio Ari",
+      "attacks": [
+        {
+          "name": "Prism Wink",
+          "cost": [
+            "Electric"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Prism Blitz",
+          "cost": [
+            "Electric",
+            "Electric",
+            "Colorless"
+          ],
+          "dmg": "120"
+        }
+      ],
+      "flavor": "Ari put a cape on the prism.",
+      "src": "assets/expansion/169.webp?art=6443c7330fd5b4ec"
+    },
+    {
+      "id": "170",
+      "name": "Budew Ari",
+      "number": "170/267",
+      "species": "Budew",
+      "dex": 406,
+      "region": "Sinnoh",
+      "type": "Grass",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Bud Pounce",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Bud Burst",
+          "cost": [
+            "Grass",
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "40"
+        }
+      ],
+      "flavor": "Ari found a bud under his pillow.",
+      "src": "assets/expansion/170.webp?art=56cf8628abae8079"
+    },
+    {
+      "id": "171",
+      "name": "Roserade Ari",
+      "number": "171/267",
+      "species": "Roserade",
+      "dex": 407,
+      "region": "Sinnoh",
+      "type": "Grass",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Bouquet Roll",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Bouquet Boom",
+          "cost": [
+            "Grass",
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "50"
+        }
+      ],
+      "flavor": "Ari wants a bouquet for his birthday.",
+      "src": "assets/expansion/171.webp?art=d442fa2184ad141e"
+    },
+    {
+      "id": "172",
+      "name": "Cranidos Ari",
+      "number": "172/267",
+      "species": "Cranidos",
+      "dex": 408,
+      "region": "Sinnoh",
+      "type": "Rock",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Fossil Hop",
+          "cost": [
+            "Rock"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Fossil Rally",
+          "cost": [
+            "Rock",
+            "Rock",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari packed a spare fossil in his lunchbox.",
+      "src": "assets/expansion/172.webp?art=ccd91523fecc58d2"
+    },
+    {
+      "id": "173",
+      "name": "Rampardos Ari",
+      "number": "173/267",
+      "species": "Rampardos",
+      "dex": 409,
+      "region": "Sinnoh",
+      "type": "Rock",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "Cranidos Ari",
+      "attacks": [
+        {
+          "name": "Boulder Twirl",
+          "cost": [
+            "Rock"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Boulder Rescue",
+          "cost": [
+            "Rock",
+            "Rock",
+            "Colorless"
+          ],
+          "dmg": "70"
+        }
+      ],
+      "flavor": "Ari taught the boulder to do a backflip.",
+      "src": "assets/expansion/173.webp?art=68e23d86e1a7d76a"
+    },
+    {
+      "id": "174",
+      "name": "Shieldon Ari",
+      "number": "174/267",
+      "species": "Shieldon",
+      "dex": 410,
+      "region": "Sinnoh",
+      "type": "Rock",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Shield Dash",
+          "cost": [
+            "Rock"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Shield Parade",
+          "cost": [
+            "Rock",
+            "Rock",
+            "Colorless"
+          ],
+          "dmg": "50"
+        }
+      ],
+      "flavor": "One tiny shield and suddenly it’s a party.",
+      "src": "assets/expansion/174.webp?art=c23883c976acaec9"
+    },
+    {
+      "id": "175",
+      "name": "Bastiodon Ari",
+      "number": "175/267",
+      "species": "Bastiodon",
+      "dex": 411,
+      "region": "Sinnoh",
+      "type": "Rock",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 110,
+      "evoFrom": "Shieldon Ari",
+      "attacks": [
+        {
+          "name": "Castle Boop",
+          "cost": [
+            "Rock"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Castle Express",
+          "cost": [
+            "Rock",
+            "Rock",
+            "Colorless"
+          ],
+          "dmg": "90"
+        }
+      ],
+      "flavor": "Ari calls this his lucky castle.",
+      "src": "assets/expansion/175.webp?art=124cde8e3ce32c5f"
+    },
+    {
+      "id": "176",
+      "name": "Burmy Ari",
+      "number": "176/267",
+      "species": "Burmy",
+      "dex": 412,
+      "region": "Sinnoh",
+      "type": "Bug",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Cocoon Shuffle",
+          "cost": [
+            "Bug"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Cocoon Launch",
+          "cost": [
+            "Bug",
+            "Bug",
+            "Colorless"
+          ],
+          "dmg": "40"
+        }
+      ],
+      "flavor": "Nobody told the cocoon it was bedtime.",
+      "src": "assets/expansion/176.webp?art=73e73206d4c34c42"
+    },
+    {
+      "id": "177",
+      "name": "Wormadam Ari",
+      "number": "177/267",
+      "species": "Wormadam",
+      "dex": 413,
+      "region": "Sinnoh",
+      "type": "Bug",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "Burmy Ari",
+      "attacks": [
+        {
+          "name": "Quilt Scoot",
+          "cost": [
+            "Bug"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Quilt Adventure",
+          "cost": [
+            "Bug",
+            "Bug",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Ari made a quilt out of couch cushions.",
+      "src": "assets/expansion/177.webp?art=4a80a809e7bb725d"
+    },
+    {
+      "id": "178",
+      "name": "Mothim Ari",
+      "number": "178/267",
+      "species": "Mothim",
+      "dex": 414,
+      "region": "Sinnoh",
+      "type": "Bug",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 110,
+      "evoFrom": "Burmy Ari",
+      "attacks": [
+        {
+          "name": "Lantern Flip",
+          "cost": [
+            "Bug"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Lantern Stampede",
+          "cost": [
+            "Bug",
+            "Bug",
+            "Colorless"
+          ],
+          "dmg": "90"
+        }
+      ],
+      "flavor": "The lantern followed Ari all the way home.",
+      "src": "assets/expansion/178.webp?art=2f3c6392aafcc68d"
+    },
+    {
+      "id": "179",
+      "name": "Combee Ari",
+      "number": "179/267",
+      "species": "Combee",
+      "dex": 415,
+      "region": "Sinnoh",
+      "type": "Bug",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Honey Wink",
+          "cost": [
+            "Bug"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Honey Surprise",
+          "cost": [
+            "Bug",
+            "Bug",
+            "Colorless"
+          ],
+          "dmg": "40"
+        }
+      ],
+      "flavor": "Ari put a cape on the honey.",
+      "src": "assets/expansion/179.webp?art=a007ec4ee7a028f7"
+    },
+    {
+      "id": "180",
+      "name": "Vespiquen Ari",
+      "number": "180/267",
+      "species": "Vespiquen",
+      "dex": 416,
+      "region": "Sinnoh",
+      "type": "Bug",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "Combee Ari",
+      "attacks": [
+        {
+          "name": "Crown Pounce",
+          "cost": [
+            "Bug"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Crown Blitz",
+          "cost": [
+            "Bug",
+            "Bug",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Ari found a crown under his pillow.",
+      "src": "assets/expansion/180.webp?art=af6cf5d142e87e04"
+    },
+    {
+      "id": "181",
+      "name": "Pachirisu Ari",
+      "number": "181/267",
+      "species": "Pachirisu",
+      "dex": 417,
+      "region": "Sinnoh",
+      "type": "Electric",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Static Roll",
+          "cost": [
+            "Electric"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Static Burst",
+          "cost": [
+            "Electric",
+            "Electric",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari wants a static for his birthday.",
+      "src": "assets/expansion/181.webp?art=03dce646626487e1"
+    },
+    {
+      "id": "182",
+      "name": "Buizel Ari",
+      "number": "182/267",
+      "species": "Buizel",
+      "dex": 418,
+      "region": "Sinnoh",
+      "type": "Water",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "River Hop",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "River Boom",
+          "cost": [
+            "Water",
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "40"
+        }
+      ],
+      "flavor": "Ari packed a spare river in his lunchbox.",
+      "src": "assets/expansion/182.webp?art=2507da58dd00ae5b"
+    },
+    {
+      "id": "183",
+      "name": "Floatzel Ari",
+      "number": "183/267",
+      "species": "Floatzel",
+      "dex": 419,
+      "region": "Sinnoh",
+      "type": "Water",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "Buizel Ari",
+      "attacks": [
+        {
+          "name": "Raft Twirl",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Raft Rally",
+          "cost": [
+            "Water",
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Ari taught the raft to do a backflip.",
+      "src": "assets/expansion/183.webp?art=80e9877fb7d25585"
+    },
+    {
+      "id": "184",
+      "name": "Cherubi Ari",
+      "number": "184/267",
+      "species": "Cherubi",
+      "dex": 420,
+      "region": "Sinnoh",
+      "type": "Grass",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Cherry Dash",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Cherry Rescue",
+          "cost": [
+            "Grass",
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "One tiny cherry and suddenly it’s a party.",
+      "src": "assets/expansion/184.webp?art=b5709f8831aa7e22"
+    },
+    {
+      "id": "185",
+      "name": "Cherrim Ari",
+      "number": "185/267",
+      "species": "Cherrim",
+      "dex": 421,
+      "region": "Sinnoh",
+      "type": "Grass",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "Cherubi Ari",
+      "attacks": [
+        {
+          "name": "Blossom Boop",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Blossom Parade",
+          "cost": [
+            "Grass",
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "70"
+        }
+      ],
+      "flavor": "Ari calls this his lucky blossom.",
+      "src": "assets/expansion/185.webp?art=b2f7a1f63c52349d"
+    },
+    {
+      "id": "186",
+      "name": "Shellos Ari",
+      "number": "186/267",
+      "species": "Shellos",
+      "dex": 422,
+      "region": "Sinnoh",
+      "type": "Water",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Tide Shuffle",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Tide Express",
+          "cost": [
+            "Water",
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "50"
+        }
+      ],
+      "flavor": "Nobody told the tide it was bedtime.",
+      "src": "assets/expansion/186.webp?art=a726401593b3eb9b"
+    },
+    {
+      "id": "187",
+      "name": "Gastrodon Ari",
+      "number": "187/267",
+      "species": "Gastrodon",
+      "dex": 423,
+      "region": "Sinnoh",
+      "type": "Water",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 110,
+      "evoFrom": "Shellos Ari",
+      "attacks": [
+        {
+          "name": "Reef Scoot",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Reef Launch",
+          "cost": [
+            "Water",
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "90"
+        }
+      ],
+      "flavor": "Ari made a reef out of couch cushions.",
+      "src": "assets/expansion/187.webp?art=a5104e0544c8face"
+    },
+    {
+      "id": "188",
+      "name": "Ambipom Ari",
+      "number": "188/267",
+      "species": "Ambipom",
+      "dex": 424,
+      "region": "Sinnoh",
+      "type": "Normal",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Juggle Flip",
+          "cost": [
+            "Normal"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Juggle Adventure",
+          "cost": [
+            "Normal",
+            "Normal",
+            "Colorless"
+          ],
+          "dmg": "40"
+        }
+      ],
+      "flavor": "The juggle followed Ari all the way home.",
+      "src": "assets/expansion/188.webp?art=cc70b2011be8ccf2"
+    },
+    {
+      "id": "189",
+      "name": "Drifloon Ari",
+      "number": "189/267",
+      "species": "Drifloon",
+      "dex": 425,
+      "region": "Sinnoh",
+      "type": "Ghost",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Balloon Wink",
+          "cost": [
+            "Ghost"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Balloon Stampede",
+          "cost": [
+            "Ghost",
+            "Ghost",
+            "Colorless"
+          ],
+          "dmg": "50"
+        }
+      ],
+      "flavor": "Ari put a cape on the balloon.",
+      "src": "assets/expansion/189.webp?art=0595882c23a27593"
+    },
+    {
+      "id": "190",
+      "name": "Drifblim Ari",
+      "number": "190/267",
+      "species": "Drifblim",
+      "dex": 426,
+      "region": "Sinnoh",
+      "type": "Ghost",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 110,
+      "evoFrom": "Drifloon Ari",
+      "attacks": [
+        {
+          "name": "Blimp Pounce",
+          "cost": [
+            "Ghost"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Blimp Surprise",
+          "cost": [
+            "Ghost",
+            "Ghost",
+            "Colorless"
+          ],
+          "dmg": "90"
+        }
+      ],
+      "flavor": "Ari found a blimp under his pillow.",
+      "src": "assets/expansion/190.webp?art=ef6b140f31070273"
+    },
+    {
+      "id": "191",
+      "name": "Buneary Ari",
+      "number": "191/267",
+      "species": "Buneary",
+      "dex": 427,
+      "region": "Sinnoh",
+      "type": "Normal",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Bounce Roll",
+          "cost": [
+            "Normal"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Bounce Blitz",
+          "cost": [
+            "Normal",
+            "Normal",
+            "Colorless"
+          ],
+          "dmg": "40"
+        }
+      ],
+      "flavor": "Ari wants a bounce for his birthday.",
+      "src": "assets/expansion/191.webp?art=fad177355a8044fa"
+    },
+    {
+      "id": "192",
+      "name": "Lopunny Ari",
+      "number": "192/267",
+      "species": "Lopunny",
+      "dex": 428,
+      "region": "Sinnoh",
+      "type": "Normal",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "Buneary Ari",
+      "attacks": [
+        {
+          "name": "Ribbon Hop",
+          "cost": [
+            "Normal"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Ribbon Burst",
+          "cost": [
+            "Normal",
+            "Normal",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Ari packed a spare ribbon in his lunchbox.",
+      "src": "assets/expansion/192.webp?art=9bfe4937a4d13f4e"
+    },
+    {
+      "id": "193",
+      "name": "Mismagius Ari",
+      "number": "193/267",
+      "species": "Mismagius",
+      "dex": 429,
+      "region": "Sinnoh",
+      "type": "Ghost",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Spell Twirl",
+          "cost": [
+            "Ghost"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Spell Boom",
+          "cost": [
+            "Ghost",
+            "Ghost",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari taught the spell to do a backflip.",
+      "src": "assets/expansion/193.webp?art=e4f2d3eda45b73de"
+    },
+    {
+      "id": "194",
+      "name": "Honchkrow Ari",
+      "number": "194/267",
+      "species": "Honchkrow",
+      "dex": 430,
+      "region": "Sinnoh",
+      "type": "Dark",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Fedora Dash",
+          "cost": [
+            "Dark"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Fedora Rally",
+          "cost": [
+            "Dark",
+            "Dark",
+            "Colorless"
+          ],
+          "dmg": "40"
+        }
+      ],
+      "flavor": "One tiny fedora and suddenly it’s a party.",
+      "src": "assets/expansion/194.webp?art=c11fb671bef483fa"
+    },
+    {
+      "id": "195",
+      "name": "Glameow Ari",
+      "number": "195/267",
+      "species": "Glameow",
+      "dex": 431,
+      "region": "Sinnoh",
+      "type": "Normal",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Velvet Boop",
+          "cost": [
+            "Normal"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Velvet Rescue",
+          "cost": [
+            "Normal",
+            "Normal",
+            "Colorless"
+          ],
+          "dmg": "50"
+        }
+      ],
+      "flavor": "Ari calls this his lucky velvet.",
+      "src": "assets/expansion/195.webp?art=ecb55ea5123654be"
+    },
+    {
+      "id": "196",
+      "name": "Purugly Ari",
+      "number": "196/267",
+      "species": "Purugly",
+      "dex": 432,
+      "region": "Sinnoh",
+      "type": "Normal",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 110,
+      "evoFrom": "Glameow Ari",
+      "attacks": [
+        {
+          "name": "Pillow Shuffle",
+          "cost": [
+            "Normal"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Pillow Avalanche",
+          "cost": [
+            "Normal",
+            "Normal",
+            "Colorless"
+          ],
+          "dmg": "90"
+        }
+      ],
+      "flavor": "Nobody told the pillow it was bedtime.",
+      "src": "assets/expansion/196.webp?art=c3f94628390b3fb4"
+    },
+    {
+      "id": "197",
+      "name": "Chingling Ari",
+      "number": "197/267",
+      "species": "Chingling",
+      "dex": 433,
+      "region": "Sinnoh",
+      "type": "Psychic",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Bell Scoot",
+          "cost": [
+            "Psychic"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Bell Express",
+          "cost": [
+            "Psychic",
+            "Psychic",
+            "Colorless"
+          ],
+          "dmg": "40"
+        }
+      ],
+      "flavor": "Ari made a bell out of couch cushions.",
+      "src": "assets/expansion/197.webp?art=9c708d91574db9b6"
+    },
+    {
+      "id": "198",
+      "name": "Stunky Ari",
+      "number": "198/267",
+      "species": "Stunky",
+      "dex": 434,
+      "region": "Sinnoh",
+      "type": "Poison",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Stripe Flip",
+          "cost": [
+            "Poison"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Stripe Launch",
+          "cost": [
+            "Poison",
+            "Poison",
+            "Colorless"
+          ],
+          "dmg": "50"
+        }
+      ],
+      "flavor": "The stripe followed Ari all the way home.",
+      "src": "assets/expansion/198.webp?art=e8d104abc42e9ba3"
+    },
+    {
+      "id": "199",
+      "name": "Skuntank Ari",
+      "number": "199/267",
+      "species": "Skuntank",
+      "dex": 435,
+      "region": "Sinnoh",
+      "type": "Poison",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 110,
+      "evoFrom": "Stunky Ari",
+      "attacks": [
+        {
+          "name": "Mist Wink",
+          "cost": [
+            "Poison"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Mist Adventure",
+          "cost": [
+            "Poison",
+            "Poison",
+            "Colorless"
+          ],
+          "dmg": "90"
+        }
+      ],
+      "flavor": "Ari put a cape on the mist.",
+      "src": "assets/expansion/199.webp?art=fbdcfe7934b82c3a"
+    },
+    {
+      "id": "200",
+      "name": "Bronzor Ari",
+      "number": "200/267",
+      "species": "Bronzor",
+      "dex": 436,
+      "region": "Sinnoh",
+      "type": "Steel",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Mirror Pounce",
+          "cost": [
+            "Steel"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Mirror Stampede",
+          "cost": [
+            "Steel",
+            "Steel",
+            "Colorless"
+          ],
+          "dmg": "40"
+        }
+      ],
+      "flavor": "Ari found a mirror under his pillow.",
+      "src": "assets/expansion/200.webp?art=5a59f04a886f55a1"
+    },
+    {
+      "id": "201",
+      "name": "Bronzong Ari",
+      "number": "201/267",
+      "species": "Bronzong",
+      "dex": 437,
+      "region": "Sinnoh",
+      "type": "Steel",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "Bronzor Ari",
+      "attacks": [
+        {
+          "name": "Chime Roll",
+          "cost": [
+            "Steel"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Chime Surprise",
+          "cost": [
+            "Steel",
+            "Steel",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Ari wants a chime for his birthday.",
+      "src": "assets/expansion/201.webp?art=bca7a7faf82089e8"
+    },
+    {
+      "id": "202",
+      "name": "Bonsly Ari",
+      "number": "202/267",
+      "species": "Bonsly",
+      "dex": 438,
+      "region": "Sinnoh",
+      "type": "Rock",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Pebble Hop",
+          "cost": [
+            "Rock"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Pebble Blitz",
+          "cost": [
+            "Rock",
+            "Rock",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari packed a spare pebble in his lunchbox.",
+      "src": "assets/expansion/202.webp?art=3c894529d9fccc32"
+    },
+    {
+      "id": "203",
+      "name": "Mime Jr. Ari",
+      "number": "203/267",
+      "species": "Mime Jr.",
+      "dex": 439,
+      "region": "Sinnoh",
+      "type": "Psychic",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Mime Twirl",
+          "cost": [
+            "Psychic"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Mime Burst",
+          "cost": [
+            "Psychic",
+            "Psychic",
+            "Colorless"
+          ],
+          "dmg": "40"
+        }
+      ],
+      "flavor": "Ari taught the mime to do a backflip.",
+      "src": "assets/expansion/203.webp?art=5fde40ece319062e"
+    },
+    {
+      "id": "204",
+      "name": "Happiny Ari",
+      "number": "204/267",
+      "species": "Happiny",
+      "dex": 440,
+      "region": "Sinnoh",
+      "type": "Normal",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Egg Dash",
+          "cost": [
+            "Normal"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Egg Boom",
+          "cost": [
+            "Normal",
+            "Normal",
+            "Colorless"
+          ],
+          "dmg": "50"
+        }
+      ],
+      "flavor": "One tiny egg and suddenly it’s a party.",
+      "src": "assets/expansion/204.webp?art=c51c3e35867350da"
+    },
+    {
+      "id": "205",
+      "name": "Chatot Ari",
+      "number": "205/267",
+      "species": "Chatot",
+      "dex": 441,
+      "region": "Sinnoh",
+      "type": "Normal",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Echo Boop",
+          "cost": [
+            "Normal"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Echo Rally",
+          "cost": [
+            "Normal",
+            "Normal",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari calls this his lucky echo.",
+      "src": "assets/expansion/205.webp?art=421a589f6a822dbc"
+    },
+    {
+      "id": "206",
+      "name": "Spiritomb Ari",
+      "number": "206/267",
+      "species": "Spiritomb",
+      "dex": 442,
+      "region": "Sinnoh",
+      "type": "Ghost",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Phantom Shuffle",
+          "cost": [
+            "Ghost"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Phantom Rescue",
+          "cost": [
+            "Ghost",
+            "Ghost",
+            "Colorless"
+          ],
+          "dmg": "40"
+        }
+      ],
+      "flavor": "Nobody told the phantom it was bedtime.",
+      "src": "assets/expansion/206.webp?art=b3a9bb6ce1723a8f"
+    },
+    {
+      "id": "207",
+      "name": "Gible Ari",
+      "number": "207/267",
+      "species": "Gible",
+      "dex": 443,
+      "region": "Sinnoh",
+      "type": "Dragon",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Sand Scoot",
+          "cost": [
+            "Dragon"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Sand Parade",
+          "cost": [
+            "Dragon",
+            "Dragon",
+            "Colorless"
+          ],
+          "dmg": "50"
+        }
+      ],
+      "flavor": "Ari made a sand out of couch cushions.",
+      "src": "assets/expansion/207.webp?art=f106ff499df3bf59"
+    },
+    {
+      "id": "208",
+      "name": "Gabite Ari",
+      "number": "208/267",
+      "species": "Gabite",
+      "dex": 444,
+      "region": "Sinnoh",
+      "type": "Dragon",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 110,
+      "evoFrom": "Gible Ari",
+      "attacks": [
+        {
+          "name": "Fin Flip",
+          "cost": [
+            "Dragon"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Fin Express",
+          "cost": [
+            "Dragon",
+            "Dragon",
+            "Colorless"
+          ],
+          "dmg": "90"
+        }
+      ],
+      "flavor": "The fin followed Ari all the way home.",
+      "src": "assets/expansion/208.webp?art=59c4927c03d0c0e2"
+    },
+    {
+      "id": "209",
+      "name": "Garchomp Ari",
+      "number": "209/267",
+      "species": "Garchomp",
+      "dex": 445,
+      "region": "Sinnoh",
+      "type": "Dragon",
+      "rarity": "Rare",
+      "stage": "Stage 2",
+      "hp": 120,
+      "evoFrom": "Gabite Ari",
+      "attacks": [
+        {
+          "name": "Comet Wink",
+          "cost": [
+            "Dragon"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Comet Launch",
+          "cost": [
+            "Dragon",
+            "Dragon",
+            "Colorless"
+          ],
+          "dmg": "100"
+        }
+      ],
+      "flavor": "Ari put a cape on the comet.",
+      "src": "assets/expansion/209.webp?art=748ad3d410e40154"
+    },
+    {
+      "id": "210",
+      "name": "Munchlax Ari",
+      "number": "210/267",
+      "species": "Munchlax",
+      "dex": 446,
+      "region": "Sinnoh",
+      "type": "Normal",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Snack Pounce",
+          "cost": [
+            "Normal"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Snack Adventure",
+          "cost": [
+            "Normal",
+            "Normal",
+            "Colorless"
+          ],
+          "dmg": "50"
+        }
+      ],
+      "flavor": "Ari found a snack under his pillow.",
+      "src": "assets/expansion/210.webp?art=1c768f08ec6b4dad"
+    },
+    {
+      "id": "211",
+      "name": "Riolu Ari",
+      "number": "211/267",
+      "species": "Riolu",
+      "dex": 447,
+      "region": "Sinnoh",
+      "type": "Fighting",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Pulse Roll",
+          "cost": [
+            "Fighting"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Pulse Stampede",
+          "cost": [
+            "Fighting",
+            "Fighting",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari wants a pulse for his birthday.",
+      "src": "assets/expansion/211.webp?art=f108942de7a8e9e7"
+    },
+    {
+      "id": "212",
+      "name": "LucAriO",
+      "number": "212/267",
+      "species": "Lucario",
+      "dex": 448,
+      "region": "Sinnoh",
+      "type": "Fighting",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "Riolu Ari",
+      "attacks": [
+        {
+          "name": "Aura Hop",
+          "cost": [
+            "Fighting"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Aura Surprise",
+          "cost": [
+            "Fighting",
+            "Fighting",
+            "Colorless"
+          ],
+          "dmg": "70"
+        }
+      ],
+      "flavor": "Ari can sense a cookie through three closed doors.",
+      "src": "assets/expansion/212.webp?art=573761bd406c814d"
+    },
+    {
+      "id": "213",
+      "name": "Hippopotas Ari",
+      "number": "213/267",
+      "species": "Hippopotas",
+      "dex": 449,
+      "region": "Sinnoh",
+      "type": "Ground",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Dune Twirl",
+          "cost": [
+            "Ground"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Dune Blitz",
+          "cost": [
+            "Ground",
+            "Ground",
+            "Colorless"
+          ],
+          "dmg": "50"
+        }
+      ],
+      "flavor": "Ari taught the dune to do a backflip.",
+      "src": "assets/expansion/213.webp?art=0b094bda584bb30d"
+    },
+    {
+      "id": "214",
+      "name": "Hippowdon Ari",
+      "number": "214/267",
+      "species": "Hippowdon",
+      "dex": 450,
+      "region": "Sinnoh",
+      "type": "Ground",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 110,
+      "evoFrom": "Hippopotas Ari",
+      "attacks": [
+        {
+          "name": "Canyon Dash",
+          "cost": [
+            "Ground"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Canyon Burst",
+          "cost": [
+            "Ground",
+            "Ground",
+            "Colorless"
+          ],
+          "dmg": "90"
+        }
+      ],
+      "flavor": "One tiny canyon and suddenly it’s a party.",
+      "src": "assets/expansion/214.webp?art=46c4e9d9f9ff6e3a"
+    },
+    {
+      "id": "215",
+      "name": "Skorupi Ari",
+      "number": "215/267",
+      "species": "Skorupi",
+      "dex": 451,
+      "region": "Sinnoh",
+      "type": "Poison",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Claw Boop",
+          "cost": [
+            "Poison"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Claw Boom",
+          "cost": [
+            "Poison",
+            "Poison",
+            "Colorless"
+          ],
+          "dmg": "40"
+        }
+      ],
+      "flavor": "Ari calls this his lucky claw.",
+      "src": "assets/expansion/215.webp?art=8540d441c0812b01"
+    },
+    {
+      "id": "216",
+      "name": "Drapion Ari",
+      "number": "216/267",
+      "species": "Drapion",
+      "dex": 452,
+      "region": "Sinnoh",
+      "type": "Poison",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "Skorupi Ari",
+      "attacks": [
+        {
+          "name": "Scorpion Shuffle",
+          "cost": [
+            "Poison"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Scorpion Rally",
+          "cost": [
+            "Poison",
+            "Poison",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Nobody told the scorpion it was bedtime.",
+      "src": "assets/expansion/216.webp?art=d82eb4cb97771417"
+    },
+    {
+      "id": "217",
+      "name": "Croagunk Ari",
+      "number": "217/267",
+      "species": "Croagunk",
+      "dex": 453,
+      "region": "Sinnoh",
+      "type": "Poison",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Bubble Scoot",
+          "cost": [
+            "Poison"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Bubble Rescue",
+          "cost": [
+            "Poison",
+            "Poison",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari made a bubble out of couch cushions.",
+      "src": "assets/expansion/217.webp?art=21f1060becf9df2d"
+    },
+    {
+      "id": "218",
+      "name": "Toxicroak Ari",
+      "number": "218/267",
+      "species": "Toxicroak",
+      "dex": 454,
+      "region": "Sinnoh",
+      "type": "Poison",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "Croagunk Ari",
+      "attacks": [
+        {
+          "name": "Splash Flip",
+          "cost": [
+            "Poison"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Splash Parade",
+          "cost": [
+            "Poison",
+            "Poison",
+            "Colorless"
+          ],
+          "dmg": "70"
+        }
+      ],
+      "flavor": "The splash followed Ari all the way home.",
+      "src": "assets/expansion/218.webp?art=a784c3a322eb5188"
+    },
+    {
+      "id": "219",
+      "name": "Carnivine Ari",
+      "number": "219/267",
+      "species": "Carnivine",
+      "dex": 455,
+      "region": "Sinnoh",
+      "type": "Grass",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Vine Wink",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Vine Express",
+          "cost": [
+            "Grass",
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "50"
+        }
+      ],
+      "flavor": "Ari put a cape on the vine.",
+      "src": "assets/expansion/219.webp?art=35eb8a08348aa29e"
+    },
+    {
+      "id": "220",
+      "name": "Finneon Ari",
+      "number": "220/267",
+      "species": "Finneon",
+      "dex": 456,
+      "region": "Sinnoh",
+      "type": "Water",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Shimmer Pounce",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Shimmer Launch",
+          "cost": [
+            "Water",
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari found a shimmer under his pillow.",
+      "src": "assets/expansion/220.webp?art=5bb54068ef2428c3"
+    },
+    {
+      "id": "221",
+      "name": "Lumineon Ari",
+      "number": "221/267",
+      "species": "Lumineon",
+      "dex": 457,
+      "region": "Sinnoh",
+      "type": "Water",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "Finneon Ari",
+      "attacks": [
+        {
+          "name": "Coral Roll",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Coral Adventure",
+          "cost": [
+            "Water",
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "70"
+        }
+      ],
+      "flavor": "Ari wants a coral for his birthday.",
+      "src": "assets/expansion/221.webp?art=0d76e3cc5c81c4f4"
+    },
+    {
+      "id": "222",
+      "name": "Mantyke Ari",
+      "number": "222/267",
+      "species": "Mantyke",
+      "dex": 458,
+      "region": "Sinnoh",
+      "type": "Water",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Kite Hop",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Kite Stampede",
+          "cost": [
+            "Water",
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "50"
+        }
+      ],
+      "flavor": "Ari packed a spare kite in his lunchbox.",
+      "src": "assets/expansion/222.webp?art=bdc77a55fce74132"
+    },
+    {
+      "id": "223",
+      "name": "Snover Ari",
+      "number": "223/267",
+      "species": "Snover",
+      "dex": 459,
+      "region": "Sinnoh",
+      "type": "Grass",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Snowball Twirl",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Snowball Surprise",
+          "cost": [
+            "Grass",
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari taught the snowball to do a backflip.",
+      "src": "assets/expansion/223.webp?art=5adddd15e77e700d"
+    },
+    {
+      "id": "224",
+      "name": "Abomasnow Ari",
+      "number": "224/267",
+      "species": "Abomasnow",
+      "dex": 460,
+      "region": "Sinnoh",
+      "type": "Grass",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "Snover Ari",
+      "attacks": [
+        {
+          "name": "Blizzard Dash",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Blizzard Blitz",
+          "cost": [
+            "Grass",
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "70"
+        }
+      ],
+      "flavor": "One tiny blizzard and suddenly it’s a party.",
+      "src": "assets/expansion/224.webp?art=e636e379176ec883"
+    },
+    {
+      "id": "225",
+      "name": "Weavile Ari",
+      "number": "225/267",
+      "species": "Weavile",
+      "dex": 461,
+      "region": "Sinnoh",
+      "type": "Dark",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Frost Boop",
+          "cost": [
+            "Dark"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Frost Burst",
+          "cost": [
+            "Dark",
+            "Dark",
+            "Colorless"
+          ],
+          "dmg": "50"
+        }
+      ],
+      "flavor": "Ari calls this his lucky frost.",
+      "src": "assets/expansion/225.webp?art=ad2571e469889a34"
+    },
+    {
+      "id": "226",
+      "name": "Magnezone Ari",
+      "number": "226/267",
+      "species": "Magnezone",
+      "dex": 462,
+      "region": "Sinnoh",
+      "type": "Electric",
+      "rarity": "Rare",
+      "stage": "Stage 2",
+      "hp": 140,
+      "evoFrom": "MagnetonAri",
+      "attacks": [
+        {
+          "name": "Magnet Shuffle",
+          "cost": [
+            "Electric"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Magnet Boom",
+          "cost": [
+            "Electric",
+            "Electric",
+            "Colorless"
+          ],
+          "dmg": "120"
+        }
+      ],
+      "flavor": "Nobody told the magnet it was bedtime.",
+      "src": "assets/expansion/226.webp?art=5c820f4263a896b0"
+    },
+    {
+      "id": "227",
+      "name": "Lickilicky Ari",
+      "number": "227/267",
+      "species": "Lickilicky",
+      "dex": 463,
+      "region": "Sinnoh",
+      "type": "Normal",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "LickitungAri",
+      "attacks": [
+        {
+          "name": "Candy Scoot",
+          "cost": [
+            "Normal"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Candy Rally",
+          "cost": [
+            "Normal",
+            "Normal",
+            "Colorless"
+          ],
+          "dmg": "70"
+        }
+      ],
+      "flavor": "Ari made a candy out of couch cushions.",
+      "src": "assets/expansion/227.webp?art=95a0e5f69dce6526"
+    },
+    {
+      "id": "228",
+      "name": "Rhyperior Ari",
+      "number": "228/267",
+      "species": "Rhyperior",
+      "dex": 464,
+      "region": "Sinnoh",
+      "type": "Ground",
+      "rarity": "Rare",
+      "stage": "Stage 2",
+      "hp": 130,
+      "evoFrom": "RhydonAri",
+      "attacks": [
+        {
+          "name": "Drill Flip",
+          "cost": [
+            "Ground"
+          ],
+          "dmg": "30"
+        },
+        {
+          "name": "Drill Rescue",
+          "cost": [
+            "Ground",
+            "Ground",
+            "Colorless"
+          ],
+          "dmg": "110"
+        }
+      ],
+      "flavor": "The drill followed Ari all the way home.",
+      "src": "assets/expansion/228.webp?art=2d4d157224e78d4e"
+    },
+    {
+      "id": "229",
+      "name": "Tangrowth Ari",
+      "number": "229/267",
+      "species": "Tangrowth",
+      "dex": 465,
+      "region": "Sinnoh",
+      "type": "Grass",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 110,
+      "evoFrom": "TangelaAri",
+      "attacks": [
+        {
+          "name": "Jungle Wink",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Jungle Parade",
+          "cost": [
+            "Grass",
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "90"
+        }
+      ],
+      "flavor": "Ari put a cape on the jungle.",
+      "src": "assets/expansion/229.webp?art=f752a46bf24ee43d"
+    },
+    {
+      "id": "230",
+      "name": "Electivire Ari",
+      "number": "230/267",
+      "species": "Electivire",
+      "dex": 466,
+      "region": "Sinnoh",
+      "type": "Electric",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 90,
+      "evoFrom": "ElectabuzzAri",
+      "attacks": [
+        {
+          "name": "Thunder Pounce",
+          "cost": [
+            "Electric"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Thunder Express",
+          "cost": [
+            "Electric",
+            "Electric",
+            "Colorless"
+          ],
+          "dmg": "70"
+        }
+      ],
+      "flavor": "Ari found a thunder under his pillow.",
+      "src": "assets/expansion/230.webp?art=93591c557d20cfbc"
+    },
+    {
+      "id": "231",
+      "name": "Magmortar Ari",
+      "number": "231/267",
+      "species": "Magmortar",
+      "dex": 467,
+      "region": "Sinnoh",
+      "type": "Fire",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "MagmarAri",
+      "attacks": [
+        {
+          "name": "Volcano Roll",
+          "cost": [
+            "Fire"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Volcano Launch",
+          "cost": [
+            "Fire",
+            "Fire",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Ari wants a volcano for his birthday.",
+      "src": "assets/expansion/231.webp?art=329b67d78582622b"
+    },
+    {
+      "id": "232",
+      "name": "Togekiss Ari",
+      "number": "232/267",
+      "species": "Togekiss",
+      "dex": 468,
+      "region": "Sinnoh",
+      "type": "Fairy",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Kiss Hop",
+          "cost": [
+            "Fairy"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Kiss Adventure",
+          "cost": [
+            "Fairy",
+            "Fairy",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari packed a spare kiss in his lunchbox.",
+      "src": "assets/expansion/232.webp?art=0b814a696b39d1b2"
+    },
+    {
+      "id": "233",
+      "name": "Yanmega Ari",
+      "number": "233/267",
+      "species": "Yanmega",
+      "dex": 469,
+      "region": "Sinnoh",
+      "type": "Bug",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Rotor Twirl",
+          "cost": [
+            "Bug"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Rotor Stampede",
+          "cost": [
+            "Bug",
+            "Bug",
+            "Colorless"
+          ],
+          "dmg": "40"
+        }
+      ],
+      "flavor": "Ari taught the rotor to do a backflip.",
+      "src": "assets/expansion/233.webp?art=d620fbe16cd60cee"
+    },
+    {
+      "id": "234",
+      "name": "Leafeon Ari",
+      "number": "234/267",
+      "species": "Leafeon",
+      "dex": 470,
+      "region": "Sinnoh",
+      "type": "Grass",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "EveAri",
+      "attacks": [
+        {
+          "name": "Leaf Dash",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Leaf Surprise",
+          "cost": [
+            "Grass",
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "One tiny leaf and suddenly it’s a party.",
+      "src": "assets/expansion/234.webp?art=0196a83e9beea00f"
+    },
+    {
+      "id": "235",
+      "name": "Glaceon Ari",
+      "number": "235/267",
+      "species": "Glaceon",
+      "dex": 471,
+      "region": "Sinnoh",
+      "type": "Ice",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 110,
+      "evoFrom": "EveAri",
+      "attacks": [
+        {
+          "name": "Crystal Boop",
+          "cost": [
+            "Ice"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Crystal Blitz",
+          "cost": [
+            "Ice",
+            "Ice",
+            "Colorless"
+          ],
+          "dmg": "90"
+        }
+      ],
+      "flavor": "Ari calls this his lucky crystal.",
+      "src": "assets/expansion/235.webp?art=1418427cadacff05"
+    },
+    {
+      "id": "236",
+      "name": "Gliscor Ari",
+      "number": "236/267",
+      "species": "Gliscor",
+      "dex": 472,
+      "region": "Sinnoh",
+      "type": "Ground",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Glider Shuffle",
+          "cost": [
+            "Ground"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Glider Burst",
+          "cost": [
+            "Ground",
+            "Ground",
+            "Colorless"
+          ],
+          "dmg": "40"
+        }
+      ],
+      "flavor": "Nobody told the glider it was bedtime.",
+      "src": "assets/expansion/236.webp?art=b9d4a2fe9572c722"
+    },
+    {
+      "id": "237",
+      "name": "Mamoswine Ari",
+      "number": "237/267",
+      "species": "Mamoswine",
+      "dex": 473,
+      "region": "Sinnoh",
+      "type": "Ice",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Tusk Scoot",
+          "cost": [
+            "Ice"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Tusk Boom",
+          "cost": [
+            "Ice",
+            "Ice",
+            "Colorless"
+          ],
+          "dmg": "50"
+        }
+      ],
+      "flavor": "Ari made a tusk out of couch cushions.",
+      "src": "assets/expansion/237.webp?art=455d2be6b60da2b0"
+    },
+    {
+      "id": "238",
+      "name": "Porygon-Z Ari",
+      "number": "238/267",
+      "species": "Porygon-Z",
+      "dex": 474,
+      "region": "Sinnoh",
+      "type": "Normal",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Pixel Flip",
+          "cost": [
+            "Normal"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Pixel Rally",
+          "cost": [
+            "Normal",
+            "Normal",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "The pixel followed Ari all the way home.",
+      "src": "assets/expansion/238.webp?art=c8b32b91ff7f3f0a"
+    },
+    {
+      "id": "239",
+      "name": "Gallade Ari",
+      "number": "239/267",
+      "species": "Gallade",
+      "dex": 475,
+      "region": "Sinnoh",
+      "type": "Psychic",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Knight Wink",
+          "cost": [
+            "Psychic"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Knight Rescue",
+          "cost": [
+            "Psychic",
+            "Psychic",
+            "Colorless"
+          ],
+          "dmg": "40"
+        }
+      ],
+      "flavor": "Ari put a cape on the knight.",
+      "src": "assets/expansion/239.webp?art=8685e7b741dadd5a"
+    },
+    {
+      "id": "240",
+      "name": "Probopass Ari",
+      "number": "240/267",
+      "species": "Probopass",
+      "dex": 476,
+      "region": "Sinnoh",
+      "type": "Rock",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Compass Pounce",
+          "cost": [
+            "Rock"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Compass Parade",
+          "cost": [
+            "Rock",
+            "Rock",
+            "Colorless"
+          ],
+          "dmg": "50"
+        }
+      ],
+      "flavor": "Ari found a compass under his pillow.",
+      "src": "assets/expansion/240.webp?art=7b447b40381bab64"
+    },
+    {
+      "id": "241",
+      "name": "Dusknoir Ari",
+      "number": "241/267",
+      "species": "Dusknoir",
+      "dex": 477,
+      "region": "Sinnoh",
+      "type": "Ghost",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Midnight Roll",
+          "cost": [
+            "Ghost"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Midnight Express",
+          "cost": [
+            "Ghost",
+            "Ghost",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari wants a midnight for his birthday.",
+      "src": "assets/expansion/241.webp?art=729a777c05b8dcfb"
+    },
+    {
+      "id": "242",
+      "name": "Froslass Ari",
+      "number": "242/267",
+      "species": "Froslass",
+      "dex": 478,
+      "region": "Sinnoh",
+      "type": "Ice",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Snowflake Hop",
+          "cost": [
+            "Ice"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Snowflake Launch",
+          "cost": [
+            "Ice",
+            "Ice",
+            "Colorless"
+          ],
+          "dmg": "40"
+        }
+      ],
+      "flavor": "Ari packed a spare snowflake in his lunchbox.",
+      "src": "assets/expansion/242.webp?art=3c0fe45bf0700f65"
+    },
+    {
+      "id": "243",
+      "name": "Rotom Ari",
+      "number": "243/267",
+      "species": "Rotom",
+      "dex": 479,
+      "region": "Sinnoh",
+      "type": "Electric",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Socket Twirl",
+          "cost": [
+            "Electric"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Socket Adventure",
+          "cost": [
+            "Electric",
+            "Electric",
+            "Colorless"
+          ],
+          "dmg": "50"
+        }
+      ],
+      "flavor": "Ari taught the socket to do a backflip.",
+      "src": "assets/expansion/243.webp?art=d249b34216aa7d49"
+    },
+    {
+      "id": "244",
+      "name": "Uxie Ari",
+      "number": "244/267",
+      "species": "Uxie",
+      "dex": 480,
+      "region": "Sinnoh",
+      "type": "Psychic",
+      "rarity": "Ultra Rare",
+      "stage": "Basic",
+      "hp": 170,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Memory Dash",
+          "cost": [
+            "Psychic"
+          ],
+          "dmg": "40"
+        },
+        {
+          "name": "Memory Stampede",
+          "cost": [
+            "Psychic",
+            "Psychic",
+            "Colorless"
+          ],
+          "dmg": "150"
+        }
+      ],
+      "flavor": "One tiny memory and suddenly it’s a party.",
+      "src": "assets/expansion/244.webp?art=e32395de0c6219d5"
+    },
+    {
+      "id": "245",
+      "name": "Mesprit Ari",
+      "number": "245/267",
+      "species": "Mesprit",
+      "dex": 481,
+      "region": "Sinnoh",
+      "type": "Psychic",
+      "rarity": "Ultra Rare",
+      "stage": "Basic",
+      "hp": 150,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Heart Boop",
+          "cost": [
+            "Psychic"
+          ],
+          "dmg": "40"
+        },
+        {
+          "name": "Heart Surprise",
+          "cost": [
+            "Psychic",
+            "Psychic",
+            "Colorless"
+          ],
+          "dmg": "130"
+        }
+      ],
+      "flavor": "Ari calls this his lucky heart.",
+      "src": "assets/expansion/245.webp?art=bb671263ff11b7b9"
+    },
+    {
+      "id": "246",
+      "name": "Azelf Ari",
+      "number": "246/267",
+      "species": "Azelf",
+      "dex": 482,
+      "region": "Sinnoh",
+      "type": "Psychic",
+      "rarity": "Ultra Rare",
+      "stage": "Basic",
+      "hp": 160,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Courage Shuffle",
+          "cost": [
+            "Psychic"
+          ],
+          "dmg": "40"
+        },
+        {
+          "name": "Courage Blitz",
+          "cost": [
+            "Psychic",
+            "Psychic",
+            "Colorless"
+          ],
+          "dmg": "140"
+        }
+      ],
+      "flavor": "Nobody told the courage it was bedtime.",
+      "src": "assets/expansion/246.webp?art=14df44b772fab98b"
+    },
+    {
+      "id": "247",
+      "name": "Dialga Ari",
+      "number": "247/267",
+      "species": "Dialga",
+      "dex": 483,
+      "region": "Sinnoh",
+      "type": "Steel",
+      "rarity": "Ultra Rare",
+      "stage": "Basic",
+      "hp": 170,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Clock Scoot",
+          "cost": [
+            "Steel"
+          ],
+          "dmg": "40"
+        },
+        {
+          "name": "Clock Burst",
+          "cost": [
+            "Steel",
+            "Steel",
+            "Colorless"
+          ],
+          "dmg": "150"
+        }
+      ],
+      "flavor": "Ari made a clock out of couch cushions.",
+      "src": "assets/expansion/247.webp?art=47663fc3fb61af36"
+    },
+    {
+      "id": "248",
+      "name": "Palkia Ari",
+      "number": "248/267",
+      "species": "Palkia",
+      "dex": 484,
+      "region": "Sinnoh",
+      "type": "Water",
+      "rarity": "Ultra Rare",
+      "stage": "Basic",
+      "hp": 150,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Galaxy Flip",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "40"
+        },
+        {
+          "name": "Galaxy Boom",
+          "cost": [
+            "Water",
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "130"
+        }
+      ],
+      "flavor": "The galaxy followed Ari all the way home.",
+      "src": "assets/expansion/248.webp?art=2748846b9f61386e"
+    },
+    {
+      "id": "249",
+      "name": "Heatran Ari",
+      "number": "249/267",
+      "species": "Heatran",
+      "dex": 485,
+      "region": "Sinnoh",
+      "type": "Fire",
+      "rarity": "Ultra Rare",
+      "stage": "Basic",
+      "hp": 160,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Lava Wink",
+          "cost": [
+            "Fire"
+          ],
+          "dmg": "40"
+        },
+        {
+          "name": "Lava Rally",
+          "cost": [
+            "Fire",
+            "Fire",
+            "Colorless"
+          ],
+          "dmg": "140"
+        }
+      ],
+      "flavor": "Ari put a cape on the lava.",
+      "src": "assets/expansion/249.webp?art=0b9da613f9e85f36"
+    },
+    {
+      "id": "250",
+      "name": "Regigigas Ari",
+      "number": "250/267",
+      "species": "Regigigas",
+      "dex": 486,
+      "region": "Sinnoh",
+      "type": "Normal",
+      "rarity": "Ultra Rare",
+      "stage": "Basic",
+      "hp": 170,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Titan Pounce",
+          "cost": [
+            "Normal"
+          ],
+          "dmg": "40"
+        },
+        {
+          "name": "Titan Rescue",
+          "cost": [
+            "Normal",
+            "Normal",
+            "Colorless"
+          ],
+          "dmg": "150"
+        }
+      ],
+      "flavor": "Ari found a titan under his pillow.",
+      "src": "assets/expansion/250.webp?art=74691afc997f8aa9"
+    },
+    {
+      "id": "251",
+      "name": "Giratina Ari",
+      "number": "251/267",
+      "species": "Giratina",
+      "dex": 487,
+      "region": "Sinnoh",
+      "type": "Ghost",
+      "rarity": "Ultra Rare",
+      "stage": "Basic",
+      "hp": 150,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Eclipse Roll",
+          "cost": [
+            "Ghost"
+          ],
+          "dmg": "40"
+        },
+        {
+          "name": "Eclipse Parade",
+          "cost": [
+            "Ghost",
+            "Ghost",
+            "Colorless"
+          ],
+          "dmg": "130"
+        }
+      ],
+      "flavor": "Ari wants an eclipse for his birthday.",
+      "src": "assets/expansion/251.webp?art=ea1231fc7252810a"
+    },
+    {
+      "id": "252",
+      "name": "Cresselia Ari",
+      "number": "252/267",
+      "species": "Cresselia",
+      "dex": 488,
+      "region": "Sinnoh",
+      "type": "Psychic",
+      "rarity": "Ultra Rare",
+      "stage": "Basic",
+      "hp": 160,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Crescent Hop",
+          "cost": [
+            "Psychic"
+          ],
+          "dmg": "40"
+        },
+        {
+          "name": "Crescent Express",
+          "cost": [
+            "Psychic",
+            "Psychic",
+            "Colorless"
+          ],
+          "dmg": "140"
+        }
+      ],
+      "flavor": "Ari packed a spare crescent in his lunchbox.",
+      "src": "assets/expansion/252.webp?art=5bd7da608f53dfc5"
+    },
+    {
+      "id": "253",
+      "name": "Phione Ari",
+      "number": "253/267",
+      "species": "Phione",
+      "dex": 489,
+      "region": "Sinnoh",
+      "type": "Water",
+      "rarity": "Ultra Rare",
+      "stage": "Basic",
+      "hp": 170,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Dewdrop Twirl",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "40"
+        },
+        {
+          "name": "Dewdrop Launch",
+          "cost": [
+            "Water",
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "150"
+        }
+      ],
+      "flavor": "Ari taught the dewdrop to do a backflip.",
+      "src": "assets/expansion/253.webp?art=3fe8b06d53297b6e"
+    },
+    {
+      "id": "254",
+      "name": "Manaphy Ari",
+      "number": "254/267",
+      "species": "Manaphy",
+      "dex": 490,
+      "region": "Sinnoh",
+      "type": "Water",
+      "rarity": "Ultra Rare",
+      "stage": "Basic",
+      "hp": 150,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Wave Dash",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "40"
+        },
+        {
+          "name": "Wave Adventure",
+          "cost": [
+            "Water",
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "130"
+        }
+      ],
+      "flavor": "One tiny wave and suddenly it’s a party.",
+      "src": "assets/expansion/254.webp?art=9908dd6cc8a83d33"
+    },
+    {
+      "id": "255",
+      "name": "Darkrai Ari",
+      "number": "255/267",
+      "species": "Darkrai",
+      "dex": 491,
+      "region": "Sinnoh",
+      "type": "Dark",
+      "rarity": "Ultra Rare",
+      "stage": "Basic",
+      "hp": 160,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Dream Boop",
+          "cost": [
+            "Dark"
+          ],
+          "dmg": "40"
+        },
+        {
+          "name": "Dream Stampede",
+          "cost": [
+            "Dark",
+            "Dark",
+            "Colorless"
+          ],
+          "dmg": "140"
+        }
+      ],
+      "flavor": "Ari calls this his lucky dream.",
+      "src": "assets/expansion/255.webp?art=f510b631cc7eb48f"
+    },
+    {
+      "id": "256",
+      "name": "Shaymin Ari",
+      "number": "256/267",
+      "species": "Shaymin",
+      "dex": 492,
+      "region": "Sinnoh",
+      "type": "Grass",
+      "rarity": "Ultra Rare",
+      "stage": "Basic",
+      "hp": 170,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Meadow Shuffle",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "40"
+        },
+        {
+          "name": "Meadow Surprise",
+          "cost": [
+            "Grass",
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "150"
+        }
+      ],
+      "flavor": "Nobody told the meadow it was bedtime.",
+      "src": "assets/expansion/256.webp?art=4aa34943967ecbd9"
+    },
+    {
+      "id": "257",
+      "name": "Arceus Ari",
+      "number": "257/267",
+      "species": "Arceus",
+      "dex": 493,
+      "region": "Sinnoh",
+      "type": "Normal",
+      "rarity": "Ultra Rare",
+      "stage": "Basic",
+      "hp": 150,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Halo Scoot",
+          "cost": [
+            "Normal"
+          ],
+          "dmg": "40"
+        },
+        {
+          "name": "Halo Blitz",
+          "cost": [
+            "Normal",
+            "Normal",
+            "Colorless"
+          ],
+          "dmg": "130"
+        }
+      ],
+      "flavor": "Ari made a halo out of couch cushions.",
+      "src": "assets/expansion/257.webp?art=0ae80154311a1e4a"
+    },
+    {
+      "id": "258",
+      "name": "UmbreAri",
+      "number": "258/267",
+      "species": "Umbreon",
+      "dex": 197,
+      "region": "Johto",
+      "type": "Dark",
+      "rarity": "Uncommon",
+      "stage": "Stage 1",
+      "hp": 100,
+      "evoFrom": "EveAri",
+      "attacks": [
+        {
+          "name": "Moon Flip",
+          "cost": [
+            "Dark"
+          ],
+          "dmg": "20"
+        },
+        {
+          "name": "Moon Burst",
+          "cost": [
+            "Dark",
+            "Dark",
+            "Colorless"
+          ],
+          "dmg": "80"
+        }
+      ],
+      "flavor": "Ari keeps the moon on as a night-light.",
+      "src": "assets/expansion/258.webp?art=460d0a8671b86165"
+    },
+    {
+      "id": "259",
+      "name": "Lugia Ari",
+      "number": "259/267",
+      "species": "Lugia",
+      "dex": 249,
+      "region": "Johto",
+      "type": "Psychic",
+      "rarity": "Ultra Rare",
+      "stage": "Basic",
+      "hp": 170,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Ocean Wink",
+          "cost": [
+            "Psychic"
+          ],
+          "dmg": "40"
+        },
+        {
+          "name": "Ocean Boom",
+          "cost": [
+            "Psychic",
+            "Psychic",
+            "Colorless"
+          ],
+          "dmg": "150"
+        }
+      ],
+      "flavor": "Ari put a cape on the ocean.",
+      "src": "assets/expansion/259.webp?art=9906f707cfeff6b5"
+    },
+    {
+      "id": "260",
+      "name": "Ho-Oh Ari",
+      "number": "260/267",
+      "species": "Ho-Oh",
+      "dex": 250,
+      "region": "Johto",
+      "type": "Fire",
+      "rarity": "Ultra Rare",
+      "stage": "Basic",
+      "hp": 150,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Rainbow Pounce",
+          "cost": [
+            "Fire"
+          ],
+          "dmg": "40"
+        },
+        {
+          "name": "Rainbow Rally",
+          "cost": [
+            "Fire",
+            "Fire",
+            "Colorless"
+          ],
+          "dmg": "130"
+        }
+      ],
+      "flavor": "Ari found a rainbow under his pillow.",
+      "src": "assets/expansion/260.webp?art=5909e785af842c2a"
+    },
+    {
+      "id": "261",
+      "name": "Rayquaza Ari",
+      "number": "261/267",
+      "species": "Rayquaza",
+      "dex": 384,
+      "region": "Hoenn",
+      "type": "Dragon",
+      "rarity": "Ultra Rare",
+      "stage": "Basic",
+      "hp": 160,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Sky Roll",
+          "cost": [
+            "Dragon"
+          ],
+          "dmg": "40"
+        },
+        {
+          "name": "Sky Rescue",
+          "cost": [
+            "Dragon",
+            "Dragon",
+            "Colorless"
+          ],
+          "dmg": "140"
+        }
+      ],
+      "flavor": "Ari wants a sky for his birthday.",
+      "src": "assets/expansion/261.webp?art=9e3f7f2191dcb0f3"
+    },
+    {
+      "id": "262",
+      "name": "GreninjAri",
+      "number": "262/267",
+      "species": "Greninja",
+      "dex": 658,
+      "region": "Kalos",
+      "type": "Water",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Ninja Hop",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Ninja Parade",
+          "cost": [
+            "Water",
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari vanishes the second someone says bath time.",
+      "src": "assets/expansion/262.webp?art=03310981b7451a7e"
+    },
+    {
+      "id": "263",
+      "name": "Rowlet Ari",
+      "number": "263/267",
+      "species": "Rowlet",
+      "dex": 722,
+      "region": "Alola",
+      "type": "Grass",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Acorn Twirl",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Acorn Express",
+          "cost": [
+            "Grass",
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "40"
+        }
+      ],
+      "flavor": "Ari taught the acorn to do a backflip.",
+      "src": "assets/expansion/263.webp?art=03875f36220dfc1e"
+    },
+    {
+      "id": "264",
+      "name": "MimikAri",
+      "number": "264/267",
+      "species": "Mimikyu",
+      "dex": 778,
+      "region": "Alola",
+      "type": "Ghost",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Disguise Dash",
+          "cost": [
+            "Ghost"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Disguise Launch",
+          "cost": [
+            "Ghost",
+            "Ghost",
+            "Colorless"
+          ],
+          "dmg": "50"
+        }
+      ],
+      "flavor": "Ari cut two eyeholes in the laundry basket.",
+      "src": "assets/expansion/264.webp?art=1a9da8a6e0047b14"
+    },
+    {
+      "id": "265",
+      "name": "SprigArito",
+      "number": "265/267",
+      "species": "Sprigatito",
+      "dex": 906,
+      "region": "Paldea",
+      "type": "Grass",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 80,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Mint Boop",
+          "cost": [
+            "Grass"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Mint Adventure",
+          "cost": [
+            "Grass",
+            "Grass",
+            "Colorless"
+          ],
+          "dmg": "60"
+        }
+      ],
+      "flavor": "Ari grew a garden in one of Dad’s shoes.",
+      "src": "assets/expansion/265.webp?art=df281aeb78b1e440"
+    },
+    {
+      "id": "266",
+      "name": "FuecAri",
+      "number": "266/267",
+      "species": "Fuecoco",
+      "dex": 909,
+      "region": "Paldea",
+      "type": "Fire",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 60,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Chili Shuffle",
+          "cost": [
+            "Fire"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Chili Stampede",
+          "cost": [
+            "Fire",
+            "Fire",
+            "Colorless"
+          ],
+          "dmg": "40"
+        }
+      ],
+      "flavor": "Ari sneezed and the popcorn was ready.",
+      "src": "assets/expansion/266.webp?art=7abdc26022b6c781"
+    },
+    {
+      "id": "267",
+      "name": "QuaxAri",
+      "number": "267/267",
+      "species": "Quaxly",
+      "dex": 912,
+      "region": "Paldea",
+      "type": "Water",
+      "rarity": "Common",
+      "stage": "Basic",
+      "hp": 70,
+      "evoFrom": null,
+      "attacks": [
+        {
+          "name": "Pompadour Scoot",
+          "cost": [
+            "Water"
+          ],
+          "dmg": "10"
+        },
+        {
+          "name": "Pompadour Surprise",
+          "cost": [
+            "Water",
+            "Water",
+            "Colorless"
+          ],
+          "dmg": "50"
+        }
+      ],
+      "flavor": "Ari checks his hair in every puddle.",
+      "src": "assets/expansion/267.webp?art=57320ac0a6f62056"
     }
   ]
 }

@@ -1,5 +1,5 @@
 import {hasDevice} from './device.js';
-import {syncNow} from './sync.js?v=16';
+import {syncNow} from './sync.js?v=17';
 
 // Verify pairing against the server before starting a sensor session.
 export async function approved(){

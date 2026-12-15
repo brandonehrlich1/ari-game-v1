@@ -1,4 +1,4 @@
-import {equivalent} from './universe.js?v=15';
+import {equivalent} from './universe.js?v=17';
 
 // Use the visible camera crop. A single low-resolution frame may be in flight.
 export function watchCards(video,cards,ari,active,claim){
